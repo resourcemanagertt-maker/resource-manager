@@ -361,7 +361,7 @@ body.navless #dock{bottom:calc(150px + env(safe-area-inset-bottom))}
 #cam .camtop .btn,#cam .camtop .btn + .btn{flex:none;margin:0;width:auto;min-height:44px;background:#fff;border-color:#fff;color:#16181d}
 #cam .camlog{position:absolute;left:0;right:0;bottom:0;padding:var(--s5) var(--s4) var(--s5);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.85))}
 #cam .camlog p{margin:var(--s1) 0}
-#cam .camtop .ctx{flex:1;min-width:0;margin:0;min-height:52px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff;border-radius:18px;padding:var(--s1) var(--s4);font-weight:600}
+#cam .camtop .ctx{flex:1;min-width:0;margin:0;min-height:52px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff;border-radius:var(--r);padding:var(--s1) var(--s4);font-weight:600}
 .ctxchip small,.ctxchip b,#cam .camtop .ctx small,#cam .camtop .ctx b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
 .ctxchip small,#cam .camtop .ctx small{font-size:12px;font-weight:500;opacity:.85}
 .ctxchip b,#cam .camtop .ctx b{font-size:16px;font-weight:700}
@@ -370,6 +370,8 @@ body.navless #dock{bottom:calc(150px + env(safe-area-inset-bottom))}
 #cam .camwait::before{content:"";width:34px;height:34px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:camspin .9s linear infinite}
 @keyframes camspin{to{transform:rotate(360deg)}}
 #cam .camtop .ctx + .btn{margin-left:0}
+#cam .camtop > .btn:not(.ib){align-self:stretch}
+#sheet .panel > .two + .btn{margin-top:var(--s3)}
 .modestrip{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--chip-bg,rgba(0,0,0,.07));margin:12px 0}
 .modestrip button{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .modestrip button.on{background:var(--ink,#16181d);color:var(--paper,#fff)}
@@ -618,6 +620,7 @@ body.navless .addbar{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .ib{position:relative;width:44px;height:44px;border:0;background:transparent;border-radius:0;color:inherit}
 .ib::before{content:"";position:absolute;inset:6px;border:1px solid var(--line-strong,rgba(0,0,0,.3));border-radius:50%;background:var(--surface)}
 .ib svg{position:relative;width:18px;height:18px}
+.rowbtn .ib svg,.roomrow .ib svg{width:18px;height:18px}
 .ib.on{background:transparent;color:inherit}
 .ib.on::before{background:var(--ink);border-color:var(--ink)}
 .ib.on svg{color:var(--paper)}
@@ -6405,6 +6408,8 @@ window.RMPoll = { qr: function () { return { linkTo: linkTo, qrSvg: qrSvg, loadR
   skel: function (mode) { S.requests = null; S.reqErr = mode === 'err'; render(); },
   skelHist: function (on) { var v = cur(); v.histOpen = !!on; delete S.history[v.id]; render(); },
   act: function (name, data) { return ACT[name]({ dataset: data || {} }); },
+  sheetKind: function () { return byIdEl('sheet').hidden ? '' : M.type || ''; },
+  pop: function (n, a, b) { ({ hold: function () { reopenMenu(a); }, lost: function () { noteLost(a, b); showLost(); }, linkPick: function () { openLinkPick(a); }, unsure: function () { unsureSheet({ code: a }); }, linkTaken: function () { linkNow(a, b, false); } })[n](); },   // popups that need a server answer or a finger
   ask: function (q) { var g = RMSearch.search(S.groups, q).strong[0]; var mine = g && g.rows.filter(function (r) { return r.centre === myCentre(); })[0]; if (g) go({ name: 'request', key: g.key, itemId: mine ? mine.id : '' }); },
   openNow: function () { S.openAt = 0; openLoad(true); },
   menu: function (id) { reopenMenu(id); NAV.tapAt = Date.now(); flushDeferred(); },   // as when a finger is lifted after a hold
@@ -7742,7 +7747,7 @@ function openMove() {
   if (!it) return;
   var others = S.centres.filter(function (c) { return c !== it.centre; });
   M = { type: 'move', id: it.id, to: others.length === 1 ? others[0] : '' };
-  openSheet('<h2>' + tl('Send to another centre') + '</h2><p class="sub">' + esc(shown(it)) + '<br>' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + tl('now') + ' <b>' + amount(it.qty, it.unit) + '</b></p>' +
+  openSheet(footed('<h2>' + tl('Send to another centre') + '</h2><p class="sub">' + esc(shown(it)) + '<br>' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + tl('now') + ' <b>' + amount(it.qty, it.unit) + '</b></p>' +
     '<label class="lab">' + tl('Send to') + '</label><div class="chips">' + others.map(function (c) {
       return '<button type="button" class="chip' + (M.to === c ? ' on' : '') + '" data-act="moveCentre" data-val="' + esc(c) + '">' + esc(c) + '</button>';
     }).join('') + '</div>' +
@@ -7750,9 +7755,9 @@ function openMove() {
     '<div id="m-wherebox" hidden><label class="lab" for="m-loc">' + tl('Which room?') + ' <i>' + tl('(optional)') + '</i></label>' +
     '<input id="m-loc" class="inp" maxlength="60" autocomplete="off"><p class="help" id="m-wherehelp"></p></div>' +
     '<label class="lab" for="m-note">' + tl('Note') + ' <i>' + tl('(optional)') + '</i></label>' +
-    '<input id="m-note" class="inp" maxlength="200" autocomplete="off" placeholder="' + tl('e.g. borrowing for the concert') + '">' +
+    '<input id="m-note" class="inp" maxlength="200" autocomplete="off" placeholder="' + tl('e.g. borrowing for the concert') + '">',
     '<button class="btn primary" id="m-go" data-act="moveGo"></button>' +
-    '<button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
+    '<button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>'), null, 'has-foot');
   refreshMove();
 }
 function refreshMove() {
@@ -8778,10 +8783,10 @@ function ctxSheet() {
   var c = ctxNow();
   return '<div class="rp-head"><div class="rp-title"><h2>' + tl('Which room?') + '</h2><button type="button" class="ib rp-x" data-act="closeSheet" aria-label="' + esc(tl('Close')) + '">' + ICON.x + '</button></div>' +
     (c.loc ? '<p class="rp-count">' + esc(ctxLabel()) + '</p>' : '') +
-    (S.admin && S.centres.length > 1 ? '<label class="lab">' + tl('Which centre?') + '</label><div class="chips">' + S.centres.map(function (n) {
-      return '<button type="button" class="chip' + (n === c.centre ? ' on' : '') + '" data-act="ctxCentre" data-val="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' : '') +
     '</div>' +
     '<div class="rp-scroll" id="ctx-list">' +
+    (S.admin && S.centres.length > 1 ? '<div><label class="lab">' + tl('Which centre?') + '</label><div class="chips">' + S.centres.map(function (n) {   // (scrolls with the rooms: seven centres are taller than the screen)
+      return '<button type="button" class="chip' + (n === c.centre ? ' on' : '') + '" data-act="ctxCentre" data-val="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div></div>' : '') +
     '<button type="button" class="sp' + (isReceivedRoom(c.loc) ? ' on' : '') + '" data-act="ctxRoom" data-val="Received"><span class="sp-ic" aria-hidden="true">' + ICON.room.received + '</span><span class="sp-t"><b>' + tl('Not sorted yet') + '</b><span>' + tl('Kept under “Needs attention” until someone puts them away.') + '</span></span>' + (isReceivedRoom(c.loc) ? '<span class="sp-ok" aria-hidden="true">' + ICON.done + '</span>' : '') + '</button>' +
     '<p class="rp-or">' + tl('Or choose a room') + '</p>' +
     pickRooms(c.centre).map(function (l) {
@@ -9143,28 +9148,31 @@ function usedPictureText(m) {
   var by = S.categories.filter(function (c) { return c !== m.old && catIcon(c) === m.icon; });
   return by.length ? tl('Also used by {list}.', { list: by.map(function (c) { return tl(c); }).join(', ') }) : '';
 }
+// a popup that can be longer than the screen: what is filled in scrolls, the buttons stay at the bottom
+function footed(body, foot) { return '<div class="sheetbody">' + body + '</div><div class="sheetfoot">' + foot + '</div>'; }
+function redrawFooted(html) { var was = $('#sheet .sheetbody'), y = was ? was.scrollTop : 0; $('#sheet .panel').innerHTML = html; var now = $('#sheet .sheetbody'); if (now) now.scrollTop = y; fitSheet(); }
 function typeSheet() {
   var m = M;
-  openSheet('<h2>' + (m.op === 'add' ? tl('Add a type') : tl('Change name or picture')) + '</h2><label class="lab" for="m-tname">' + tl('Name') + '</label><input id="m-tname" class="inp" maxlength="40" autocomplete="off" value="' + esc(m.name) + '">' +
+  openSheet(footed('<h2>' + (m.op === 'add' ? tl('Add a type') : tl('Change name or picture')) + '</h2><label class="lab" for="m-tname">' + tl('Name') + '</label><input id="m-tname" class="inp" maxlength="40" autocomplete="off" value="' + esc(m.name) + '">' +
     '<p class="lab">' + tl('Picture') + '</p><div class="igrid emojis">' + TYPE_ICONS.map(function (e) {
       return '<button type="button" class="igo' + (e === m.icon ? ' on' : '') + '" aria-pressed="' + (e === m.icon) + '" data-act="typeIcon" data-val="' + e + '" aria-label="' + esc(tl('Picture {p}', { p: e })) + '">' + e + '</button>'; }).join('') + '</div>' +
     '<p class="help" id="m-used" role="status">' + esc(usedPictureText(m)) + '</p>' +
     '<details class="ownfold"' + (TYPE_ICONS.indexOf(m.icon) < 0 ? ' open' : '') + '><summary>' + tl('Type one instead') + '</summary><input id="m-own" class="inp ownpic" maxlength="16" autocomplete="off" aria-label="' + esc(tl('Type one instead')) + '" placeholder="' + esc(tl('one emoji')) + '" value="' + (TYPE_ICONS.indexOf(m.icon) < 0 ? esc(m.icon) : '') + '"></details>' +
-    kindAsk(m.kind, 'ptile', function () { return 'data-act="typeKind"'; }, '', true) +
-    '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="typeSave">' + tl('Save') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
+    kindAsk(m.kind, 'ptile', function () { return 'data-act="typeKind"'; }, '', true),
+    '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="typeSave">' + tl('Save') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>'), null, 'has-foot');
 }
-function typeRedraw() { var n = byIdEl('m-tname'); if (n) M.name = n.value; var p = $('#sheet .panel'), y = p.scrollTop; var keep = M; openSheet(''); M = keep; typeSheet(); $('#sheet .panel').scrollTop = y; }
+function typeRedraw() { var n = byIdEl('m-tname'); if (n) M.name = n.value; var was = $('#sheet .sheetbody'), y = was ? was.scrollTop : 0; var keep = M; openSheet(''); M = keep; typeSheet(); $('#sheet .sheetbody').scrollTop = y; }
 // "where should its things go?" for a type or subtype that is in use
 function dropSheet() {
   var m = M, isSub = m.type === 'subdrop';
   var uses = typeUses(isSub ? m.cat : m.name, isSub ? m.name : undefined);
   var others = isSub ? ((S.subtypes || {})[m.cat] || []).filter(function (x) { return x !== m.name; }) : S.categories.filter(function (x) { return x !== m.name; });
   var choices = (isSub ? [''] : []).concat(others);
-  openSheet('<h2>' + esc(tl('Remove “{name}”?', { name: tl(m.name) })) + '</h2>' +
+  openSheet(footed('<h2>' + esc(tl('Remove “{name}”?', { name: tl(m.name) })) + '</h2>' +
     (uses ? '<p class="sub">' + esc(uses === 1 ? tl('1 item uses it. Where should it go?') : tl('{n} items use it. Where should they go?', { n: uses })) + '</p><div class="chips">' + choices.map(function (x) {
       return '<button type="button" class="chip' + (m.replace === x ? ' on' : '') + '" aria-pressed="' + (m.replace === x) + '" data-act="dropPick" data-val="' + esc(x) + '">' + (x ? esc(tl(x)) : tl('No subtype')) + '</button>'; }).join('') + '</div>'
-      : '<p class="sub">' + tl('Nothing uses it.') + '</p>') +
-    '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="dropGo"' + (uses && m.replace === null ? ' disabled' : '') + '>' + tl('Remove it') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
+      : '<p class="sub">' + tl('Nothing uses it.') + '</p>'),
+    '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="dropGo"' + (uses && m.replace === null ? ' disabled' : '') + '>' + tl('Remove it') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>'), null, 'has-foot');
 }
 function typesSend(data, done) {
   if (offlineNow()) return needNet();
@@ -10507,9 +10515,8 @@ var ACT = {
       '<label class="lab">' + tl('How many do you have?') + '</label>' + stepper('st-n', 1, 0, 99999, tl('How many?')) +
       '<label class="lab" for="st-loc-btn">' + tl('Which room?') + '</label>' + roomField('st-loc', '', s.centre, tl('Choose a room')) +
       '<p class="err" id="m-err" hidden></p>' +
-      '<button class="btn primary" id="m-go" data-act="starterYes">' + tl('We have it') + '</button>' +
-      '<button class="btn" data-act="starterNo" data-id="' + esc(s.id) + '">' + tl('We don’t have it') + '</button>' +
-      '<button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
+      '<div class="two"><button class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button class="btn primary" id="m-go" data-act="starterYes">' + tl('We have it') + '</button></div>' +
+      '<button class="btn quiet" data-act="starterNo" data-id="' + esc(s.id) + '">' + tl('We don’t have it') + '</button>');
   },
   starterYes: function () {
     var s = (S.starter || []).filter(function (x) { return x.id === M.id; })[0], qty = parseQty(val('st-n')), loc = val('st-loc'), err = byIdEl('m-err');
@@ -12444,22 +12451,22 @@ function phoneByCode(code) { var v = cur(); return v.data ? v.data.phones.filter
 function devPinField() { return '<label class="lab" for="m-devpin">' + tl('Developer PIN') + '</label><input id="m-devpin" class="inp" type="password" inputmode="numeric" maxlength="12" autocomplete="off">'; }
 function approveSheetHtml() {
   var m = M, rights = m.role !== 'staff' || m.was;
-  return '<h2>' + esc(tl('Phone {code}', { code: m.code })) + '</h2><label class="lab">' + tl('What is it?') + '</label><div class="chips">' + ['staff', 'admin', 'developer'].map(function (r) { return '<button type="button" class="chip' + (m.role === r ? ' on' : '') + '" data-act="phoneRole" data-val="' + r + '">' + tl(ROLE_NAMES[r]) + '</button>'; }).join('') + '</div>' +
+  return footed('<h2>' + esc(tl('Phone {code}', { code: m.code })) + '</h2><label class="lab">' + tl('What is it?') + '</label><div class="chips">' + ['staff', 'admin', 'developer'].map(function (r) { return '<button type="button" class="chip' + (m.role === r ? ' on' : '') + '" data-act="phoneRole" data-val="' + r + '">' + tl(ROLE_NAMES[r]) + '</button>'; }).join('') + '</div>' +
     (m.role === 'staff' ? '<label class="lab">' + tl('Centres (one or two)') + '</label><div class="chips">' + S.centres.map(function (c) { return '<button type="button" class="chip' + (m.centres[c] ? ' on' : '') + '" aria-pressed="' + (!!m.centres[c]) + '" data-act="phoneCentre" data-val="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' : '') +
-    (rights ? devPinField() : '') + confirmBtns('phoneDecideGo', tl('Approve'));
+    (rights ? devPinField() : ''), confirmBtns('phoneDecideGo', tl('Approve')));
 }
 ACT.phoneApprove = function (el) {
   var p = phoneByCode(el.dataset.val);
   if (!p) return;
   var centres = {}; p.centres.slice(0, 2).forEach(function (c) { centres[c] = true; });
   M = { type: 'phone', op: 'approve', code: p.code, role: p.status === 'Approved' ? p.role : 'staff', was: p.status === 'Approved' && p.role !== 'staff', centres: centres };
-  openSheet(approveSheetHtml());
+  openSheet(approveSheetHtml(), null, 'has-foot');
 };
-ACT.phoneRole = function (el) { M.role = el.dataset.val; $('#sheet .panel').innerHTML = approveSheetHtml(); fitSheet(); };
+ACT.phoneRole = function (el) { M.role = el.dataset.val; redrawFooted(approveSheetHtml()); };
 ACT.phoneCentre = function (el) {
   var c = el.dataset.val;
   if (M.centres[c]) delete M.centres[c]; else { if (Object.keys(M.centres).length >= 2) return toast(tl('Two centres at most.')); M.centres[c] = true; }
-  $('#sheet .panel').innerHTML = approveSheetHtml(); fitSheet();
+  redrawFooted(approveSheetHtml());
 };
 ACT.phoneRemove = function (el) {
   var p = phoneByCode(el.dataset.val);
@@ -12523,7 +12530,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '60';
+var APP_VER = '61';
 var APP_BUILT = '2026-11-29';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
