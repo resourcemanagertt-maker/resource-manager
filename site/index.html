@@ -372,6 +372,14 @@ body.navless #dock{bottom:calc(150px + env(safe-area-inset-bottom))}
 #cam .camtop .ctx + .btn{margin-left:0}
 #cam .camtop > .btn:not(.ib){align-self:stretch}
 #sheet .panel > .two + .btn{margin-top:var(--s3)}
+/* v63: a list opened from a popup */
+#sheet .panel.picking:not(.compact){display:flex;flex-direction:column;overflow:hidden;padding:0;max-height:min(85vh,640px)}
+html[data-text="1"] #sheet .panel.picking:not(.compact){max-height:calc(min(85vh,640px) / 1.15)}
+html[data-text="2"] #sheet .panel.picking:not(.compact){max-height:calc(min(85vh,640px) / 1.3)}
+#sheet .panel.picking:not(.compact) > #rp-wrap.rp-in{flex:0 1 auto;min-height:0;height:auto;max-height:none}
+#sheet .panel.picking:not(.compact) .rp-in .rp-head{padding:var(--s5) var(--s4) var(--s2)}
+#sheet .panel.picking:not(.compact) .rp-in .rp-scroll{padding-left:var(--s4);padding-right:var(--s4)}
+#sheet .panel.picking:not(.compact) .rp-in .rp-foot{padding-left:var(--s4);padding-right:var(--s4);padding-bottom:calc(var(--s4) + env(safe-area-inset-bottom))}
 /* ===== v62: one design for each shared part ===== */
 details.settings[open] > summary::after{content:"–"}
 /* the link box and its Copy button are one row of one height */
@@ -649,12 +657,6 @@ div.card.empty{padding:var(--s5) var(--s4)}
 .sheetfoot .movenote{margin:0 0 var(--s2)}
 #sheet .panel.has-foot .sheetfoot{border-top:1px solid transparent}
 #sheet .panel.has-foot.scrolls .sheetfoot{border-top-color:var(--line-strong)}
-#m-newbox{margin-bottom:var(--s2)}
-#m-newbox .inp{margin:0}
-.newchip{border-style:dashed;gap:6px}
-.newchip .ce{display:inline-flex}
-.newchip .ce svg{width:18px;height:18px}
-.newchip.on{border-style:solid}
 /* the room rows on an item page reach the card's edges, so the shading has room around what is in it */
 div.card:has(> .place){padding-left:0;padding-right:0}
 div.card > .place{padding-left:var(--s4);padding-right:var(--s4)}
@@ -877,6 +879,7 @@ html.softlock,html.softlock body{overflow:hidden;overscroll-behavior:none}
 .rp-foot{padding-top:var(--s4)}
 #rp-new{margin-top:var(--s2)}
 .rp-hide{display:none!important}
+
 .rp-name b{font-weight:800;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:2px}
 .rp-none{padding:var(--s3) 0}
 /* v45: motion (about 0.2 s; nothing at all when the phone asks for reduced motion) */
@@ -4307,6 +4310,7 @@ L.ms = {
   "It was already here. Only the barcode was saved. Use “Add more” for stock.": "Ia sudah ada di sini. Hanya kod bar disimpan. Guna “Tambah lagi” untuk stok.",
   "Item removed": "Barang dibuang",
   "Its items move too.": "Barangnya turut berpindah.",
+  "It’s already in {room}.": "Ia sudah ada di {room}.",
   "It’s already on the list here. Use “Add more”.": "Sudah ada di sini. Guna “Tambah”.",
   "It’s being sent. Try Undo again in a moment.": "Sedang dihantar. Cuba Buat asal sebentar lagi.",
   "Join link": "Pautan sertai",
@@ -4638,7 +4642,7 @@ L.ms = {
   "Send to": "Hantar ke",
   "Send to another centre": "Hantar ke pusat lain",
   "Send waiting changes first.": "Hantar perubahan yang menunggu dahulu.",
-  "Send {n} to {centre}": "Hantar {n} ke {centre}",
+  "Send {n}": "Hantar {n}",
   "Sending what was waiting ({n})…": "Menghantar yang menunggu ({n})…",
   "Sending…": "Menghantar…",
   "Sent to another centre": "Dihantar ke pusat lain",
@@ -4984,7 +4988,7 @@ L.ms = {
   "yesterday": "semalam",
   "{amount} left": "Baki {amount}",
   "{amount} left (needs {min})": "{amount} tinggal (perlu {min})",
-  "{centre} doesn’t have it yet. Which room?": "{centre} belum ada. Bilik yang mana?",
+  "{centre} doesn’t have it yet.": "{centre} belum ada.",
   "{centre} has {amount}": "{centre} ada {amount}",
   "{centre} is not a centre any more.": "{centre} bukan lagi sebuah pusat.",
   "{centre} is taking too long.": "{centre} mengambil masa terlalu lama.",
@@ -5382,6 +5386,7 @@ L.zh = {
   "It was already here. Only the barcode was saved. Use “Add more” for stock.": "这里已经有它了。只保存了条码。要增加库存请用“添加更多”。",
   "Item removed": "物品已删除",
   "Its items move too.": "里面的物品也会跟着改。",
+  "It’s already in {room}.": "它已经在{room}。",
   "It’s already on the list here. Use “Add more”.": "这里已经有了，请用“增加”。",
   "It’s being sent. Try Undo again in a moment.": "正在发送。请稍后再按撤销。",
   "Join link": "加入链接",
@@ -5713,7 +5718,7 @@ L.zh = {
   "Send to": "送到",
   "Send to another centre": "送到别的分园",
   "Send waiting changes first.": "请先发送待发的更改。",
-  "Send {n} to {centre}": "送 {n} 到 {centre}",
+  "Send {n}": "发送 {n}",
   "Sending what was waiting ({n})…": "正在发送等待中的内容（{n}）…",
   "Sending…": "发送中…",
   "Sent to another centre": "送到别的分园",
@@ -6059,7 +6064,7 @@ L.zh = {
   "yesterday": "昨天",
   "{amount} left": "剩 {amount}",
   "{amount} left (needs {min})": "剩 {amount}（需要 {min}）",
-  "{centre} doesn’t have it yet. Which room?": "{centre} 还没有。放在哪个房间？",
+  "{centre} doesn’t have it yet.": "{centre} 还没有。",
   "{centre} has {amount}": "{centre} 有 {amount}",
   "{centre} is not a centre any more.": "{centre} 已不再是中心。",
   "{centre} is taking too long.": "{centre} 加载时间过长。",
@@ -7808,24 +7813,30 @@ function openMove() {
   var others = S.centres.filter(function (c) { return c !== it.centre; });
   M = { type: 'move', id: it.id, to: others.length === 1 ? others[0] : '' };
   openSheet(footed('<h2>' + tl('Send to another centre') + '</h2><p class="sub">' + esc(shown(it)) + '<br>' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + tl('now') + ' <b>' + amount(it.qty, it.unit) + '</b></p>' +
-    '<label class="lab">' + tl('Send to') + '</label><div class="chips picks">' + others.map(function (c) {
-      return '<button type="button" class="chip' + (M.to === c ? ' on' : '') + '" data-act="moveCentre" data-val="' + esc(c) + '">' + esc(c) + '</button>';
-    }).join('') + '</div>' +
+    '<label class="lab" for="m-to-btn">' + tl('Send to') + '</label>' + listField('m-to', M.to, tl('Choose a centre'), tl('Send to'), others) +
     '<label class="lab" for="m-n">' + tl('How many?') + '</label>' + stepper('m-n', 1, 1, it.qty) + '<p class="help" id="m-help"></p>' +
-    '<div id="m-wherebox" hidden><label class="lab" for="m-loc">' + tl('Which room?') + ' <i>' + tl('(optional)') + '</i></label>' +
-    '<input id="m-loc" class="inp" maxlength="60" autocomplete="off"><p class="help" id="m-wherehelp"></p></div>' +
+    '<div id="m-wherebox" hidden><label class="lab" for="m-loc-btn">' + tl('Which room?') + ' <i>' + tl('(optional)') + '</i></label>' +
+    roomField('m-loc', '', M.to, tl('Choose a room'), { none: true }) + '<p class="help" id="m-wherehelp"></p></div>' +
     '<label class="lab" for="m-note">' + tl('Note') + ' <i>' + tl('(optional)') + '</i></label>' +
     '<input id="m-note" class="inp" maxlength="200" autocomplete="off" placeholder="' + tl('e.g. borrowing for the concert') + '">',
     '<button class="btn primary" id="m-go" data-act="moveGo"></button>' +
     '<button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>'), null, 'has-foot');
   refreshMove();
 }
+// another centre has other rooms: a room picked for the one before is forgotten
+document.addEventListener('input', function (e) {
+  if (!e.target || e.target.id !== 'm-to' || M.type !== 'move' || M.to === e.target.value) return;
+  M.to = e.target.value;
+  var room = byIdEl('m-loc'), btn = byIdEl('m-loc-btn');
+  if (room && btn) { room.value = ''; btn.dataset.centre = M.to; syncPick('m-loc'); }
+  refreshMove();
+});
 function refreshMove() {
   var it = S.byId[M.id];
   if (!it || !byIdEl('m-n')) return;
   var n = parseQty(byIdEl('m-n').value), ok = !!M.to && n >= 1 && n <= it.qty, btn = byIdEl('m-go');
   btn.disabled = !ok;
-  btn.textContent = !M.to ? tl('Choose a centre') : ok ? tl('Send {n} to {centre}', { n: amount(n, it.unit), centre: M.to }) : tl('Send');
+  btn.textContent = !M.to ? tl('Choose a centre') : ok ? tl('Send {n}', { n: amount(n, it.unit) }) : tl('Send');
   byIdEl('m-help').textContent = n > it.qty ? tl('Only {n} here.', { n: it.qty })
     : n >= 1 ? tl('{centre} will have {amount} left.', { centre: it.centre, amount: amount(it.qty - n, it.unit) }) : tl('Type a number.');
   byIdEl('m-wherebox').hidden = !M.to;
@@ -7833,7 +7844,7 @@ function refreshMove() {
     var there = S.items.filter(function (r) { return r.centre === M.to && RMSearch.norm(r.name) === RMSearch.norm(it.name); });
     byIdEl('m-wherehelp').textContent = there.length
       ? tl('Kept in {place} at {centre}.', { centre: M.to, place: there.map(function (r) { return r.loc; }).join(', '), first: there[0].loc })
-      : tl('{centre} doesn’t have it yet. Which room?', { centre: M.to });
+      : tl('{centre} doesn’t have it yet.', { centre: M.to });
   }
 }
 function putBack(id) {
@@ -8010,16 +8021,29 @@ function isReceivedRoom(n) { return String(n || '').trim().toLowerCase() === 're
 function pickRooms(centre) { return roomsFor(centre).filter(function (n) { return !isReceivedRoom(n); }); }
 function reservedMsg() { return tl('“Received” is kept for stock that hasn’t been put away yet. Choose a room.'); }
 var RP = { target: '', centre: '', none: false };
-function roomFieldInner(value, ph) {
-  return '<span class="rf-v">' + (value ? '<span class="ri2" aria-hidden="true">' + roomIcon(value) + '</span>' + esc(value) : '<span class="ph">' + esc(ph) + '</span>') + '</span>' + ICON.go;
+function roomFieldInner(value, ph, plain) {
+  return '<span class="rf-v">' + (value ? (plain ? '' : '<span class="ri2" aria-hidden="true">' + roomIcon(value) + '</span>') + esc(value) : '<span class="ph">' + esc(ph) + '</span>') + '</span>' + ICON.go;
 }
 // one tappable row that shows the room; the value lives in a hidden box so the rest of the form reads it the same way as before
 function roomField(id, value, centre, ph, opts) {
   opts = opts || {};
   return '<input type="hidden" class="pickval" id="' + id + '" value="' + esc(value || '') + '" data-ph="' + esc(ph) + '">' +
-    '<button type="button" class="pickfield roomfield" id="' + id + '-btn" data-act="pickRoom" data-target="' + id + '" data-centre="' + esc(centre) + '"' + (opts.none ? ' data-none="1"' : '') + (opts.title ? ' data-title="' + esc(opts.title) + '"' : '') + '>' + roomFieldInner(value, ph) + '</button>';
+    '<button type="button" class="pickfield roomfield" id="' + id + '-btn" data-act="pickRoom" data-target="' + id + '" data-centre="' + esc(centre) + '"' + (opts.none ? ' data-none="1"' : '') + (opts.skip ? ' data-skip="' + esc(opts.skip) + '"' : '') + (opts.title ? ' data-title="' + esc(opts.title) + '"' : '') + '>' + roomFieldInner(value, ph) + '</button>';
 }
-function syncPick(id) { var i = byIdEl(id), b = byIdEl(id + '-btn'); if (i && b) b.innerHTML = roomFieldInner(i.value, i.dataset.ph || ''); }
+function syncPick(id) { var i = byIdEl(id), b = byIdEl(id + '-btn'); if (i && b) b.innerHTML = roomFieldInner(i.value, i.dataset.ph || '', !!i.dataset.plain); }
+// THE RULE: a choice that is one part of a form is one row showing what is chosen, which opens the list in the popup's place.
+// (A popup whose whole job is choosing keeps its list in view.)
+function listField(id, value, ph, title, items) {
+  return '<input type="hidden" class="pickval" id="' + id + '" value="' + esc(value || '') + '" data-ph="' + esc(ph) + '" data-plain="1">' +
+    '<button type="button" class="pickfield roomfield" id="' + id + '-btn" data-act="pickList" data-target="' + id + '" data-title="' + esc(title) + '" data-list="' + esc(JSON.stringify(items)) + '">' + roomFieldInner(value, ph, true) + '</button>';
+}
+function listPickHtml(title, items, current) {
+  return '<div class="rp-head"><div class="rp-title"><h2>' + esc(title) + '</h2><button type="button" class="ib rp-x" data-act="roomClose" aria-label="' + esc(tl('Close')) + '">' + ICON.x + '</button></div></div>' +
+    '<div class="rp-scroll" id="rp-list">' + items.map(function (v) {
+      var on = v === current;
+      return '<button type="button" class="opt rp' + (on ? ' on' : '') + '" data-act="roomSet" data-val="' + esc(v) + '"><span class="rp-n">' + esc(v) + '</span>' + (on ? ICON.done : '') + '</button>';
+    }).join('') + '</div>';
+}
 // 0 starts with it · 1 a word in it starts with it · 2 it is inside · 9 no
 function roomRank(name, q) {
   var n = RMSearch.norm(name);
@@ -8046,7 +8070,7 @@ function filterRooms(raw) {
   if (none) { none.hidden = !(q && !shown); if (!none.hidden) none.textContent = tl('No room called “{name}”.', { name: raw.trim() }); }
 }
 function roomPickHtml(o) {
-  var rooms = pickRooms(o.centre), use = {};
+  var rooms = pickRooms(o.centre).filter(function (n) { return !o.skip || !sameRoom(n, o.skip); }), use = {};   // (moving: not the room it is already in)
   S.items.forEach(function (it) { if (it.centre === o.centre && !isReceivedRoom(it.loc)) use[it.loc] = (use[it.loc] || 0) + 1; });
   rooms.sort(function (a, b) { return (sameRoom(b, o.current) ? 1 : 0) - (sameRoom(a, o.current) ? 1 : 0) || (use[b] || 0) - (use[a] || 0) || a.localeCompare(b); });   // the current room first, then the busiest
   var idx = 0;
@@ -8071,6 +8095,7 @@ function showRoomPick(html) {
   if (byIdEl('sheet').hidden) { M = { type: 'room-pick' }; openSheet(html, null, 'rpanel'); return; }
   topSnap().sheet = function () { endRoomPick(); };   // Back from the list puts the sheet underneath back
   [].forEach.call(panel.children, function (c) { c.classList.add('rp-hide'); });
+  panel.scrollTop = 0; panel.classList.add('picking');
   var w = document.createElement('div'); w.id = 'rp-wrap'; w.className = 'rp-in'; w.innerHTML = html; panel.appendChild(w);
   setTimeout(fitSheet, 0);
   if (!NAV.restoring) stepPush('roompick', { stack: S.stack.slice(), sheet: true });
@@ -8085,6 +8110,7 @@ function endRoomPick() {
   var w = byIdEl('rp-wrap');
   if (!w) return closeSheet();
   w.parentNode.removeChild(w);
+  $('#sheet .panel').classList.remove('picking');
   [].forEach.call($('#sheet .panel').children, function (c) { c.classList.remove('rp-hide'); });
 }
 function drawEditMove() {
@@ -10225,11 +10251,6 @@ var ACT = {
   toEdit: function () { go({ name: 'edit', id: cur().id, key: cur().key, base: editBase(S.byId[cur().id]) }); },
 
   moveOpen: openMove,
-  moveCentre: function (el) {
-    M.to = el.dataset.val;
-    document.querySelectorAll('#sheet [data-act=moveCentre]').forEach(function (c) { c.classList.toggle('on', c === el); });
-    refreshMove();
-  },
   moveGo: function () {
     var it = S.byId[M.id], n = parseQty(byIdEl('m-n').value);
     if (!it || !M.to || !(n >= 1) || n > it.qty) return;
@@ -10551,22 +10572,16 @@ var ACT = {
     var it = S.byId[cur().id];
     if (!it || !it.parts) return;
     var names = it.parts.split(';').map(function (p) { var m = /^(\d+)\s+(.+)$/.exec(p.trim()); return m ? m[2] : ''; }).filter(Boolean);
-    M = { type: 'piece', id: it.id, part: names[0] || '' };
+    M = { type: 'piece', id: it.id };
     openSheet('<h2>' + tl('A piece is missing') + '</h2><p class="sub">' + esc(shown(it)) + '</p>' +
-      '<label class="lab">' + tl('Which piece?') + '</label><div class="chips picks" data-group="piece">' + names.map(function (n, i) {
-        return '<button type="button" class="chip' + (i === 0 ? ' on' : '') + '" data-act="piecePick" data-val="' + esc(n) + '">' + esc(n) + '</button>';
-      }).join('') + '</div><label class="lab">' + tl('How many?') + '</label>' + stepper('pc-n', 1, 1, 99, tl('How many?')) +
+      '<label class="lab" for="pc-part-btn">' + tl('Which piece?') + '</label>' + listField('pc-part', names[0] || '', '', tl('Which piece?'), names) + '<label class="lab">' + tl('How many?') + '</label>' + stepper('pc-n', 1, 1, 99, tl('How many?')) +
       '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="pieceGo">' + tl('Save') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
-  },
-  piecePick: function (el) {
-    M.part = el.dataset.val;
-    Array.prototype.forEach.call(document.querySelectorAll('#sheet [data-act=piecePick]'), function (c) { c.classList.toggle('on', c === el); });
   },
   pieceGo: function () {
     var n = parseQty(val('pc-n'));
     if (isNaN(n) || n < 1) return;
     busy(true, tl('Saving…'));
-    sendOrQueue('missingPiece', { itemId: M.id, part: M.part, count: n }).then(function (res) {
+    sendOrQueue('missingPiece', { itemId: M.id, part: val('pc-part'), count: n }).then(function (res) {
       busy(false); if (!res.queued) { mergeItems(res.items); rebuild(); } closeSheet(); softRender();
       toast(res.queued ? queuedMsg() : tl('Thanks, saved.'));
     }).catch(function (e) { busy(false); var er = byIdEl('m-err'); if (er) { er.textContent = e.network ? tl('Offline. Try again.') : e.message; er.hidden = false; } });
@@ -10689,8 +10704,12 @@ var ACT = {
     if (group === 'centre' && byIdEl('f-loc-btn')) byIdEl('f-loc-btn').dataset.centre = F.centre;
   },
   pickRoom: function (el) {
-    RP = { target: el.dataset.target, centre: el.dataset.centre, none: !!el.dataset.none };
-    showRoomPick(roomPickHtml({ centre: RP.centre, current: val(RP.target), none: RP.none, title: el.dataset.title || (RP.target === 'f-room' ? tl('Which room?') : tl('Which room?')) }));
+    RP = { target: el.dataset.target, centre: el.dataset.centre, none: !!el.dataset.none, skip: el.dataset.skip || '' };
+    showRoomPick(roomPickHtml({ centre: RP.centre, current: val(RP.target), none: RP.none, skip: RP.skip, title: el.dataset.title || (RP.target === 'f-room' ? tl('Which room?') : tl('Which room?')) }));
+  },
+  pickList: function (el) {
+    RP = { target: el.dataset.target, centre: '', none: false };
+    showRoomPick(listPickHtml(el.dataset.title, JSON.parse(el.dataset.list), val(RP.target)));
   },
   roomSet: function (el) { setRoomValue(el.dataset.val); },
   roomClose: function () { leaveRoomPick(); },
@@ -10699,6 +10718,7 @@ var ACT = {
     var v = val('rp-newname').trim(), er = byIdEl('rp-err');
     if (!v) { er.textContent = tl('Choose a room first.'); er.hidden = false; return; }
     if (isReceivedRoom(v)) { er.textContent = reservedMsg(); er.hidden = false; return; }
+    if (RP.skip && sameRoom(v, RP.skip)) { er.textContent = tl('It’s already in {room}.', { room: RP.skip }); er.hidden = false; return; }
     [].forEach.call(document.querySelectorAll('#sheet [data-act=roomSet]'), function (b) { if (b.dataset.val && sameRoom(b.dataset.val, v)) v = b.dataset.val; });   // a room that is there keeps its spelling
     setRoomValue(v);
   },
@@ -12148,33 +12168,14 @@ function openMoveRoom(ids) {
   var rows = ids.map(function (id) { return S.byId[id]; }).filter(Boolean);
   if (!rows.length) return;
   var one = rows.length === 1 ? rows[0] : null, centre = rows[0].centre;
-  var rooms = pickRooms(centre).filter(function (n) { return !one || !sameRoom(n, one.loc); });
-  M = { type: 'moveroom', ids: rows.map(function (r) { return r.id; }), to: '' };
+  M = { type: 'moveroom', ids: rows.map(function (r) { return r.id; }) };
   openSheet('<div class="sheetbody"><h2>' + (one ? tl('Move to another room') : esc(tl('Move {n} things', { n: rows.length }))) + '</h2>' +
     (one ? '<p class="sub">' + esc(shown(one)) + ' · ' + esc(isReceivedRoom(one.loc) ? tl('Not sorted yet') : one.loc) + '</p>' : '') +
     (one && !isLevel(one) && one.qty > 1 ? '<label class="lab" for="m-n">' + esc(tl('How many? (of {n})', { n: one.qty })) + '</label>' + stepper('m-n', 1, 1, one.qty) : '') +
-    '<label class="lab"' + (rooms.length ? '' : ' for="m-newroom"') + '>' + (rooms.length ? tl('To which room?') : tl('Room name')) + '</label>' +
-    '<div id="m-newbox"' + (rooms.length ? ' hidden' : '') + '><input id="m-newroom" class="inp" maxlength="60" autocomplete="off"' + (rooms.length ? ' placeholder="' + esc(tl('e.g. Reading corner')) + '" aria-label="' + esc(tl('New room')) + '"' : '') + '></div>' +
-    (rooms.length ? '<div class="chips picks"><button type="button" class="chip newchip" data-act="moveNew" aria-expanded="false"><i class="ce" aria-hidden="true">' + ICON.plus + '</i>' + tl('New room') + '</button>' +
-      rooms.map(function (n) { return '<button type="button" class="chip" data-act="moveTo" data-val="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' : '') + '</div>' +
+    '<label class="lab" for="m-room-btn">' + tl('To which room?') + '</label>' + roomField('m-room', '', centre, tl('Choose a room'), { skip: rows.every(function (r) { return sameRoom(r.loc, rows[0].loc); }) ? rows[0].loc : '' }) + '</div>' +
     '<div class="sheetfoot"><p class="movenote" id="m-preview" role="status" hidden></p>' + confirmBtns('moveRoomGo', tl('Move')) + '</div>', null, 'has-foot');
 }
 ACT.moveRoomOpen = function () { openMoveRoom([cur().id]); };
-function markMoveChoice(el) { [].forEach.call(document.querySelectorAll('#sheet [data-act=moveTo],#sheet [data-act=moveNew]'), function (c) { c.classList.toggle('on', c === el); if (c.dataset.act === 'moveNew') c.setAttribute('aria-expanded', String(c === el)); }); }
-ACT.moveTo = function (el) {
-  M.to = el.dataset.val;
-  markMoveChoice(el);
-  var n = byIdEl('m-newroom'); if (n) n.value = '';
-  byIdEl('m-newbox').hidden = true;
-  drawMovePreview();
-};
-ACT.moveNew = function (el) {
-  M.to = '';
-  markMoveChoice(el);
-  byIdEl('m-newbox').hidden = false;
-  drawMovePreview();
-  var n = byIdEl('m-newroom'); n.focus(); try { n.scrollIntoView({ block: 'nearest' }); } catch (e) { /* older browsers */ }
-};
 // what the room already holds of these things, and what moving will do to it
 function movePlan(ids, to, qty) {
   return ids.map(function (id) {
@@ -12207,12 +12208,12 @@ function previewText(plan, to) {
 function drawMovePreview() {
   var box = byIdEl('m-preview');
   if (!box || M.type !== 'moveroom') return;
-  var to = val('m-newroom') || M.to, n = byIdEl('m-n') ? parseQty(byIdEl('m-n').value) : NaN;
+  var to = val('m-room'), n = byIdEl('m-n') ? parseQty(byIdEl('m-n').value) : NaN;
   var text = to ? previewText(movePlan(M.ids, to, n), to) : '';
   box.textContent = text; box.hidden = !text;
   fitSheet();
 }
-document.addEventListener('input', function (e) { if (e.target && (e.target.id === 'm-n' || e.target.id === 'm-newroom')) drawMovePreview(); });
+document.addEventListener('input', function (e) { if (e.target && (e.target.id === 'm-n' || e.target.id === 'm-room')) drawMovePreview(); });
 // the message after a move, with Undo where the move can be taken back (the same numbers go back to where they came from)
 function movedMessage(plan, res, to, count) {
   var clash = plan.filter(function (p) { return p.dest; });
@@ -12260,7 +12261,7 @@ function sendMove(data, to, plan) {
   });
 }
 ACT.moveRoomGo = function () {
-  var m = M, typed = val('m-newroom'), to = typed || m.to, err = byIdEl('m-err');
+  var m = M, to = val('m-room'), err = byIdEl('m-err');
   var say = function (t) { err.textContent = t; err.hidden = false; };
   if (!to) return say(tl('Choose a room first.'));
   if (isReceivedRoom(to)) return say(reservedMsg());
@@ -12600,8 +12601,8 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '62';
-var APP_BUILT = '2026-11-29';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
+var APP_VER = '63';
+var APP_BUILT = '2026-11-30';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
