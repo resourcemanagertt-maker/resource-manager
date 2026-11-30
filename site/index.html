@@ -381,6 +381,7 @@ html[data-text="2"] #sheet .panel.picking:not(.compact){max-height:calc(min(85vh
 #sheet .panel.picking:not(.compact) .rp-in .rp-scroll{padding-left:var(--s4);padding-right:var(--s4)}
 #sheet .panel.picking:not(.compact) .rp-in .rp-foot{padding-left:var(--s4);padding-right:var(--s4);padding-bottom:calc(var(--s4) + env(safe-area-inset-bottom))}
 .backupfail + .backupgo,.backupgo + .card{margin-top:var(--s3)}
+#app .card + div.card.empty.art,#app .note + div.card.empty.art,#app .howto + div.card.empty.art{margin-top:var(--s3)}
 /* ===== v62: one design for each shared part ===== */
 details.settings[open] > summary::after{content:"–"}
 /* the link box and its Copy button are one row of one height */
@@ -4257,6 +4258,7 @@ L.ms = {
   "First 30 shown. Type more.": "30 pertama ditunjuk. Taip lagi.",
   "First 40 shown. Type more.": "40 pertama dipaparkan. Taip lagi.",
   "First aid": "Pertolongan cemas",
+  "First, in Admin open Google Sheet and save the web address of the sheet in use now. You need it to switch back.": "Mula-mula, dalam Pentadbir buka Google Sheet dan simpan alamat web helaian yang sedang digunakan. Anda memerlukannya untuk bertukar semula.",
   "First-aid kits and tools": "Kit dan alatan pertolongan cemas",
   "Flash cards and posters": "Kad imbasan dan poster",
   "Flashlight": "Lampu suluh",
@@ -4274,6 +4276,7 @@ L.ms = {
   "Glue, tape and staples": "Gam, pita dan staples",
   "Go back to {centre}": "Kembali ke {centre}",
   "Going to {room}": "Akan ke {room}",
+  "Google Drive access is off. The app’s owner needs to allow it again.": "Akses Google Drive dimatikan. Pemilik aplikasi perlu membenarkannya semula.",
   "Google Sheet": "Google Sheet",
   "Google couldn’t copy the sheet. Try again in a few minutes.": "Google tidak dapat menyalin helaian. Cuba lagi sebentar.",
   "Google said: {said}": "Google berkata: {said}",
@@ -4773,6 +4776,7 @@ L.ms = {
   "The full photo needs a connection.": "Gambar penuh memerlukan sambungan.",
   "The last copy failed": "Salinan terakhir gagal",
   "The last copy failed. Tap Back up now.": "Salinan terakhir gagal. Ketik Sandarkan sekarang.",
+  "The last copy failed: Google Drive access is off. The app’s owner needs to allow it again. New photos may not save either.": "Salinan terakhir gagal: akses Google Drive dimatikan. Pemilik aplikasi perlu membenarkannya semula. Foto baharu mungkin juga tidak disimpan.",
   "The list couldn’t open the shopping list.": "Senarai tidak dapat membuka senarai beli-belah.",
   "The list is busy. Saved on this phone; it will send by itself.": "Senarai sedang sibuk. Disimpan di telefon ini; ia akan dihantar sendiri.",
   "The list is busy. Try again in a moment.": "Senarai sibuk. Cuba sebentar lagi.",
@@ -5339,6 +5343,7 @@ L.zh = {
   "First 30 shown. Type more.": "显示前 30 个。多输入几个字。",
   "First 40 shown. Type more.": "仅显示前 40 项。请输入更多字。",
   "First aid": "急救用品",
+  "First, in Admin open Google Sheet and save the web address of the sheet in use now. You need it to switch back.": "先在管理员中打开 Google Sheet，保存当前表格的网址。切换回来时需要它。",
   "First-aid kits and tools": "急救包与工具",
   "Flash cards and posters": "识字卡和海报",
   "Flashlight": "手电筒",
@@ -5356,6 +5361,7 @@ L.zh = {
   "Glue, tape and staples": "胶水、胶带与订书钉",
   "Go back to {centre}": "返回 {centre}",
   "Going to {room}": "将放在 {room}",
+  "Google Drive access is off. The app’s owner needs to allow it again.": "Google 云端硬盘访问权限已关闭。需要应用拥有者重新授权。",
   "Google Sheet": "Google 表格",
   "Google couldn’t copy the sheet. Try again in a few minutes.": "Google 无法复制表格。请稍后再试。",
   "Google said: {said}": "Google 的提示：{said}",
@@ -5855,6 +5861,7 @@ L.zh = {
   "The full photo needs a connection.": "查看完整照片需要网络连接。",
   "The last copy failed": "上次备份失败",
   "The last copy failed. Tap Back up now.": "上次备份失败。请点“立即备份”。",
+  "The last copy failed: Google Drive access is off. The app’s owner needs to allow it again. New photos may not save either.": "上次备份失败：Google 云端硬盘访问权限已关闭。需要应用拥有者重新授权。新照片可能也无法保存。",
   "The list couldn’t open the shopping list.": "列表无法打开购物清单。",
   "The list is busy. Saved on this phone; it will send by itself.": "列表正忙。已保存在本机，会自动发送。",
   "The list is busy. Try again in a moment.": "清单正忙，请稍后再试。",
@@ -7066,6 +7073,7 @@ try {
 } catch (e) { /* no history support */ }
 
 // ---------- drawing ----------
+function notConnected() { return HOSTED && !BACKEND.id; }
 function vConnect() {
   return '<div style="padding-top:40px"><h1 class="hero">' + tl('Connect to your list') + '</h1>' +
     '<p class="sub">' + tl('Open the link your admin sent.') + '</p>' +
@@ -7101,9 +7109,15 @@ function render() {
   }
   if (S.loaded) LASTV = { name: hasCentre() ? v.name : 'pick', depth: S.stack.length };
   if (mv) { app.classList.remove('pg-fwd', 'pg-back', 'pg-fade'); void app.offsetWidth; app.classList.add('pg-' + mv.dir); setTimeout(function () { app.classList.remove('pg-fwd', 'pg-back', 'pg-fade'); }, 260); }
+  // v66: with no list connected nothing can be loaded or sent, even if the phone still holds an old copy: ask for the link.
+  // (A redraw leaves the box alone, so a link being typed is not wiped.)
+  if (notConnected()) {
+    byIdEl('nav').hidden = true;
+    if (!byIdEl('s-link')) app.innerHTML = vConnect();
+    return;
+  }
   if (!S.loaded) {
     byIdEl('nav').hidden = true;
-    if (HOSTED && !BACKEND.id) { app.innerHTML = vConnect(); return; }
     app.innerHTML = S.failed
       ? '<div class="splash"><p>' + tl('Can’t reach the list.') + '</p><p>' + tl('Check your internet.') + '</p><button class="btn primary" data-act="refresh">' + tl('Try again') + '</button>' +
         (HOSTED && WHY ? '<p class="help" style="margin-top:18px">' + tl('More detail:') + ' ' + esc(WHY) + '</p>' : '') + '</div>'
@@ -12505,13 +12519,15 @@ function vBackups(v) {
   if (!v.data) return head + '<div class="card empty centreload" role="status"><span class="lockring" aria-hidden="true"></span><h2>' + tl('Loading…') + '</h2></div>';
   var d = v.data;
   return head + '<p class="sub">' + esc(tl('A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.', { n: d.keep })) + '</p>' +
-    (d.info.failed ? '<p class="note backupfail" role="alert">' + tl('The last copy failed. Tap Back up now.') + backupWhy(d.info.why) + '</p>' : '') +
+    (d.info.failed ? '<p class="note backupfail" role="alert">' + (driveOff(d.info.why) ? tl('The last copy failed: Google Drive access is off. The app’s owner needs to allow it again. New photos may not save either.') : tl('The last copy failed. Tap Back up now.')) + backupWhy(d.info.why) + '</p>' : '') +
     '<button type="button" class="btn primary backupgo" data-act="backupNow">' + tl('Back up now') + '</button>' +
     (d.backups.length ? '<div class="card rows" style="margin-top:var(--s3)">' + d.backups.map(function (b) {
       return '<a class="rowbtn" target="_blank" rel="noopener" href="' + esc(b.url) + '"><span class="lead">' + ICON56.copy + '</span><span>' + esc(when(b.at)) + '<small>' + esc(tl(b.why)) + '</small></span>' + ICON.go + '</a>';
     }).join('') + '</div>' : emptyArt('box', tl('No copies yet.'), '', true)) +
-    '<details class="settings" data-keep="backup-how"><summary>' + tl('How to go back to a copy') + '</summary><div class="card howto" style="padding:var(--s4)"><ol><li>' + tl('Open the copy above and check it’s the one you want.') + '</li><li>' + tl('Copy its web address.') + '</li><li>' + tl('In Admin, open Google Sheet, then Switch Google Sheet, and paste it.') + '</li></ol><p class="help">' + tl('Changes made after that copy aren’t in it. The sheet you were using stays in your Drive.') + '</p></div></details>';
+    '<details class="settings" data-keep="backup-how"><summary>' + tl('How to go back to a copy') + '</summary><div class="card howto" style="padding:var(--s4)"><ol><li>' + tl('First, in Admin open Google Sheet and save the web address of the sheet in use now. You need it to switch back.') + '</li><li>' + tl('Open the copy above and check it’s the one you want.') + '</li><li>' + tl('Copy its web address.') + '</li><li>' + tl('In Admin, open Google Sheet, then Switch Google Sheet, and paste it.') + '</li></ol><p class="help">' + tl('Changes made after that copy aren’t in it. The sheet you were using stays in your Drive.') + '</p></div></details>';
 }
+// v66: Google names the permission it is missing by its address
+function driveOff(why) { return !!why && /googleapis\.com\/auth\/drive/.test(String(why.said)); }
 // v65: where the copy stopped, and Google's own words, so the cause can be found
 function backupWhy(why) {
   if (!why) return '';
@@ -12640,8 +12656,8 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '65';
-var APP_BUILT = '2026-11-30';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
+var APP_VER = '66';
+var APP_BUILT = '2026-12-01';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
@@ -12660,7 +12676,7 @@ var cached = store.get('rm_data', null);
 if (cached && cached.staff) { delete cached.staff; store.set('rm_data', cached); }
 if (cached && cached.items) { cached.items = cached.items.filter(function (x) { return !x.ro; }); applyData(cached); saveData(); }
 render();
-if (centreWaiting()) coverStart('centre', null);   // the app was closed while a centre was still loading
+if (centreWaiting() && !notConnected()) coverStart('centre', null);   // the app was closed while a centre was still loading
 setTimeout(showLost, 1500);   // closed before the "wasn't saved" popup was read: it is shown now
 refresh();
 adminEntry();
