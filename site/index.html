@@ -6456,10 +6456,28 @@ function callRaw0(fn, data) {
 function pollNow() {
   if (document.hidden || S.offline || !S.loaded || S.refreshing || (SC && SC.stream)) return Promise.resolve();
   if (Date.now() - (S.touched || 0) > 600000) return Promise.resolve();
-  return call('version', {}).then(function (res) {
+  if (S.asking) return S.asking;   // one check at a time
+  var done = function () { S.asking = null; };
+  S.asking = callRaw('version', {}).then(function (res) {
     if (S.ver == null) { S.ver = res.v; return; }
-    if (res.v !== S.ver) { S.ver = res.v; refresh(false); }
-  }).catch(function () { /* the next tick tries again */ });
+    if (res.v !== S.ver) { S.ver = res.v; S.updating = true; refresh(false); softRedraw(); }   // a small note says new numbers are on their way
+  }).catch(function () { /* the next tick tries again */ }).then(done, done);
+  return S.asking;
+}
+// v64: moving to another screen asks too, so a change made on another phone is not left waiting for the next half minute.
+// At most one such check in 5 seconds: moving again sooner books one for when the 5 seconds are up.
+function checkSoon() {
+  var gap = window.__rmPeekMs === undefined ? 5000 : window.__rmPeekMs, since = Date.now() - (S.peekAt || 0);
+  clearTimeout(S.peekT); S.peekT = 0;
+  if (since >= gap) { S.peekAt = Date.now(); pollNow(); } else S.peekT = setTimeout(checkSoon, gap - since);
+}
+var NO_PEEK = ['add', 'request', 'edit', 'countList', 'bulk', 'scanBooks', 'pick', 'conncheck'];   // forms are left alone
+function noteScreen(v) {
+  var key = viewKey(v);
+  if (key === S.seenKey) return;   // the same screen drawn again (a refresh) is not a move
+  var first = S.seenKey === undefined;
+  S.seenKey = key;
+  if (!first && NO_PEEK.indexOf(v.name) < 0) setTimeout(checkSoon, 0);
 }
 function pollTick() {
   clearTimeout(S.pollT);
@@ -6682,7 +6700,7 @@ function refresh(manual) {
     if (S.softs && S.softs.link) { softBusy(false, null, 'link'); toast(tl('Can’t reach the list yet. The sticker will open when it can.')); }
   }).then(function () {
     S.refreshing = false;
-    if (!S.refreshAgain) softBusy(false);   // another round was asked for while this one ran: the wait is not over until that one has arrived
+    if (!S.refreshAgain) { S.updating = false; softBusy(false); }   // another round was asked for while this one ran: the wait is not over until that one has arrived
     if (!S.refreshAgain && S.sayUpdated) { S.sayUpdated = false; if (!S.offline) setTimeout(function () { toast(tl('Your list is up to date.')); }, 450); }   // after the ring has gone
     softRender();
     applyLink();
@@ -7083,6 +7101,7 @@ function render() {
   if (S.sel && !(v.name === 'room' && S.sel.loc === v.loc)) S.sel = null;
   if (S.gate) { byIdEl('nav').hidden = true; app.innerHTML = vGate(); drawCover(); return; }
   if (!hasCentre()) v = { name: 'pick' };
+  noteScreen(v);
   var views = { home: vHome, item: vItem, add: vAdd, request: vRequest, edit: vEdit, low: vLow, count: vRooms,
     countList: vCountList, more: vMore, requests: vRequests, admin: vAdmin, pick: vPick, labels: vLabels,
     rooms: vRooms, room: vRoom, adminRooms: vAdminRooms, adminTypes: vAdminTypes, adminType: vAdminType, unknown: vUnknown, scanBooks: vScanBooks, needName: vAttention, allitems: vAllItems, starter: vStarter, settings: vMore, removed: vRemoved, adminPin: vAdminPin, adminSheet: vAdminSheet, adminHist: vAdminHist, adminLinks: vAdminLinks, adminTest: vAdminTest, adminCentres: vAdminCentres, howto: vHowto, conncheck: vConncheck, overview: vOverview, backups: vBackups, phones: vPhones };
@@ -7216,8 +7235,8 @@ function drawChrome(v) {
   var n = S.outbox.length, msg = '', dock = '';
   if (n && S.sync) {
     dock = '<div class="notice sendingnote"><span><i class="minispin" aria-hidden="true"></i>' + tl('Sending what was waiting ({n})…', { n: n }) + '</span></div>';
-  } else if (S.softQuiet) {
-    dock = '<div class="notice sendingnote"><span><i class="minispin" aria-hidden="true"></i>' + esc(S.softQuiet) + '</span></div>';
+  } else if (S.softQuiet || (S.updating && !S.offline && !n)) {
+    dock = '<div class="notice sendingnote"><span><i class="minispin" aria-hidden="true"></i>' + esc(S.softQuiet || tl('Updating the list…')) + '</span></div>';
   } else if (n && S.offline) {
     var tried = S.tried && Date.now() - S.tried.at < 8000;
     dock = '<div class="notice' + (tried && S.tried.pulse ? ' pulse' : '') + '"><span>' + (tried ? tl('Still offline. {n} waiting.', { n: n }) : !phoneHasNoSignal() ? '<i class="minispin" aria-hidden="true"></i>' + tl('Checking the connection… {n} waiting.', { n: n }) : n === 1 ? tl('1 change will send when you’re online.') : tl('{n} changes will send when you’re online.', { n: n })) +
@@ -10084,6 +10103,7 @@ var ACT = {
     if (j >= 0) { NAV.drop = 0; NAV.deferred = []; S.stack = fresh; stepBack(NAV.chain.length - 1 - j, function () { stepReplace(); }); render(); window.scrollTo(0, 0); }
     else if (topSnap().stack.length === 1 && topSnap().stack[0].name === to) { S.stack = fresh; stepReplace(); render(); window.scrollTo(0, 0); }
     else { S.stack = fresh; stepPush('tab', { stack: fresh.slice(), sheet: false }); render(); window.scrollTo(0, 0); }
+    checkSoon();
   },
   go: function (el) { if (el.dataset.to === 'requests') loadRequests(); go({ name: el.dataset.to }); },
   back: back,
@@ -12601,7 +12621,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '63';
+var APP_VER = '64';
 var APP_BUILT = '2026-11-30';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
