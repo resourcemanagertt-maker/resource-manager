@@ -380,6 +380,7 @@ html[data-text="2"] #sheet .panel.picking:not(.compact){max-height:calc(min(85vh
 #sheet .panel.picking:not(.compact) .rp-in .rp-head{padding:var(--s5) var(--s4) var(--s2)}
 #sheet .panel.picking:not(.compact) .rp-in .rp-scroll{padding-left:var(--s4);padding-right:var(--s4)}
 #sheet .panel.picking:not(.compact) .rp-in .rp-foot{padding-left:var(--s4);padding-right:var(--s4);padding-bottom:calc(var(--s4) + env(safe-area-inset-bottom))}
+.backupfail + .backupgo,.backupgo + .card{margin-top:var(--s3)}
 /* ===== v62: one design for each shared part ===== */
 details.settings[open] > summary::after{content:"–"}
 /* the link box and its Copy button are one row of one height */
@@ -4275,6 +4276,7 @@ L.ms = {
   "Going to {room}": "Akan ke {room}",
   "Google Sheet": "Google Sheet",
   "Google couldn’t copy the sheet. Try again in a few minutes.": "Google tidak dapat menyalin helaian. Cuba lagi sebentar.",
+  "Google said: {said}": "Google berkata: {said}",
   "Half": "Separuh",
   "Here now: {list}": "Di sini sekarang: {list}",
   "Hi, can {me} borrow some {name} from {centre}?": "Hai, boleh {me} pinjam {name} daripada {centre}?",
@@ -4307,6 +4309,7 @@ L.ms = {
   "It is on more than one item.": "Ia ada pada lebih daripada satu barang.",
   "It isn’t on the list saved on this phone, and the latest list can’t be reached. Adding something new needs a connection.": "Ia tiada dalam senarai yang disimpan pada telefon ini, dan senarai terkini tidak dapat dicapai. Menambah barang baharu memerlukan sambungan.",
   "It needs a connection.": "Ia memerlukan sambungan.",
+  "It stopped while {step}.": "Ia terhenti semasa {step}.",
   "It was already here. Only the barcode was saved. Use “Add more” for stock.": "Ia sudah ada di sini. Hanya kod bar disimpan. Guna “Tambah lagi” untuk stok.",
   "Item removed": "Barang dibuang",
   "Its items move too.": "Barangnya turut berpindah.",
@@ -4768,8 +4771,8 @@ L.ms = {
   "The PIN is 6 digits.": "PIN ialah 6 digit.",
   "The barcode is on “{name}”. Choose what it really is.": "Kod bar ini ada pada “{name}”. Pilih apa sebenarnya.",
   "The full photo needs a connection.": "Gambar penuh memerlukan sambungan.",
-  "The last automatic copy failed. Tap Back up now.": "Salinan automatik terakhir gagal. Ketik Sandarkan sekarang.",
   "The last copy failed": "Salinan terakhir gagal",
+  "The last copy failed. Tap Back up now.": "Salinan terakhir gagal. Ketik Sandarkan sekarang.",
   "The list couldn’t open the shopping list.": "Senarai tidak dapat membuka senarai beli-belah.",
   "The list is busy. Saved on this phone; it will send by itself.": "Senarai sedang sibuk. Disimpan di telefon ini; ia akan dihantar sendiri.",
   "The list is busy. Try again in a moment.": "Senarai sibuk. Cuba sebentar lagi.",
@@ -4951,6 +4954,7 @@ L.ms = {
   "box": "kotak",
   "broken or missing": "rosak atau hilang",
   "checked {when}": "disemak {when}",
+  "copying the sheet": "menyalin helaian",
   "e.g. 2 puzzle pieces lost": "cth. 2 kepingan puzzle hilang",
   "e.g. 3 keys, 3 locks": "cth. 3 kunci, 3 mangga",
   "e.g. Reading corner": "cth. Sudut bacaan",
@@ -4972,10 +4976,13 @@ L.ms = {
   "now": "kini",
   "on the shopping list": "dalam senarai beli-belah",
   "one emoji": "satu emoji",
+  "opening the backup folder": "membuka folder sandaran",
+  "opening the sheet in Google Drive": "membuka helaian di Google Drive",
   "pack": "bungkus",
   "pcs": "biji",
   "phone {tag}": "telefon {tag}",
   "running low": "tinggal sedikit",
+  "saving the latest changes": "menyimpan perubahan terkini",
   "scan to count this shelf": "imbas untuk kira rak ini",
   "seen {when}": "dilihat {when}",
   "set": "set",
@@ -5351,6 +5358,7 @@ L.zh = {
   "Going to {room}": "将放在 {room}",
   "Google Sheet": "Google 表格",
   "Google couldn’t copy the sheet. Try again in a few minutes.": "Google 无法复制表格。请稍后再试。",
+  "Google said: {said}": "Google 的提示：{said}",
   "Half": "一半",
   "Here now: {list}": "这里现有：{list}",
   "Hi, can {me} borrow some {name} from {centre}?": "你好，{me} 可以向 {centre} 借一些{name}吗？",
@@ -5383,6 +5391,7 @@ L.zh = {
   "It is on more than one item.": "多个物品用了这个条码。",
   "It isn’t on the list saved on this phone, and the latest list can’t be reached. Adding something new needs a connection.": "这部手机保存的清单里没有它，而且现在无法取得最新清单。添加新物品需要网络连接。",
   "It needs a connection.": "需要网络连接。",
+  "It stopped while {step}.": "停在这一步：{step}。",
   "It was already here. Only the barcode was saved. Use “Add more” for stock.": "这里已经有它了。只保存了条码。要增加库存请用“添加更多”。",
   "Item removed": "物品已删除",
   "Its items move too.": "里面的物品也会跟着改。",
@@ -5844,8 +5853,8 @@ L.zh = {
   "The PIN is 6 digits.": "PIN 是 6 位数字。",
   "The barcode is on “{name}”. Choose what it really is.": "这个条码记在“{name}”上。请选择它实际是什么。",
   "The full photo needs a connection.": "查看完整照片需要网络连接。",
-  "The last automatic copy failed. Tap Back up now.": "上次自动备份失败。请点“立即备份”。",
   "The last copy failed": "上次备份失败",
+  "The last copy failed. Tap Back up now.": "上次备份失败。请点“立即备份”。",
   "The list couldn’t open the shopping list.": "列表无法打开购物清单。",
   "The list is busy. Saved on this phone; it will send by itself.": "列表正忙。已保存在本机，会自动发送。",
   "The list is busy. Try again in a moment.": "清单正忙，请稍后再试。",
@@ -6027,6 +6036,7 @@ L.zh = {
   "box": "盒",
   "broken or missing": "损坏或缺失",
   "checked {when}": "{when} 核对",
+  "copying the sheet": "复制表格",
   "e.g. 2 puzzle pieces lost": "例如：丢了 2 块拼图",
   "e.g. 3 keys, 3 locks": "例如：3 把钥匙、3 把锁",
   "e.g. Reading corner": "例如：阅读角",
@@ -6048,10 +6058,13 @@ L.zh = {
   "now": "现在",
   "on the shopping list": "在购物清单上",
   "one emoji": "一个表情符号",
+  "opening the backup folder": "打开备份文件夹",
+  "opening the sheet in Google Drive": "在 Google 云端硬盘中打开表格",
   "pack": "包",
   "pcs": "个",
   "phone {tag}": "手机 {tag}",
   "running low": "快不够",
+  "saving the latest changes": "保存最新更改",
   "scan to count this shelf": "扫码盘点这个架子",
   "seen {when}": "{when} 使用过",
   "set": "套",
@@ -12492,19 +12505,25 @@ function vBackups(v) {
   if (!v.data) return head + '<div class="card empty centreload" role="status"><span class="lockring" aria-hidden="true"></span><h2>' + tl('Loading…') + '</h2></div>';
   var d = v.data;
   return head + '<p class="sub">' + esc(tl('A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.', { n: d.keep })) + '</p>' +
-    (d.info.failed ? '<p class="note" role="alert">' + tl('The last automatic copy failed. Tap Back up now.') + '</p>' : '') +
-    '<button type="button" class="btn primary" data-act="backupNow">' + tl('Back up now') + '</button>' +
+    (d.info.failed ? '<p class="note backupfail" role="alert">' + tl('The last copy failed. Tap Back up now.') + backupWhy(d.info.why) + '</p>' : '') +
+    '<button type="button" class="btn primary backupgo" data-act="backupNow">' + tl('Back up now') + '</button>' +
     (d.backups.length ? '<div class="card rows" style="margin-top:var(--s3)">' + d.backups.map(function (b) {
       return '<a class="rowbtn" target="_blank" rel="noopener" href="' + esc(b.url) + '"><span class="lead">' + ICON56.copy + '</span><span>' + esc(when(b.at)) + '<small>' + esc(tl(b.why)) + '</small></span>' + ICON.go + '</a>';
     }).join('') + '</div>' : emptyArt('box', tl('No copies yet.'), '', true)) +
     '<details class="settings" data-keep="backup-how"><summary>' + tl('How to go back to a copy') + '</summary><div class="card howto" style="padding:var(--s4)"><ol><li>' + tl('Open the copy above and check it’s the one you want.') + '</li><li>' + tl('Copy its web address.') + '</li><li>' + tl('In Admin, open Google Sheet, then Switch Google Sheet, and paste it.') + '</li></ol><p class="help">' + tl('Changes made after that copy aren’t in it. The sheet you were using stays in your Drive.') + '</p></div></details>';
+}
+// v65: where the copy stopped, and Google's own words, so the cause can be found
+function backupWhy(why) {
+  if (!why) return '';
+  var steps = { save: tl('saving the latest changes'), open: tl('opening the sheet in Google Drive'), folder: tl('opening the backup folder'), copy: tl('copying the sheet') };
+  return '<br>' + esc(tl('It stopped while {step}.', { step: steps[why.step] || why.step })) + '<br>' + esc(tl('Google said: {said}', { said: why.said }));
 }
 ACT.backupRetry = function () { var v = cur(); v.err = ''; v.data = null; render(); };
 ACT.backupNow = function () {
   var v = cur();
   busy(true, tl('Backing up…'));
   callB('adminBackups', { op: 'now', pin: S.pin }).then(function (res) { busy(false); v.data = res; S.backup = res.info; render(); toast(tl('Backed up.')); })
-    .catch(function (e) { busy(false); toast(e.network ? tl('Offline. Try again.') : e.message); });
+    .catch(function (e) { busy(false); toast(e.network ? tl('Offline. Try again.') : e.message); if (!e.network) loadBackups(v); });   // the page then says why
 };
 
 // ----- admin: phones (approval) -----
@@ -12621,7 +12640,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '64';
+var APP_VER = '65';
 var APP_BUILT = '2026-11-30';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
