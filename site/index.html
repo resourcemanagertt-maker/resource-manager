@@ -283,7 +283,7 @@ html[data-text] .search input{font-size:16px}
 .pickrow .pk::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--on-brand);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .pickrow.off .pk{background:var(--surface);border-color:var(--line-strong)}
 .pickrow.off .pk::after{display:none}
-.pickrow.off{opacity:.6}
+/* (a row that is not ticked is not faded: it has to be read before it can be chosen; the box shows what is ticked) */
 .cline .tk{flex:1 1 150px;display:flex;align-items:center;gap:var(--s2);text-align:left;min-height:44px}
 .cline .tk .cm{flex:none;width:24px;height:24px;border:2px solid var(--line-strong);border-radius:50%;background:var(--surface);position:relative}
 .cline.ticked .tk .cm{background:var(--brand);border-color:var(--brand)}
@@ -1078,6 +1078,11 @@ html[data-text] #sheet .panel.compact{max-height:calc(100% - 8px)}
 #sheet .panel.compact .rp-in .rp-head > .inp{width:100%}
 #sheet .panel.compact .rp-scroll{overflow:visible;min-height:0;height:auto;max-height:none;flex:none;background:none}
 #sheet .panel.compact .rp-foot{border-top:1px solid var(--line-strong)}
+/* a picker laid over a popup that has fixed buttons: that popup has no side space of its own, so the picker brings it */
+#sheet .panel.picking.compact{padding:0}
+#sheet .panel.picking.compact > #rp-wrap.rp-in{padding:0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom))}
+/* a short screen with bigger text: the list of rooms gives up height, so the title, × and the buttons all stay inside the popup */
+@media (max-height:700px){html[data-text="1"] #sheet .panel:not(.compact) .rp-scroll,html[data-text="2"] #sheet .panel:not(.compact) .rp-scroll{min-height:0}}
 .menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
 .menu-head h2{margin:0;overflow-wrap:anywhere}
 #sheet .opt + .btn{margin-top:var(--s4)}
@@ -7432,7 +7437,7 @@ function lowStripHtml() {
   return '<h2 class="sec">' + tl('Running low') + '</h2><div class="list">' + lows.slice(0, 2).map(function (it) {
     return '<button class="card item" data-act="open" data-key="' + esc(RMSearch.norm(it.name)) + '" data-id="' + esc(it.id) + '">' +
       tile(it, it.cat) + '<span class="body"><span class="name">' + esc(shown(it)) + '</span><span class="line"><span class="badge low">' +
-      (isLevel(it) ? LEVEL_LABELS[it.qty] : tl('{amount} left', { amount: amount(it.qty, it.unit) })) + '</span> ' + esc(it.loc) + '</span></span></button>';
+      esc(isLevel(it) ? LEVEL_LABELS[it.qty] : tl('{amount} left', { amount: amount(it.qty, it.unit) })) + '</span> ' + esc(it.loc) + '</span></span></button>';
   }).join('') + '</div>' +
     (lows.length > 2 ? '<button class="btn quiet" data-act="nav" data-to="low">' + tl('See all') + ' ' + lows.length + '</button>' : '');
 }
@@ -7724,7 +7729,7 @@ function vItem(v) {
       (many ? '<span class="dot"></span>' : '') +
       '<span class="where">' + esc(r.centre) + ' · ' + esc(r.loc) +
       (badges(r) ? '<small>' + badges(r) + '</small>' : '') +
-      '<small>' + (r.parts ? r.parts.split(';').join(' +') + ' · ' : '') + (!isLevel(r) && r.min > 0 ? tl('Low at {n}', { n: r.min }) + ' · ' : '') + (r.counted ? tl('Checked {when}', { when: ago(r.counted) }) : tl('Not checked yet')) + '</small></span>' +
+      '<small>' + (r.parts ? esc(r.parts.split(';').join(' +')) + ' · ' : '') + (!isLevel(r) && r.min > 0 ? tl('Low at {n}', { n: r.min }) + ' · ' : '') + (r.counted ? tl('Checked {when}', { when: ago(r.counted) }) : tl('Not checked yet')) + '</small></span>' +
       '<span class="qty' + (low(r) ? ' low' : '') + '">' + (isLevel(r) ? LEVEL_LABELS[r.qty] : r.qty + '<small>' + esc(unitFor(r.qty, r.unit)) + '</small>') + '</span>' +
       '</' + (many ? 'button' : 'div') + '>';
   }).join('');
@@ -7734,7 +7739,7 @@ function vItem(v) {
     (can ? '<button type="button" class="cambtn" data-act="photoItem" aria-label="' + tl('Photo and notes') + '"><span aria-hidden="true">📷</span></button>' : '') + '</span><div style="min-width:0"><h1 class="name">' + esc(g.dname) + '</h1>' +
     (g.dalt ? '<p class="line">' + esc(g.dalt) + '</p>' : '') +
     (needBadgeHtml(needSetFor(g.rows, g), g.rows) ? '<p class="line">' + needBadgeHtml(needSetFor(g.rows, g), g.rows) + '</p>' : '') +
-    (many ? '<p class="line"><b>' + groupSummary(sum) + '</b> ' + esc(tl('in {n} places', { n: full.length })) + '</p>' : '') + '</div></div>' +
+    (many ? '<p class="line"><b>' + esc(groupSummary(sum)) + '</b> ' + esc(tl('in {n} places', { n: full.length })) + '</p>' : '') + '</div></div>' +
     (v.scanned ? scanNoteHtml(v, g) : '') +
     (sel.pend ? '<p class="note" role="status">' + tl('Waiting to send. You can change it once it has been sent.') + '</p>' : '') +
     (many ? '' : itemActions(sel, many)) + (places ? '<div class="card">' + places + '</div>' : '') +
@@ -7854,7 +7859,7 @@ function openStock(dir) {
   M = { type: 'stock', id: it.id, dir: dir };
   var none = dir < 0 && it.qty === 0;
   openSheet('<h2>' + (dir > 0 ? tl('Add more') : tl('Take some')) + '</h2>' +
-    '<p class="sub">' + esc(shown(it)) + '<br>' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + tl('now') + ' <b>' + amount(it.qty, it.unit) + '</b></p>' +
+    '<p class="sub">' + esc(shown(it)) + '<br>' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + tl('now') + ' <b>' + esc(amount(it.qty, it.unit)) + '</b></p>' +
     (none ? '<p class="err">' + tl('None here.') + '</p>' :
       '<label class="lab" for="m-n">' + (dir > 0 ? tl('How many?') : tl('How many?')) + '</label>' +
       stepper('m-n', 1, 1, dir > 0 ? 99999 : it.qty) +
@@ -7882,7 +7887,7 @@ function openMove() {
   if (!it) return;
   var others = S.centres.filter(function (c) { return c !== it.centre; });
   M = { type: 'move', id: it.id, to: others.length === 1 ? others[0] : '' };
-  openSheet(footed('<h2>' + tl('Send to another centre') + '</h2><p class="sub">' + esc(shown(it)) + '<br>' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + tl('now') + ' <b>' + amount(it.qty, it.unit) + '</b></p>' +
+  openSheet(footed('<h2>' + tl('Send to another centre') + '</h2><p class="sub">' + esc(shown(it)) + '<br>' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + tl('now') + ' <b>' + esc(amount(it.qty, it.unit)) + '</b></p>' +
     '<label class="lab" for="m-to-btn">' + tl('Send to') + '</label>' + listField('m-to', M.to, tl('Choose a centre'), tl('Send to'), others) +
     '<label class="lab" for="m-n">' + tl('How many?') + '</label>' + stepper('m-n', 1, 1, it.qty) + '<p class="help" id="m-help"></p>' +
     '<div id="m-wherebox" hidden><label class="lab" for="m-loc-btn">' + tl('Which room?') + ' <i>' + tl('(optional)') + '</i></label>' +
@@ -8473,7 +8478,7 @@ function vLow() {
       var spare = spareOf(it);
       return card(it, (isLevel(it)
         ? '<span class="line"><span class="badge low">' + LEVEL_LABELS[it.qty] + '</span></span>'
-        : '<span class="line"><span class="badge low">' + tl('{amount} left', { amount: amount(it.qty, it.unit) }) + '</span> ' + esc(tl('needs {min}', { min: it.min })) + '</span>') +
+        : '<span class="line"><span class="badge low">' + esc(tl('{amount} left', { amount: amount(it.qty, it.unit) })) + '</span> ' + esc(tl('needs {min}', { min: it.min })) + '</span>') +
         (!S.admin ? '' : spare.length ? '<span class="line">' + spare.map(function (r) { return esc(tl('{centre} has {amount}', { centre: r.centre, amount: qtyText(r) })); }).join(' · ') + '</span>'
           : '<span class="line nootherline">' + esc(tl('No other centre has spare')) + '</span>'));   // staff are not sent other centres, so nothing is claimed about them
     }).join('') + '</div>' : emptyArt('yay', tl('Nothing is running low.'), '<p>' + tl('All stocked up.') + '</p>', broken.length > 0)) +
@@ -10457,7 +10462,7 @@ var ACT = {
     busy(true, tl('Saving…'));
     callB('unlinkBarcode', { itemId: m.id, barcode: m.code }).then(function (res) {
       busy(false); mergeItems(res.items); rebuild(); closeSheet(); drawCodes(); toast(tl('Removed.'));
-    }).catch(function (err) { busy(false); var e = byIdEl('m-err'); if (e) { e.textContent = err.network ? tl('Offline. Try again later.') : err.message; e.hidden = false; } });
+    }).catch(function (err) { busy(false); var e = byIdEl('m-err'), said = err.network ? tl('Offline. Try again later.') : err.message; if (e) { e.textContent = said; e.hidden = false; } else toast(said); });
   },
   addInRoom: function () { var v = cur(); SC.here = null; go({ name: 'add', key: v.key, scan: true, barcode: v.scanned }); },
   scanAgain: function () {
@@ -10618,7 +10623,7 @@ var ACT = {
     busy(true, tl('Saving…'));
     callB('addRoom', { centre: myCentre(), name: name }).then(function (res) {
       busy(false); S.rooms = res.rooms || S.rooms; saveData(); closeSheet(); render(); toast(tl('Saved.'));
-    }).catch(function (err) { busy(false); var x = byIdEl('m-err'); if (x) { x.textContent = err.network ? tl('Offline. Try again later.') : err.message; x.hidden = false; } });
+    }).catch(function (err) { busy(false); var x = byIdEl('m-err'), said = err.network ? tl('Offline. Try again later.') : err.message; if (x) { x.textContent = said; x.hidden = false; } else toast(said); });
   },
   myRoomRename: function () {
     if (offlineNow()) return needNet();
@@ -10671,7 +10676,7 @@ var ACT = {
     sendOrQueue('missingPiece', { itemId: M.id, part: val('pc-part'), count: n }).then(function (res) {
       busy(false); if (!res.queued) { mergeItems(res.items); rebuild(); } closeSheet(); softRender();
       toast(res.queued ? queuedMsg() : tl('Thanks, saved.'));
-    }).catch(function (e) { busy(false); var er = byIdEl('m-err'); if (er) { er.textContent = e.network ? tl('Offline. Try again.') : e.message; er.hidden = false; } });
+    }).catch(sheetErr);
   },
   starterOpen: function (el) {
     var s = (S.starter || []).filter(function (x) { return x.id === el.dataset.id; })[0];
@@ -10720,7 +10725,7 @@ var ACT = {
     call('starterStart', { pin: S.pin, centre: M.centre }).then(function (res) {
       busy(false); S.starter = res.starter || []; saveData(); closeSheet(); softRender();
       toast(res.offered ? tl('{n} things offered to confirm.', { n: res.offered }) : tl('Nothing new to offer.'));
-    }).catch(function (e) { busy(false); var er = byIdEl('m-err'); if (er) { er.textContent = e.network ? tl('Offline. Try again.') : e.message; er.hidden = false; } });
+    }).catch(sheetErr);
   },
   nameGo: function (el) {
     var id = el.dataset.id, name = val('nn-' + id);
@@ -11045,10 +11050,7 @@ var ACT = {
       }
       toast(tl('Removed.'), tl('Undo'), function () { putBack(id); });
     }).catch(function (e) {
-      busy(false);
-      var err = byIdEl('m-err');
-      err.textContent = e.network ? tl('Offline. Try again.') : e.message;
-      err.hidden = false;
+      sheetErr(e);   // the popup may be gone by the time the failure arrives: then it is said in a message
     });
   },
   csv: function () {
@@ -11100,7 +11102,7 @@ var ACT = {
     busy(true, tl('Saving…'));
     callB('adminRooms', { pin: S.pin, op: 'icon', centre: m.centre, name: m.name, icon: icon }).then(function (res) {
       S.rooms = res.rooms || []; saveData(); busy(false); closeSheet(); render(); toast(tl('Saved.'));
-    }).catch(function (e) { busy(false); var er = byIdEl('m-err'); if (er) { er.textContent = e.network ? tl('Offline. Try again.') : e.message; er.hidden = false; } });
+    }).catch(sheetErr);
   },
   roomRename: function (el) {
     M = { type: 'room', op: 'rename', centre: el.dataset.centre, name: el.dataset.val };
@@ -11248,10 +11250,7 @@ var ACT = {
       go({ name: 'admin' });
       if (pin.length !== 6) toast(tl('Choose a 6-digit PIN: Admin › Change PIN.'));
     }).catch(function (e) {
-      busy(false);
-      var err = byIdEl('m-err');
-      err.textContent = e.network ? tl('Offline. Try again.') : e.message;
-      err.hidden = false;
+      sheetErr(e);   // the popup may be gone by the time the failure arrives: then it is said in a message
     });
   },
   sheetChange: function () {
@@ -11401,10 +11400,7 @@ var ACT = {
       saveData(); rebuild(); closeSheet(); render();
       toast(m.op === 'add' ? tl('Added.') : m.op === 'rename' ? tl('Renamed.') : tl('Removed.'));
     }).catch(function (e) {
-      busy(false);
-      var err = byIdEl('m-err');
-      err.textContent = e.network ? tl('Offline. Try again.') : e.message;
-      err.hidden = false;
+      sheetErr(e);   // the popup may be gone by the time the failure arrives: then it is said in a message
     });
   },
   adminLeaveAll: function () {
@@ -11416,7 +11412,7 @@ var ACT = {
     busy(true, tl('Saving…'));
     S.pinBusy = true;
     callB('adminSignOutAll', { pin: S.pin }).then(function () { S.pinBusy = false; busy(false); closeSheet(); ACT.adminLeave(); toast(tl('Signed out everywhere.')); })
-      .catch(function (e) { S.pinBusy = false; busy(false); var er = byIdEl('m-err'); er.textContent = e.network ? tl('Offline. Try again.') : e.message; er.hidden = false; });
+      .catch(function (e) { S.pinBusy = false; sheetErr(e); });
   },
   adminLeave: function (el) {
     if (el && el.dataset && !S.locked && !el.__left) {   // tapped: a short loading state first (the programmatic call, after "sign out everywhere", has had its own)
@@ -11447,9 +11443,7 @@ var ACT = {
     call('withdrawRequest', { id: M.id, phone: phoneCode() }).then(function () {
       closeSheet(); loadRequests(); toast(tl('Suggestion withdrawn.'));
     }).catch(function (e) {
-      busy(false);
-      var err = byIdEl('m-err');
-      err.textContent = e.network ? tl('Offline. Try again.') : e.message; err.hidden = false;
+      sheetErr(e);   // the popup may be gone by the time the failure arrives: then it is said in a message
     });
   },
   decideGo: function () {
@@ -12701,9 +12695,9 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '68';          // the build number: up by one every release
+var APP_VER = '69';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
-var APP_BUILT = '2026-12-01';   // bump the date each release
+var APP_BUILT = '2026-12-02';   // bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
