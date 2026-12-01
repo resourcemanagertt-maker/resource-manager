@@ -1074,8 +1074,8 @@ html[data-text] #sheet .panel.compact{max-height:calc(100% - 8px)}
 #sheet .panel.compact .rp-in .rp-head > *{margin-left:0;margin-right:0}
 #sheet .panel.compact .rp-title{position:sticky;top:0;z-index:3;margin:0;padding:var(--s3) var(--s4);background:var(--paper);border-bottom:1px solid var(--line)}
 #sheet .panel.compact .rp-in .rp-title{padding-left:0;padding-right:0}
-#sheet .panel.compact .rp-head > #rp-q{width:calc(100% - 2 * var(--s4))}
-#sheet .panel.compact .rp-in .rp-head > #rp-q{width:100%}
+#sheet .panel.compact .rp-head > .inp{width:calc(100% - 2 * var(--s4))}
+#sheet .panel.compact .rp-in .rp-head > .inp{width:100%}
 #sheet .panel.compact .rp-scroll{overflow:visible;min-height:0;height:auto;max-height:none;flex:none;background:none}
 #sheet .panel.compact .rp-foot{border-top:1px solid var(--line-strong)}
 .menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
@@ -1313,6 +1313,28 @@ div.card.empty.art.mid{min-height:min(32vh,260px);gap:var(--s2)}
 .remrow .chip{flex:none;margin:0;min-height:44px}
 .meadmin{display:block;margin:var(--s5) auto 0;min-height:44px;color:var(--muted)}
 .titleinfo{display:flex;align-items:center;gap:var(--s2)}
+/* ===== v67: nothing moves or hides while someone types ===== */
+/* a popup whose contents change under the finger keeps one height, so its top, its search box and its choices stay where they are */
+#sheet .panel:has(#lp-q):not(.compact),#sheet .panel:has(#rp-q):not(.compact),#sheet .panel:has(#m-sq),#sheet .panel:has([data-act=kindMode]){height:min(85vh,640px);max-height:min(85vh,640px)}
+html[data-text="1"] #sheet .panel:has(#lp-q):not(.compact),html[data-text="1"] #sheet .panel:has(#rp-q):not(.compact),html[data-text="1"] #sheet .panel:has(#m-sq),html[data-text="1"] #sheet .panel:has([data-act=kindMode]){height:calc(min(85vh,640px) / 1.15);max-height:calc(min(85vh,640px) / 1.15)}
+html[data-text="2"] #sheet .panel:has(#lp-q):not(.compact),html[data-text="2"] #sheet .panel:has(#rp-q):not(.compact),html[data-text="2"] #sheet .panel:has(#m-sq),html[data-text="2"] #sheet .panel:has([data-act=kindMode]){height:calc(min(85vh,640px) / 1.3);max-height:calc(min(85vh,640px) / 1.3)}
+#sheet .panel.picking:not(.compact):has(#rp-q) > #rp-wrap.rp-in{flex:1 1 auto}
+#sheet .panel.compact:has(#lp-q),#sheet .panel.compact:has(#rp-q),html[data-text] #sheet .panel.compact:has(#lp-q),html[data-text] #sheet .panel.compact:has(#rp-q){height:calc(100% - 8px)}
+/* keyboard up: the bars stop floating over the box, and messages come from the top */
+body.typing #nav{display:none}
+body.typing .savebar{position:static;padding-left:0;padding-right:0;background:none}
+body.typing .addbar{position:static}
+body.typing #pops{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
+/* (a standing notice, such as "no signal", waits until the keyboard is away: at the top it would sit on the search box) */
+body.typing #dock{display:none}
+body.typing #toast{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
+body.typing #pops #toast{top:auto}
+/* a very long name with no spaces wraps inside a popup instead of letting it slide sideways */
+#sheet .panel{overflow-wrap:break-word}
+#sheet .panel h2,#sheet .panel p,#sheet .panel .sub,#sheet .panel .sub b,#sheet .panel p b,#sheet .panel .opt span{overflow-wrap:anywhere;min-width:0}
+/* (filter buttons are left alone, so "electronics" stays whole; only one whose name has a very long unbroken word may break it) */
+#sheet .panel .chip.longword{min-width:0}
+#sheet .panel .chip.longword .cl,#sheet .panel .chip.longword .cl > span{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -4043,7 +4065,6 @@ L.ms = {
   "All rooms": "Semua bilik",
   "All stocked up.": "Stok semuanya mencukupi.",
   "Almost out": "Hampir habis",
-  "Alpha · version {v} · updated {date}": "Alpha · versi {v} · dikemas kini {date}",
   "Already asked": "Sudah diminta",
   "Already asked at {centre}: {who}. Tap “Me too” to add yours.": "Sudah diminta di {centre}: {who}. Ketik “Saya juga” untuk menambah anda.",
   "Already have in 1 place": "Sudah ada di 1 tempat",
@@ -4098,6 +4119,7 @@ L.ms = {
   "Baskets and bins": "Bakul dan tong",
   "Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).": "Sebelum hidupkan kelulusan: di tab Setup helaian, tambah tetapan bernama Developer PIN (6 digit atau lebih, bukan PIN admin).",
   "Best match": "Paling padan",
+  "Beta · version {v} · updated {date}": "Beta · versi {v} · dikemas kini {date}",
   "Board and card games": "Permainan papan dan kad",
   "Boards and notice boards": "Papan dan papan kenyataan",
   "Books": "Buku",
@@ -5128,7 +5150,6 @@ L.zh = {
   "All rooms": "所有房间",
   "All stocked up.": "库存都很充足。",
   "Almost out": "快没了",
-  "Alpha · version {v} · updated {date}": "Alpha · 版本 {v} · 更新于 {date}",
   "Already asked": "已经有人申请",
   "Already asked at {centre}: {who}. Tap “Me too” to add yours.": "{centre} 已有人申请：{who}。点“我也要”加上你。",
   "Already have in 1 place": "已有 1 处",
@@ -5183,6 +5204,7 @@ L.zh = {
   "Baskets and bins": "篮子与垃圾桶",
   "Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).": "开启审批前：在表格的 Setup 页添加名为 Developer PIN 的设置（至少 6 位，不能与管理员 PIN 相同）。",
   "Best match": "最相关",
+  "Beta · version {v} · updated {date}": "Beta · 版本 {v} · 更新于 {date}",
   "Board and card games": "棋牌游戏",
   "Boards and notice boards": "展示板与布告栏",
   "Books": "图书",
@@ -7099,6 +7121,8 @@ function render() {
   if (SC && SC.photo && SC.at !== cur()) camStop();   // Back left the page the photo card belonged to: it goes with it
   if (S.lockSettled) lockUI(false);
   var app = byIdEl('app'), v = cur();
+  // (a redraw can take away the box being typed in without any event: look again, so the bars come back)
+  if (document.body.classList.contains('typing')) setTimeout(typingLayout, 350);
   var mv = null;
   if (S.loaded && motionOn()) {
     var depth = S.stack.length, name = hasCentre() ? v.name : 'pick';
@@ -7536,7 +7560,7 @@ function filterChipsHtml() {
 function STATUS_NAME() { return { low: tl('Running low'), attn: tl('Broken or missing'), unsorted: tl('Needs details') }; }
 function filterSheet() {
   var f = S.fil || {}, chip = function (act, val, label, on, extra, icon) {
-    return '<button type="button" class="chip fchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-val="' + esc(val) + '"><span class="cl">' + (icon ? '<i class="ce" aria-hidden="true">' + icon + '</i>' : '') + '<span>' + esc(label) + '</span></span>' + (extra || '') + '</button>';
+    return '<button type="button" class="chip fchip' + (on ? ' on' : '') + longWord(label) + '" data-act="' + act + '" data-val="' + esc(val) + '"><span class="cl">' + (icon ? '<i class="ce" aria-hidden="true">' + icon + '</i>' : '') + '<span>' + esc(label) + '</span></span>' + (extra || '') + '</button>';
   }, counts = {};
   scoped(S.groups).forEach(function (g) { counts[g.cat] = (counts[g.cat] || 0) + 1; });
   var chosen = selCats(f), subs = chosen.length === 1 ? subtypesUsed(chosen[0], [].concat.apply([], scoped(S.groups).map(function (g) { return g.rows; }))) : [];
@@ -8637,7 +8661,7 @@ function roomTools(v, all) {
 function roomFilterSheet(v) {
   var f = S.rfil || {}, all = itemsIn(v.centre, v.loc), counts = {};
   all.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
-  var chip = function (act, val, label, on, extra, icon) { return '<button type="button" class="chip fchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-val="' + esc(val) + '"><span class="cl">' + (icon ? '<i class="ce" aria-hidden="true">' + icon + '</i>' : '') + '<span>' + esc(label) + '</span></span>' + (extra || '') + '</button>'; };
+  var chip = function (act, val, label, on, extra, icon) { return '<button type="button" class="chip fchip' + (on ? ' on' : '') + longWord(label) + '" data-act="' + act + '" data-val="' + esc(val) + '"><span class="cl">' + (icon ? '<i class="ce" aria-hidden="true">' + icon + '</i>' : '') + '<span>' + esc(label) + '</span></span>' + (extra || '') + '</button>'; };
   var cats = S.categories.filter(function (c) { return counts[c]; });
   var chosen = selCats(f), subs = chosen.length === 1 ? subtypesUsed(chosen[0], all) : [];
   return '<div class="sheetbody">' + sheetHead(tl('Sort and filter')) +
@@ -9926,6 +9950,22 @@ function softBusy(on, label, who) {
 var FULLH = {};
 function noteHeight() { var w = window.innerWidth; FULLH[w] = Math.max(FULLH[w] || 0, window.innerHeight); }
 function kbOpen() { return (FULLH[window.innerWidth] || window.innerHeight) - window.innerHeight > 150; }
+// v67: a name with a very long unbroken word is the only kind a filter button may break in the middle
+function longWord(label) { return /[^ ]{17}/.test(String(label)) ? ' longword' : ''; }
+// v67: while the keyboard is up, the page is told (body.typing), and the box being typed in is kept clear of anything over it
+function keepBoxSeen() {
+  var a = document.activeElement;
+  if (!a || !inTextBox()) return;
+  var r = a.getBoundingClientRect(), h = document.elementFromPoint(r.left + Math.min(r.width / 2, 60), r.top + r.height / 2);
+  if (r.top >= 0 && r.bottom <= window.innerHeight && h && (h === a || a.contains(h))) return;
+  try { a.scrollIntoView({ block: 'center' }); } catch (e) { /* old browser */ }
+}
+function typingLayout() {
+  var on = typingNow(), was = document.body.classList.contains('typing');
+  if (!on && !was) return;
+  document.body.classList.toggle('typing', on);
+  if (on) setTimeout(keepBoxSeen, was ? 0 : 80);
+}
 function inTextBox() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|button|submit|hidden|file)$/.test(a.type); }
 function typingNow() { return inTextBox() && kbOpen(); }
 function blockPage(on) {
@@ -11623,7 +11663,8 @@ document.addEventListener('focusout', function (e) {
   if (t && t.id === 'f-unit') { var pl = pluralUnit(t.value); if (pl !== t.value.trim()) t.value = pl; unitPrev(); }
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Enter' && e.target.id === 'q') e.target.blur();
+  // the keyboard's Search key puts the keyboard away in every search box; it never saves anything
+  if (e.key === 'Enter' && /^(q|rq|tq|lp-q|rp-q|m-sq)$/.test(e.target.id)) e.target.blur();
   if (S.locked && e.key === 'Enter') { e.preventDefault(); return; }
   if (e.key === 'Enter' && e.target.id === 'm-pin') ACT.pinGo();
   if (e.key === 'Escape' && !byIdEl('sheet').hidden) closeSheet();
@@ -11754,7 +11795,11 @@ noteHeight();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitHeader(); });
 // the "narrow" mark can never be out of step with the text size, however the size was changed
 if (window.MutationObserver) new MutationObserver(setNarrow).observe(document.documentElement, { attributes: true, attributeFilter: ['data-text'] });
-window.addEventListener('resize', function () { setNarrow(); fitHeader(); noteHeight(); fitSheet(); softDraw(); growName(); placeAim(); });
+window.addEventListener('resize', function () { setNarrow(); fitHeader(); noteHeight(); fitSheet(); typingLayout(); softDraw(); growName(); placeAim(); });
+// (moving between boxes with the keyboard already up does not resize anything; and the bars come back late on purpose,
+// so a button being tapped does not move from under the finger)
+document.addEventListener('focusin', function () { setTimeout(typingLayout, 140); });
+document.addEventListener('focusout', function () { setTimeout(typingLayout, 350); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.id === 'card-name') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('focusin', function () { setTimeout(function () { fitSheet(); if (S.softs && (S.softs.send || S.softs.list || S.softs.link)) softDraw(); }, 120); });
 document.addEventListener('focusout', function () { setTimeout(function () { if (S.softs && (S.softs.send || S.softs.list || S.softs.link)) softDraw(); }, 250); });
@@ -11972,7 +12017,7 @@ function vMore() {
       meRow('go', ' data-to="conncheck"', ICON56.pulse, tl('Connection'), esc(connShort())) +
       meRow('go', ' data-to="removed"', ICON.trash, tl('Trash'), tl('Restore removed items')) + '</div>' +
     (S.admin ? '<button type="button" class="btn quiet adminout" data-act="adminLeave">' + tl('Sign out of admin') + '</button>' : '') +
-    '<p class="help verline"><button type="button" data-act="verTap">' + esc(tl('Alpha · version {v} · updated {date}', { v: APP_VER, date: builtText() })) + '</button></p>';
+    '<p class="help verline"><button type="button" data-act="verTap">' + esc(tl('Beta · version {v} · updated {date}', { v: APP_VER, date: builtText() })) + '</button></p>';
 }
 // the way in for an admin is not on show: the version line, tapped seven times in a row (the #admin address works too)
 ACT.verTap = function () {
@@ -12656,8 +12701,8 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '66';
-var APP_BUILT = '2026-12-01';   // the label is "Alpha" for now (then "Beta", then real version numbers); bump the date each release
+var APP_VER = '67';
+var APP_BUILT = '2026-12-01';   // the label is "Beta" for now (then real version numbers); bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
