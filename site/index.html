@@ -4119,7 +4119,7 @@ L.ms = {
   "Baskets and bins": "Bakul dan tong",
   "Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).": "Sebelum hidupkan kelulusan: di tab Setup helaian, tambah tetapan bernama Developer PIN (6 digit atau lebih, bukan PIN admin).",
   "Best match": "Paling padan",
-  "Beta · version {v} · updated {date}": "Beta · versi {v} · dikemas kini {date}",
+  "Beta {v} · updated {date}": "Beta {v} · dikemas kini {date}",
   "Board and card games": "Permainan papan dan kad",
   "Boards and notice boards": "Papan dan papan kenyataan",
   "Books": "Buku",
@@ -5204,7 +5204,7 @@ L.zh = {
   "Baskets and bins": "篮子与垃圾桶",
   "Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).": "开启审批前：在表格的 Setup 页添加名为 Developer PIN 的设置（至少 6 位，不能与管理员 PIN 相同）。",
   "Best match": "最相关",
-  "Beta · version {v} · updated {date}": "Beta · 版本 {v} · 更新于 {date}",
+  "Beta {v} · updated {date}": "Beta {v} · 更新于 {date}",
   "Board and card games": "棋牌游戏",
   "Boards and notice boards": "展示板与布告栏",
   "Books": "图书",
@@ -6842,7 +6842,7 @@ function connLog(what, ms, why) {
 function clock(ms) { var d = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
 function connText() {
   var list = store.get('rm_connlog', []) || [];
-  return 'Ada Tak? version ' + APP_VER + ' · ' + (HOSTED ? 'hosted page' : 'Apps Script page') + ' · waiting now: ' + S.outbox.length + '\n' + list.map(function (x) {
+  return 'Ada Tak? Beta ' + APP_REL + ' (build ' + APP_VER + ') · ' + (HOSTED ? 'hosted page' : 'Apps Script page') + ' · waiting now: ' + S.outbox.length + '\n' + list.map(function (x) {
     return clock(x.t) + (x.n > 1 ? '–' + clock(x.u) : '') + '  ' + x.e + (x.n > 1 ? ' ×' + x.n : '') + (x.ms != null ? '  ' + (x.ms / 1000).toFixed(1) + ' s' : '') + (x.w ? '  (' + x.w + ')' : '');
   }).join('\n') + (list.length ? '' : 'Nothing recorded yet.');
 }
@@ -12017,7 +12017,7 @@ function vMore() {
       meRow('go', ' data-to="conncheck"', ICON56.pulse, tl('Connection'), esc(connShort())) +
       meRow('go', ' data-to="removed"', ICON.trash, tl('Trash'), tl('Restore removed items')) + '</div>' +
     (S.admin ? '<button type="button" class="btn quiet adminout" data-act="adminLeave">' + tl('Sign out of admin') + '</button>' : '') +
-    '<p class="help verline"><button type="button" data-act="verTap">' + esc(tl('Beta · version {v} · updated {date}', { v: APP_VER, date: builtText() })) + '</button></p>';
+    '<p class="help verline"><button type="button" data-act="verTap">' + esc(tl('Beta {v} · updated {date}', { v: APP_REL, date: builtText() })) + '</button></p>';
 }
 // the way in for an admin is not on show: the version line, tapped seven times in a row (the #admin address works too)
 ACT.verTap = function () {
@@ -12701,8 +12701,9 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '67';
-var APP_BUILT = '2026-12-01';   // the label is "Beta" for now (then real version numbers); bump the date each release
+var APP_VER = '68';          // the build number: up by one every release
+var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
+var APP_BUILT = '2026-12-01';   // bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;

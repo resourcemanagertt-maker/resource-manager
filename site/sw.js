@@ -1,5 +1,5 @@
-// Resource Manager service worker, build 863c89eb7f
-const CACHE = 'rm-shell-863c89eb7f';
+// Resource Manager service worker, build e0292443ac
+const CACHE = 'rm-shell-e0292443ac';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
