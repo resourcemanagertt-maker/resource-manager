@@ -1083,6 +1083,12 @@ html[data-text] #sheet .panel.compact{max-height:calc(100% - 8px)}
 #sheet .panel.picking.compact > #rp-wrap.rp-in{padding:0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom))}
 /* a short screen with bigger text: the list of rooms gives up height, so the title, × and the buttons all stay inside the popup */
 @media (max-height:700px){html[data-text="1"] #sheet .panel:not(.compact) .rp-scroll,html[data-text="2"] #sheet .panel:not(.compact) .rp-scroll{min-height:0}}
+/* a phone held sideways (screen under 480 px tall): the popup scrolls, but its main button (Move, Save, Done) stays on the screen */
+@media (max-height:480px){
+  #sheet .panel.compact .rp-foot{position:sticky;bottom:0;z-index:3;background:var(--paper)}
+  #sheet .panel.has-foot.compact .sheetfoot{position:sticky;bottom:0;z-index:3;border-top:1px solid var(--line-strong)}
+  #sheet .panel:not(.has-foot) > .two:has(> #m-go){position:sticky;bottom:0;z-index:3;margin-left:calc(-1 * var(--s4));margin-right:calc(-1 * var(--s4));padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line-strong)}
+}
 .menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
 .menu-head h2{margin:0;overflow-wrap:anywhere}
 #sheet .opt + .btn{margin-top:var(--s4)}
@@ -12695,7 +12701,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '70';          // the build number: up by one every release
+var APP_VER = '71';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
 var APP_BUILT = '2026-12-02';   // bump the date each release
 (function () {
