@@ -1379,12 +1379,42 @@ details.more > .card.rows{margin:0;border:0;box-shadow:none;padding:0;background
 .rtext small,.rowbtn small,.roomrow .rowmain small{text-wrap:balance}
 .place.on .badge.plain,.place.on .badge.need{background:var(--surface)}
 :is(#app,#sheet) .btn.danger:active:not([disabled]){background:var(--dangerbg);filter:brightness(.94)}
+#sheet #m-go[data-act=removeItemGo],#sheet #m-go[data-act=dropGo],#sheet #m-go[data-act=testRemoveGo],#sheet #m-go[data-act=codeRemoveGo],#sheet #m-go[data-act=centreGo]{background:var(--dangerbg);color:var(--alert);border-color:transparent;box-shadow:none}
 /* an i sits right after its heading, level with it */
 .titleinfo{margin:0 0 var(--s3)}
 .titleinfo > h1,.titleinfo > h2,.titleinfo > .title{margin:0}
 .titleinfo + .help{margin:calc(var(--s1) * -1) 0 var(--s3)}
+/* the i follows the last word of a title that wraps, instead of floating at the far edge */
+.titleinfo{display:block}
+.titleinfo .nobr{white-space:nowrap}
+.titleinfo .info{display:inline-block;vertical-align:middle;margin:-12px -6px -12px 0}
 /* folds that follow each other share one rule and no gap, so text sits centred between rules */
 details.settings + details.settings,.card > details.settings.foldpick{margin-top:0}
+/* the i is a quiet outlined circle, not the loudest thing on the screen */
+.info i{background:var(--wash);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.info[aria-expanded=true] i{background:var(--brand);color:var(--on-brand);box-shadow:none}
+/* popups: chips, option rows and tiles share one height, radius and border */
+#sheet .chip,#sheet .opt{min-height:52px;border-radius:var(--r)}
+#sheet .ptile{min-height:72px;border:1px solid var(--line-strong)}
+#sheet .ptile.on{border:2px solid var(--ink)}
+/* Me: the round refresh button's visible circle lines up with the Admin button's right edge above it */
+.pagehead > .ib[data-act=refresh]{margin-right:-6px}
+/* the + never shrinks when the words wrap, so every + sits in the same column */
+summary::after,details.settings summary::after{flex:none}
+/* How to use, small phones: a step with a wide button picture shows the picture on the number's row and the words under it, full width, not squeezed beside it */
+@media (max-width:400px){
+  .how-step:has(.how-pic:not(.round)){flex-wrap:wrap;row-gap:var(--s2)}
+  .how-step:has(.how-pic:not(.round)) .how-pic{max-width:calc(100% - 40px)}
+  .how-step:has(.how-pic:not(.round)) .how-text{flex:1 0 100%;min-width:0}
+}
+/* an item's long title breaks at a syllable, not through the middle of a word */
+.hero,h1.title,.headcard .name{hyphens:auto;overflow-wrap:break-word}
+.headcard .name{font-size:clamp(21px,7vw,28px)}
+#sheet .opt.danger{background:var(--dangerbg);border-color:transparent;color:var(--alert);box-shadow:none}
+/* pencil and bin stay side by side at the row's end, never dropped onto a line of their own */
+.rowbtn > .chips{flex:none;flex-wrap:nowrap;gap:0;margin:0}
+/* admin rows: the icon sits close to its words */
+.rowbtn .lead{width:24px;margin-right:var(--s2)}
 </style>
 </head>
 <body>
@@ -8616,7 +8646,7 @@ function vRooms(v) {
       var p = places[loc], days = p.oldest ? Math.floor((Date.now() - p.oldest) / 86400000) : 999;
       return '<div class="roomrow"><button class="rowmain" data-act="roomOpen" data-val="' + esc(loc) + '"><span class="ri" aria-hidden="true">' + roomIcon(loc) + '</span><span class="rtext">' + esc(loc) + '<small>' +
         (p.n && days > 30 ? '<span class="due" role="img" aria-label="' + esc(tl('Overdue')) + '"><i></i></span>' : '') +
-        (p.n ? (p.n === 1 ? tl('1 item') : tl('{n} items', { n: p.n })) + ' · ' + (p.oldest ? tl('checked {when}', { when: ago(p.oldest) }) : tl('not checked yet')) : tl('Empty')) + '</small></span>' + ICON.go + '</button></div>';
+        (p.n ? (p.n === 1 ? tl('1 item') : tl('{n} items', { n: p.n })) + ' · ' + (p.oldest ? tl('checked {when}', { when: ago(p.oldest).replace(/ /g, '\u00a0') }) : tl('not checked yet')) : tl('Empty')) + '</small></span>' + ICON.go + '</button></div>';
     }).join('') + '</div>' : emptyArt('door', tl('No rooms yet.'), '', true)) +
     '<button type="button" class="btn' + (names.length ? ' quiet' : ' primary') + '" id="room-add-mine" data-act="staffRoomAdd">' + tl('Add a room') + '</button>' +
     (att.length ? '<h2 class="sec tidyhead attnhead">' + tl('Needs attention') + '<span class="pn">' + att.length + '</span></h2>' +
@@ -9306,7 +9336,7 @@ function typeCountText(c) {
 }
 function vAdminTypes() {
   if (!S.admin) return vMore();
-  return top(true) + '<div class="titleinfo"><h1 class="title">' + tl('Types') + '</h1><button type="button" class="info" data-act="infoToggle" data-for="note-types" aria-expanded="false" aria-label="' + esc(tl('More information')) + '"><i aria-hidden="true">i</i></button></div><p class="typenote" id="note-types" role="note" hidden>' + tl('Types and subtypes are shared by every centre.') + '</p>' +
+  return top(true) + '<div class="titleinfo"><h1 class="title"><span class="nobr">' + tl('Types') + '<button type="button" class="info" data-act="infoToggle" data-for="note-types" aria-expanded="false" aria-label="' + esc(tl('More information')) + '"><i aria-hidden="true">i</i></button></span></h1></div><p class="typenote" id="note-types" role="note" hidden>' + tl('Types and subtypes are shared by every centre.') + '</p>' +
     '<div class="card rows">' + S.categories.map(function (c) {
       return '<div class="roomrow"><button class="rowmain" data-act="typeOpen" data-val="' + esc(c) + '"><span class="ri" aria-hidden="true">' + (catIcon(c) || '📦') + '</span><span class="rtext">' + esc(tl(c)) + '<small>' + esc(typeCountText(c)) + '</small></span>' + ICON.go + '</button></div>';
     }).join('') + '</div><button type="button" class="btn primary" data-act="typeAdd">' + tl('Add a type') + '</button>';
@@ -10657,7 +10687,7 @@ var ACT = {
     if (offlineNow()) return needNet();
     var v = cur(); M = { type: 'myroom', op: 'remove', centre: v.centre, name: v.loc };
     openSheet('<h2>' + esc(tl('Remove “{name}”?', { name: M.name })) + '</h2><p class="sub">' + tl('Nothing is kept there.') + '</p>' +
-      '<p class="err" id="m-err" hidden></p><div class="two"><button class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button class="btn primary" id="m-go" data-act="myRoomGo">' + tl('Remove room') + '</button></div>');
+      '<p class="err" id="m-err" hidden></p><div class="two"><button class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button class="btn danger" id="m-go" data-act="myRoomGo">' + tl('Remove room') + '</button></div>');
   },
   myRoomGo: function () {
     var m = M, typed = m.op !== 'rename' ? '' : m.combine ? m.typed : val('m-room');
@@ -11136,7 +11166,7 @@ var ACT = {
     M = { type: 'room', op: 'remove', centre: el.dataset.centre, name: el.dataset.val };
     var n = (M.centre === ALL_CENTRES ? S.items.filter(function (it) { return sameRoom(it.loc, M.name); }) : itemsIn(M.centre, M.name)).length;
     openSheet('<h2>' + esc(tl('Remove “{name}”?', { name: M.name })) + '</h2><p class="sub">' + (n === 1 ? tl('1 item will move to Not sorted yet.') : n ? esc(tl('{n} items will move to Not sorted yet.', { n: n })) : tl('Nothing is kept there.')) + '</p>' +
-      '<p class="err" id="m-err" hidden></p><div class="two"><button class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button class="btn primary" id="m-go" data-act="roomGo">' + tl('Remove room') + '</button></div>');
+      '<p class="err" id="m-err" hidden></p><div class="two"><button class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button class="btn danger" id="m-go" data-act="roomGo">' + tl('Remove room') + '</button></div>');
   },
   roomGo: function () {
     var m = M, typed = m.op === 'remove' ? '' : m.combine ? m.typed : val('m-room');
@@ -11838,8 +11868,8 @@ function sheetHead(title, sub, act) {
 function foldPick(label, chosen, rows, keep) {
   return '<details class="settings foldpick"' + (keep ? ' data-keep="' + keep + '"' : '') + '><summary><span>' + esc(label) + ': <b>' + esc(chosen) + '</b></span></summary>' + rows + '</details>';
 }
-function confirmBtns(act, label, extra) {
-  return '<p class="err" id="m-err" hidden></p><div class="two"><button type="button" class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button type="button" class="btn primary" id="m-go" data-act="' + act + '"' + (extra || '') + '>' + label + '</button></div>';
+function confirmBtns(act, label, extra, danger) {
+  return '<p class="err" id="m-err" hidden></p><div class="two"><button type="button" class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button type="button" class="btn ' + (danger ? 'danger' : 'primary') + '" id="m-go" data-act="' + act + '"' + (extra || '') + '>' + label + '</button></div>';
 }
 // a refusal or a lost connection, said inside the popup that asked
 function sheetErr(e) {
@@ -12062,7 +12092,7 @@ function infoBtn(id) {
 }
 function infoNote(id, html) { return '<p class="help" id="' + id + '" role="note" hidden>' + html + '</p>'; }
 // a heading or a label with its note: the i sits right after the words, like beside Type and Which room on the Edit page
-function infoHead(tag, words, id, html) { return '<div class="titleinfo"><' + tag + '>' + words + '</' + tag + '>' + infoBtn(id) + '</div>' + infoNote(id, html); }
+function infoHead(tag, words, id, html) { var i = words.lastIndexOf(' '); return '<div class="titleinfo"><' + tag + '>' + words.slice(0, i + 1) + '<span class="nobr">' + words.slice(i + 1) + infoBtn(id) + '</span></' + tag + '></div>' + infoNote(id, html); }
 // ----- How to use: one job at a time, each step with a picture of the button it means -----
 function howSvg(d, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
 var HOW_D = {
@@ -12421,7 +12451,7 @@ ACT.bulkRemoveAsk = function () {
   var ids = selIds();
   if (!ids.length) return;
   M = { type: 'bulkremove', ids: ids };
-  openSheet('<h2>' + esc(ids.length === 1 ? tl('Remove 1 thing?') : tl('Remove {n} things?', { n: ids.length })) + '</h2><p class="sub">' + tl('You can restore them from Trash.') + '</p>' + confirmBtns('bulkRemoveGo', tl('Remove')));
+  openSheet('<h2>' + esc(ids.length === 1 ? tl('Remove 1 thing?') : tl('Remove {n} things?', { n: ids.length })) + '</h2><p class="sub">' + tl('You can restore them from Trash.') + '</p>' + confirmBtns('bulkRemoveGo', tl('Remove'), '', true));
 };
 ACT.bulkRemoveGo = function () {
   var m = M;
@@ -12666,7 +12696,7 @@ ACT.phoneRemove = function (el) {
   var p = phoneByCode(el.dataset.val);
   if (!p) return;
   M = { type: 'phone', op: 'remove', code: p.code, role: p.role, was: p.status === 'Approved' && p.role !== 'staff', centres: {} };
-  openSheet('<h2>' + esc(p.status === 'Waiting' ? tl('Refuse phone {code}?', { code: p.code }) : tl('Remove phone {code}?', { code: p.code })) + '</h2><p class="sub">' + tl('While approval is on, it can’t see or change the list.') + '</p>' + (M.was ? devPinField() : '') + confirmBtns('phoneDecideGo', p.status === 'Waiting' ? tl('Refuse') : tl('Remove')));
+  openSheet('<h2>' + esc(p.status === 'Waiting' ? tl('Refuse phone {code}?', { code: p.code }) : tl('Remove phone {code}?', { code: p.code })) + '</h2><p class="sub">' + tl('While approval is on, it can’t see or change the list.') + '</p>' + (M.was ? devPinField() : '') + confirmBtns('phoneDecideGo', p.status === 'Waiting' ? tl('Refuse') : tl('Remove'), '', true));
 };
 ACT.phoneDecideGo = function () {
   var m = M, v = cur(), centres = Object.keys(m.centres);
@@ -12724,9 +12754,9 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '74';          // the build number: up by one every release
+var APP_VER = '75';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
-var APP_BUILT = '2026-12-15';   // bump the date each release
+var APP_BUILT = '2026-12-16';   // bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
