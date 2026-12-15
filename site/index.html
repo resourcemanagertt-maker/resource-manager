@@ -45,7 +45,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 
 #banner,#app{max-width:560px;margin:0 auto}
-#app{padding:var(--s2) var(--s4) calc(104px + var(--stripH,0px))}
+#app{padding:var(--s2) var(--s4) calc(104px)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:48px;margin-bottom:var(--s1)}
 .org{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topr{display:flex;align-items:center;justify-content:flex-end;gap:var(--s2);min-width:0;flex:1 1 0}
@@ -210,7 +210,7 @@ button.place.on{background:var(--wash)}
 .rowtools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
 .rowtools .stepper{flex:1 1 150px;min-width:0}
 .rowtools .chip{flex:none}
-.addbar{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 92px + var(--stripH,0px));z-index:5;margin-top:var(--s4);padding:var(--s2) 0}
+.addbar{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:5;margin-top:var(--s4);padding:var(--s2) 0}
 .addbar .btn{margin:0}
 .needbox{border:2px solid var(--mark);background:var(--surface);border-radius:var(--r);padding:var(--s3) var(--s4);margin:var(--s3) 0}
 .needbox h2{margin:0 0 var(--s2);font-size:18px}
@@ -295,7 +295,7 @@ html[data-text] .search input{font-size:16px}
 .cline.changed .stepper button,.cline.changed .stepper .num{background:#fff;color:#16181d;border-color:#8a8f9c}
 .cline.changed{background:var(--mark);color:var(--on-mark);margin:0 calc(-1 * var(--s2));padding-left:var(--s2);padding-right:var(--s2)}
 .cline.changed .cname small{color:var(--on-mark);font-weight:600}
-.savebar{position:fixed;left:0;right:0;bottom:calc(65px + var(--stripH,0px));z-index:5;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--paper) 72%,transparent)}
+.savebar{position:fixed;left:0;right:0;bottom:calc(65px);z-index:5;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--paper) 72%,transparent)}
 .savebar .btn{max-width:528px;margin:0 auto}
 
 /* text-only tabs: no icon set to look generic */
@@ -339,10 +339,10 @@ details.settings summary small{color:var(--muted);font-size:13px}
 
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:30;width:calc(100% - 32px);max-width:528px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r);background:var(--ink);color:var(--paper);font-size:16px}
 #toast button{color:var(--brand);font-weight:700;text-decoration:underline;min-height:44px;padding:0 var(--s2);margin:-8px 0;white-space:nowrap}
-#dock{position:fixed;left:0;right:0;bottom:calc(140px + var(--stripH,0px) + env(safe-area-inset-bottom));z-index:29;max-width:560px;margin:0 auto;pointer-events:none}
+#dock{position:fixed;left:0;right:0;bottom:calc(140px + env(safe-area-inset-bottom));z-index:29;max-width:560px;margin:0 auto;pointer-events:none}
 #dock .notice{margin:0 var(--s4);pointer-events:auto}
 /* while the notice floats, the page can be scrolled far enough that its last button is not stuck under it */
-body:has(#dock .notice) #app{padding-bottom:calc(240px + var(--stripH,0px))}
+body:has(#dock .notice) #app{padding-bottom:calc(240px)}
 /* a card that ends in a button leaves room under it (a card has no padding of its own above and below) */
 div.card:not(.conn-card) > .btn:last-child{margin-bottom:var(--s4)}
 /* test mode on a small phone: its extra chip leaves too little for the centre's name, so the centre gets a second line. (The Admin
@@ -426,7 +426,7 @@ html.narrow .tgrid > :last-child:nth-child(odd),html.narrow .ptiles > :last-chil
 .card .inp + .btn,.card .inp + .err + .btn,.welcome .help + .btn,.welcome .bigcode + .btn,.welcome .chips + .err + .btn{margin-top:var(--s4)}
 .welcome .bigcode{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);padding:var(--s4) var(--s3);margin:var(--s4) 0}
 /* 4: the Print bar sits on the bottom bar, with nothing showing under it */
-.qrpage .addbar{bottom:calc(65px + env(safe-area-inset-bottom) + var(--stripH,0px));background:var(--paper);border-top:1px solid var(--line-strong);margin:var(--s4) calc(-1 * var(--s4)) 0;padding:var(--s3) var(--s4) var(--s4)}
+.qrpage .addbar{bottom:calc(65px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line-strong);margin:var(--s4) calc(-1 * var(--s4)) 0;padding:var(--s3) var(--s4) var(--s4)}
 /* a narrow screen: Low's number grows leftwards over its picture's corner, away from the round Add button beside it */
 html.narrow #nav button[data-to=low] .n{left:auto;right:-8px}
 /* the header gives the centre's name all the room there is */
@@ -488,7 +488,7 @@ html.narrow .top .adminpill.tight{width:44px;min-width:44px}
 .codeacts .chip svg{width:20px;height:20px}
 #edit-codes .card.rows{margin-top:0}
 /* popups share one spot above the bar: a message on top, the waiting notice under it */
-#pops{position:fixed;left:0;right:0;bottom:calc(86px + var(--stripH,0px) + env(safe-area-inset-bottom));z-index:30;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s2);pointer-events:none}
+#pops{position:fixed;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom));z-index:30;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s2);pointer-events:none}
 #pops #toast{position:static;transform:none;width:auto;max-width:none;margin:0 var(--s4);pointer-events:auto}
 #pops #toast[hidden]{display:none}
 #pops #dock{position:static;margin:0;max-width:none}
@@ -1098,11 +1098,6 @@ html[data-text] #sheet .panel.compact{max-height:calc(100% - 8px)}
 .opt.danger svg{color:var(--alert)}
 .opt .ri svg{width:22px;height:22px}
 /* a thin dark line under our bottom bar in light mode: the phone's own black bar then looks planned */
-:root{--stripH:0px}
-:root[data-strip="1"]{--stripH:8px}
-@media (prefers-color-scheme:dark){:root[data-strip="1"]:not([data-theme=light]){--stripH:0px}}
-:root[data-strip="1"][data-theme=dark]{--stripH:0px}
-#nav::after{content:"";display:block;height:var(--stripH);background:#14120f}
 .pickfield{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;min-height:52px;padding:var(--s2) var(--s3);border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);text-align:left;font-size:16px}
 .pickfield svg{width:20px;height:20px;flex:none}
 .opt .ri{margin-right:var(--s3)}
@@ -1347,6 +1342,39 @@ body.typing #pops #toast{top:auto}
 /* (filter buttons are left alone, so "electronics" stays whole; only one whose name has a very long unbroken word may break it) */
 #sheet .panel .chip.longword{min-width:0}
 #sheet .panel .chip.longword .cl,#sheet .panel .chip.longword .cl > span{min-width:0;overflow-wrap:anywhere}
+
+/* ===== build 73 ===== */
+/* two choices: the quiet one is soft grey, the action is solid blue (1C) */
+:root{--soft:#ece6da;--pick:#dcdcec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--soft:#2f2b25;--pick:#33334a}}
+:root[data-theme=dark]{--soft:#2f2b25;--pick:#33334a}
+.btn:not(.primary):not(.ctxchip){background:var(--soft);border-color:transparent}
+.btn:not(.primary):not(.ctxchip):active:not([disabled]){background:var(--soft);filter:brightness(.94)}
+.btn:not(.primary):not(.ctxchip)[disabled]{border-color:transparent;color:var(--muted)}
+.btn.quiet,.formend.pair .btn.quiet:not(.next),.formend.edit .btn[data-act=removeItem]{border-color:transparent;background:var(--soft);color:var(--ink)}
+.formend.pair .btn.primary{order:3}
+.formend.edit #f-next{order:-1}
+/* one look for "this one is chosen" (10A): pale blue with a blue edge; solid blue is only for buttons that do something */
+.chip.on,.chips.picks > .chip.on,.chips.eq > .chip.fchip.on,.opt.on,.ptile.on,.sp.on,.tgt.on,.modestrip button.on,.lvl.on:not(.lv0):not(.lv1),#sheet .chip.fchip.on{
+  background:var(--pick);border-color:var(--brand);color:var(--ink);box-shadow:inset 0 0 0 1px var(--brand)}
+.chips.eq > .chip.fchip.on small{background:transparent;color:inherit}
+.opt.on .dot{border-color:var(--brand)}
+#cam .modestrip button.on{background:#fff;color:#16181d;box-shadow:none}
+/* 3C: the flash button is a circle: quiet while off, yellow with a glow while on */
+#cam .camtop .btn.ib,#cam .camtop .btn.ib.on{width:44px;height:44px;min-height:44px;background:transparent;border:0;border-radius:50%;box-shadow:none}
+#cam .camtop .btn.ib::before{inset:0;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55)}
+#cam .camtop .btn.ib svg{color:#fff}
+#cam .camtop .btn.ib.on::before{background:var(--mark);border-color:var(--mark);box-shadow:0 0 0 4px rgba(247,248,86,.3)}
+#cam .camtop .btn.ib.on svg{color:#16181d}
+/* 8: More and History on an item are cards like the rows above them */
+details.more,details.histfold{margin-top:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1);padding:0 var(--s4)}
+details.more > summary,details.histfold > summary{min-height:58px}
+details.more > .card.rows{margin:0;border:0;box-shadow:none;padding:0;background:transparent;border-top:1px solid var(--line);border-radius:0}
+/* a saving button on a narrow phone keeps its words on one line */
+.lowact .btn.pendb{padding:0 var(--s3);white-space:nowrap}
+/* 6: a note folded behind a small i */
+.iline{display:flex;align-items:center;justify-content:flex-end;margin:0}
+.iline .info{margin:0}
 </style>
 </head>
 <body>
@@ -3832,17 +3860,11 @@ function syncThemeColor() {
     tc.content = hex;
   } catch (e) { /* the static tags still apply */ }
 }
-function applyStrip() {
-  var h = document.documentElement, on = true, inset = 0;
-  try { var p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;padding-bottom:env(safe-area-inset-bottom)'; (document.body || h).appendChild(p); inset = parseFloat(getComputedStyle(p).paddingBottom) || 0; p.parentNode.removeChild(p); } catch (e) { /* no probe: assume no inset */ }
-  if (on && inset === 0) h.setAttribute('data-strip', '1'); else h.removeAttribute('data-strip');   // a phone that already gives us the space under the bar needs no strip
-}
 function applyLook() {
   var h = document.documentElement, st = function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   var th = st('rm_theme', ''), tx = st('rm_text', 0);
   if (th) h.setAttribute('data-theme', th); else h.removeAttribute('data-theme');
   if (tx) h.setAttribute('data-text', String(tx)); else h.removeAttribute('data-text');
-  applyStrip();
   setNarrow();
   setTimeout(fitHeader, 0);   // bigger words need the room measured again
 }
@@ -4089,7 +4111,6 @@ L.ms = {
   "Also used by {list}.": "Turut digunakan oleh {list}.",
   "Another centre has this item too. Ask your admin to change it.": "Pusat lain juga ada barang ini. Minta admin mengubahnya.",
   "Another centre has this item too. Ask your admin to change its barcodes.": "Pusat lain juga ada barang ini. Minta pentadbir menukar kod barnya.",
-  "Another centre has this too, so your admin changes its name and unit.": "Pusat lain juga mempunyainya, jadi admin yang menukar nama dan unitnya.",
   "Another centre uses that barcode. Ask your admin to move it.": "Pusat lain menggunakan kod bar itu. Minta pentadbir memindahkannya.",
   "Answer": "Jawapan",
   "Answered ({n})": "Sudah dijawab ({n})",
@@ -4157,7 +4178,6 @@ L.ms = {
   "Centre name": "Nama pusat",
   "Centres": "Pusat",
   "Centres (one or two)": "Pusat (satu atau dua)",
-  "Centres, rooms, phones, backups": "Pusat, bilik, telefon, sandaran",
   "Certificates and graduation": "Sijil dan konvokesyen",
   "Change": "Tukar",
   "Change PIN": "Tukar PIN",
@@ -4264,7 +4284,6 @@ L.ms = {
   "Downloaded. Open it in Excel or Sheets.": "Dimuat turun. Buka dalam Excel atau Sheets.",
   "Downloads don’t work here. Use the Google Sheet instead.": "Muat turun tidak berfungsi di sini. Guna Google Sheet.",
   "Draft restored.": "Draf dipulihkan.",
-  "Each centre gets its own.": "Setiap pusat dapat bilik sendiri.",
   "Edit item": "Ubah barang",
   "Empty": "Kosong",
   "Enter 0 or more.": "Masukkan 0 atau lebih.",
@@ -4341,6 +4360,7 @@ L.ms = {
   "Is it one of these? Tap to add it.": "Adakah salah satu daripada ini? Ketik untuk tambah.",
   "Is your centre {centre}?": "Pusat anda {centre}?",
   "It depends": "Bergantung",
+  "It goes to Trash.": "Ia masuk ke Tong Sampah.",
   "It has changed since you added it. Open the item to fix it.": "Ia telah berubah sejak anda menambahnya. Buka barang untuk membetulkannya.",
   "It is already back on the list.": "Ia sudah kembali dalam senarai.",
   "It is on more than one item.": "Ia ada pada lebih daripada satu barang.",
@@ -4379,7 +4399,6 @@ L.ms = {
   "Link to the new sheet": "Pautan helaian baru",
   "Linking to: {name}": "Dipautkan kepada: {name}",
   "Linking…": "Menyambung…",
-  "Listed twice under two names": "Tersenarai dua kali dengan dua nama",
   "Listed twice? Open one, tap More, then Same item as…": "Tersenarai dua kali? Buka satu, ketik Lagi, kemudian Barang yang sama dengan…",
   "Loading {centre}…": "Memuatkan {centre}…",
   "Loading…": "Memuatkan…",
@@ -4425,6 +4444,8 @@ L.ms = {
   "New PIN": "PIN baru",
   "New at {centre}": "Baharu di {centre}",
   "New barcode": "Kod bar baharu",
+  "New barcode. Check, then tap Add.": "Kod bar baharu. Semak, kemudian ketik Tambah.",
+  "New barcode. Type the name.": "Kod bar baharu. Taip namanya.",
   "New item": "Barang baru",
   "New name": "Nama baru",
   "New room": "Bilik baharu",
@@ -4470,6 +4491,7 @@ L.ms = {
   "Notes": "Catatan",
   "Nothing at {centre} yet.": "Belum ada apa-apa di {centre}.",
   "Nothing changed, save": "Tiada perubahan, simpan",
+  "Nothing counts until you confirm.": "Tiada yang dikira sehingga anda sahkan.",
   "Nothing here yet.": "Belum ada barang.",
   "Nothing is kept there.": "Tiada apa disimpan di situ.",
   "Nothing is listed there now.": "Tiada barang di tempat itu sekarang.",
@@ -4608,7 +4630,6 @@ L.ms = {
   "Request declined": "Permohonan ditolak",
   "Reset test data": "Set semula data ujian",
   "Restore": "Pulihkan",
-  "Restore removed items": "Pulihkan barang yang dibuang",
   "Restored.": "Dipulihkan.",
   "Restoring…": "Memulihkan…",
   "Retake": "Ambil semula",
@@ -4669,7 +4690,6 @@ L.ms = {
   "Search…": "Cari…",
   "See all": "Lihat semua",
   "See all {n}": "Lihat semua {n}",
-  "See it under Me › Suggestions.": "Lihat di Saya › Cadangan.",
   "See the photo larger": "Lihat gambar lebih besar",
   "See what is low": "Lihat apa yang hampir habis",
   "See what staff see. You stay signed in.": "Lihat apa yang kakitangan lihat. Anda kekal log masuk.",
@@ -4696,10 +4716,10 @@ L.ms = {
   "Share links": "Pautan kongsi",
   "Share the sheet with the app owner (Editor). Staff keep the same link.": "Kongsi helaian dengan pemilik apl (Editor). Kakitangan guna pautan yang sama.",
   "Share {n}": "Kongsi {n}",
+  "Shared with another centre: admin edits name and unit.": "Dikongsi dengan pusat lain: admin ubah nama dan unit.",
   "Sheet edit": "Ubah dalam helaian",
   "Shelves and storage": "Rak dan simpanan",
   "Shopping list": "Senarai beli-belah",
-  "Short steps with pictures": "Langkah ringkas bergambar",
   "Show more": "Tunjuk lagi",
   "Show more ({n})": "Tunjuk lagi ({n})",
   "Show this code to your admin.": "Tunjukkan kod ini kepada admin.",
@@ -4757,7 +4777,6 @@ L.ms = {
   "Tap Restore.": "Ketik Pulihkan.",
   "Tap Rooms, then your room.": "Ketik Bilik, kemudian bilik anda.",
   "Tap Start checking.": "Ketik Mula semak.",
-  "Tap a sticker to skip it.": "Ketik pelekat untuk melangkaunya.",
   "Tap the big button at the bottom to save.": "Ketik butang besar di bawah untuk simpan.",
   "Tap the round button in the middle.": "Ketik butang bulat di tengah.",
   "Tell me when below": "Beritahu saya bila kurang daripada",
@@ -4817,7 +4836,6 @@ L.ms = {
   "The list sent back an error ({n}).": "Senarai menghantar ralat ({n}).",
   "The list sent back something unexpected.": "Senarai menghantar sesuatu yang tidak dijangka.",
   "The number is how many we have. Tap it to see the room.": "Nombor ialah jumlah yang ada. Ketik untuk lihat biliknya.",
-  "The number under the bars": "Nombor di bawah garis kod bar",
   "The numbers will be added up.": "Jumlah akan dicampur.",
   "The shopping list is empty.": "Senarai beli-belah kosong.",
   "The two PINs are different.": "Kedua-dua PIN tidak sama.",
@@ -4825,7 +4843,6 @@ L.ms = {
   "The type is shared by every centre. Ask your admin to change it.": "Jenis dikongsi oleh semua pusat. Minta admin menukarnya.",
   "The “{name}” column is missing from the {tab} tab.": "Lajur “{name}” tiada dalam tab {tab}.",
   "The “{name}” tab is missing. Ask your admin to set the sheet up again.": "Tab “{name}” tiada. Minta admin sediakan semula helaian.",
-  "Then choose your printer, or Save as PDF.": "Kemudian pilih pencetak anda, atau Simpan sebagai PDF.",
   "There’s already a centre called “{name}”.": "Sudah ada pusat bernama “{name}”.",
   "There’s already a room called “{name}”.": "Sudah ada bilik bernama “{name}”.",
   "There’s already one called “{name}”.": "Sudah ada yang bernama “{name}”.",
@@ -4835,8 +4852,6 @@ L.ms = {
   "There’s no such type.": "Tiada jenis sebegitu.",
   "Thermometers and ice packs": "Termometer dan pek ais",
   "Things kept in both are added together.": "Barang yang ada di kedua-duanya dicampur.",
-  "This barcode isn’t on the list yet, and no name was found for it. Type the name, then tap Add. Nothing is saved before that.": "Kod bar ini belum ada dalam senarai dan tiada nama ditemui. Taip nama, kemudian tekan Tambah. Tiada apa-apa disimpan sebelum itu.",
-  "This barcode isn’t on the list yet. Check the details, then tap Add. Nothing is saved before that.": "Kod bar ini belum ada dalam senarai. Semak butiran, kemudian tekan Tambah. Tiada apa-apa disimpan sebelum itu.",
   "This deletes only the made-up items, history and test centres. Your real data is not touched.": "Ini hanya memadam barang rekaan, sejarah dan pusat ujian. Data sebenar anda tidak disentuh.",
   "This isn’t it": "Bukan ini",
   "This link opens a different list": "Pautan ini membuka senarai lain",
@@ -4926,7 +4941,6 @@ L.ms = {
   "Use “Change how it’s kept” for that.": "Guna “Cara disimpan” untuk itu.",
   "Used stock": "Stok diambil",
   "Using:": "Kini:",
-  "Usual things. Nothing counts until you confirm.": "Barang biasa. Tiada dikira sehingga anda sahkan.",
   "Vehicles and figures": "Kenderaan dan patung",
   "View as staff": "Lihat sebagai kakitangan",
   "Waiting": "Menunggu",
@@ -4966,9 +4980,9 @@ L.ms = {
   "Write it down.": "Catatkan.",
   "Yes": "Ya",
   "Yes, it runs out": "Ya, ia akan habis",
-  "You can restore it from Me, under Trash.": "Boleh dipulihkan di Saya, bawah Tong Sampah.",
   "You can restore them from Trash.": "Boleh dipulihkan dari Tong Sampah.",
   "You can still look things up.": "Anda masih boleh mencari barang.",
+  "You can switch later under Me.": "Anda boleh tukar kemudian di bawah Saya.",
   "You have {amount} here.": "Anda ada {amount} di sini.",
   "You typed in {field}: {v}": "Anda taip dalam {field}: {v}",
   "Your admin sign-in ended. Sign in again.": "Log masuk admin anda telah tamat. Log masuk semula.",
@@ -4979,7 +4993,6 @@ L.ms = {
   "Your own picture must be one emoji.": "Gambar anda sendiri mesti satu emoji.",
   "Your phone is connected to another list. Switch only if your admin sent you this link.": "Telefon anda disambungkan ke senarai lain. Tukar hanya jika pentadbir menghantar pautan ini.",
   "Your setup checklist is finished.": "Senarai permulaan anda selesai.",
-  "You’ll see and change this centre’s things. You can switch later under Me.": "Anda akan melihat dan mengubah barang pusat ini. Boleh tukar kemudian di Saya.",
   "You’re offline. This needs a connection.": "Anda di luar talian. Ini memerlukan sambungan.",
   "You’ve already asked for this.": "Anda sudah memintanya.",
   "a name": "nama",
@@ -5174,7 +5187,6 @@ L.zh = {
   "Also used by {list}.": "{list} 也在用。",
   "Another centre has this item too. Ask your admin to change it.": "其他分园也有此物品。请让管理员更改。",
   "Another centre has this item too. Ask your admin to change its barcodes.": "其他中心也有这个物品。请让管理员修改条码。",
-  "Another centre has this too, so your admin changes its name and unit.": "其他分园也有此物品，名称和单位由管理员更改。",
   "Another centre uses that barcode. Ask your admin to move it.": "其他中心在用这个条码。请让管理员移动它。",
   "Answer": "回复",
   "Answered ({n})": "已回复（{n}）",
@@ -5242,7 +5254,6 @@ L.zh = {
   "Centre name": "分园名称",
   "Centres": "分园",
   "Centres (one or two)": "分园（一或两个）",
-  "Centres, rooms, phones, backups": "分园、房间、手机、备份",
   "Certificates and graduation": "证书与毕业用品",
   "Change": "更改",
   "Change PIN": "更改 PIN",
@@ -5349,7 +5360,6 @@ L.zh = {
   "Downloaded. Open it in Excel or Sheets.": "已下载，可用 Excel 或 Sheets 打开。",
   "Downloads don’t work here. Use the Google Sheet instead.": "这里不能下载，请改用 Google Sheet。",
   "Draft restored.": "已恢复草稿。",
-  "Each centre gets its own.": "每个分园各有一个。",
   "Edit item": "编辑物品",
   "Empty": "空的",
   "Enter 0 or more.": "请输入 0 或更大的数。",
@@ -5426,6 +5436,7 @@ L.zh = {
   "Is it one of these? Tap to add it.": "是其中之一吗？点一下即可添加。",
   "Is your centre {centre}?": "您的分园是 {centre} 吗？",
   "It depends": "看情况",
+  "It goes to Trash.": "会移到回收站。",
   "It has changed since you added it. Open the item to fix it.": "添加之后它有了变化。请打开物品修改。",
   "It is already back on the list.": "它已经回到清单上。",
   "It is on more than one item.": "多个物品用了这个条码。",
@@ -5464,7 +5475,6 @@ L.zh = {
   "Link to the new sheet": "新表格的链接",
   "Linking to: {name}": "正在关联到：{name}",
   "Linking…": "正在连接…",
-  "Listed twice under two names": "用两个名称列了两次",
   "Listed twice? Open one, tap More, then Same item as…": "列了两次？打开一个，点“更多”，再点“与某物品相同…”",
   "Loading {centre}…": "正在载入 {centre}…",
   "Loading…": "加载中…",
@@ -5510,6 +5520,8 @@ L.zh = {
   "New PIN": "新 PIN",
   "New at {centre}": "{centre} 的新物品",
   "New barcode": "新条码",
+  "New barcode. Check, then tap Add.": "新条码。请核对，然后点添加。",
+  "New barcode. Type the name.": "新条码。请输入名称。",
   "New item": "新物品",
   "New name": "新名称",
   "New room": "新房间",
@@ -5555,6 +5567,7 @@ L.zh = {
   "Notes": "备注",
   "Nothing at {centre} yet.": "{centre} 还没有任何物品。",
   "Nothing changed, save": "没有变化，保存",
+  "Nothing counts until you confirm.": "确认之前不计入。",
   "Nothing here yet.": "这里还没有物品。",
   "Nothing is kept there.": "那里没有存放任何物品。",
   "Nothing is listed there now.": "那个位置现在没有物品。",
@@ -5693,7 +5706,6 @@ L.zh = {
   "Request declined": "申请已拒绝",
   "Reset test data": "重置测试数据",
   "Restore": "恢复",
-  "Restore removed items": "恢复已删除的物品",
   "Restored.": "已恢复。",
   "Restoring…": "正在恢复…",
   "Retake": "重拍",
@@ -5754,7 +5766,6 @@ L.zh = {
   "Search…": "搜索…",
   "See all": "查看全部",
   "See all {n}": "查看全部 {n} 项",
-  "See it under Me › Suggestions.": "在“我的”›“建议”里查看。",
   "See the photo larger": "放大查看照片",
   "See what is low": "查看快用完的东西",
   "See what staff see. You stay signed in.": "看看员工看到的内容。您仍保持登录。",
@@ -5781,10 +5792,10 @@ L.zh = {
   "Share links": "分享链接",
   "Share the sheet with the app owner (Editor). Staff keep the same link.": "与应用所有者共享表格（编辑者）。员工继续用同一链接。",
   "Share {n}": "分享 {n} 项",
+  "Shared with another centre: admin edits name and unit.": "与其他分园共用：名称和单位由管理员修改。",
   "Sheet edit": "表格里的修改",
   "Shelves and storage": "架子与收纳",
   "Shopping list": "购物清单",
-  "Short steps with pictures": "带图的简短步骤",
   "Show more": "显示更多",
   "Show more ({n})": "显示更多（{n}）",
   "Show this code to your admin.": "请把此代码给管理员看。",
@@ -5842,7 +5853,6 @@ L.zh = {
   "Tap Restore.": "点“恢复”。",
   "Tap Rooms, then your room.": "点“房间”，再点您的房间。",
   "Tap Start checking.": "点“开始清点”。",
-  "Tap a sticker to skip it.": "点一张贴纸即可跳过。",
   "Tap the big button at the bottom to save.": "点底部的大按钮保存。",
   "Tap the round button in the middle.": "点中间的圆形按钮。",
   "Tell me when below": "低于此数时告诉我",
@@ -5902,7 +5912,6 @@ L.zh = {
   "The list sent back an error ({n}).": "清单返回了错误（{n}）。",
   "The list sent back something unexpected.": "清单返回了意料之外的内容。",
   "The number is how many we have. Tap it to see the room.": "数字是现有数量。点开可看所在房间。",
-  "The number under the bars": "条码下方的数字",
   "The numbers will be added up.": "数量会相加。",
   "The shopping list is empty.": "购物清单是空的。",
   "The two PINs are different.": "两次输入的 PIN 不一样。",
@@ -5910,7 +5919,6 @@ L.zh = {
   "The type is shared by every centre. Ask your admin to change it.": "类型由所有分园共用。请管理员更改。",
   "The “{name}” column is missing from the {tab} tab.": "{tab} 页缺少“{name}”这一列。",
   "The “{name}” tab is missing. Ask your admin to set the sheet up again.": "缺少“{name}”页。请管理员重新设置表格。",
-  "Then choose your printer, or Save as PDF.": "然后选择打印机，或另存为 PDF。",
   "There’s already a centre called “{name}”.": "已经有叫“{name}”的分园。",
   "There’s already a room called “{name}”.": "已经有叫“{name}”的房间了。",
   "There’s already one called “{name}”.": "已经有一个叫“{name}”的了。",
@@ -5920,8 +5928,6 @@ L.zh = {
   "There’s no such type.": "没有这个类型。",
   "Thermometers and ice packs": "体温计与冰袋",
   "Things kept in both are added together.": "两边都有的物品数量相加。",
-  "This barcode isn’t on the list yet, and no name was found for it. Type the name, then tap Add. Nothing is saved before that.": "清单上还没有这个条码，也找不到它的名称。请输入名称，再点“添加”。在此之前不会保存任何内容。",
-  "This barcode isn’t on the list yet. Check the details, then tap Add. Nothing is saved before that.": "清单上还没有这个条码。请核对资料，再点“添加”。在此之前不会保存任何内容。",
   "This deletes only the made-up items, history and test centres. Your real data is not touched.": "这只会删除虚构的物品、历史和测试分园。您的真实数据不受影响。",
   "This isn’t it": "不是这个",
   "This link opens a different list": "这个链接会打开另一个清单",
@@ -6011,7 +6017,6 @@ L.zh = {
   "Use “Change how it’s kept” for that.": "请用“记录方式”来更改。",
   "Used stock": "取用",
   "Using:": "当前：",
-  "Usual things. Nothing counts until you confirm.": "常见物品。确认后才算入库存。",
   "Vehicles and figures": "玩具车与人偶",
   "View as staff": "以员工身份查看",
   "Waiting": "等待中",
@@ -6051,9 +6056,9 @@ L.zh = {
   "Write it down.": "请记下。",
   "Yes": "好",
   "Yes, it runs out": "会，用着用着就没了",
-  "You can restore it from Me, under Trash.": "可在“我的”的回收站中恢复。",
   "You can restore them from Trash.": "可从回收站恢复。",
   "You can still look things up.": "您仍可查询物品。",
+  "You can switch later under Me.": "以后可在“我的”中更换。",
   "You have {amount} here.": "这里有 {amount}。",
   "You typed in {field}: {v}": "你在{field}输入的是：{v}",
   "Your admin sign-in ended. Sign in again.": "你的管理员登录已结束，请重新登录。",
@@ -6064,7 +6069,6 @@ L.zh = {
   "Your own picture must be one emoji.": "自定义图标必须是一个表情符号。",
   "Your phone is connected to another list. Switch only if your admin sent you this link.": "你的手机连接的是另一个清单。只有管理员发给你这个链接时才切换。",
   "Your setup checklist is finished.": "起步清单已全部处理。",
-  "You’ll see and change this centre’s things. You can switch later under Me.": "您将查看并更改此分园的物品。之后可在“我的”中切换。",
   "You’re offline. This needs a connection.": "您已离线。此操作需要网络连接。",
   "You’ve already asked for this.": "你已经申请过了。",
   "a name": "名称",
@@ -7244,7 +7248,8 @@ function afterRender(v) {
   if (v.name === 'request') { openLoad(); refreshAskNote(); }
   if (v.name === 'home' && !store.get('rm_lptip', 0) && S.items.length) {   // once: the shortcut is invisible until somebody is told
     store.set('rm_lptip', 1);
-    setTimeout(function () { if (cur().name === 'home') toast(tl('Tip: press and hold an item for shortcuts.')); }, 1500);
+    S.lpTip = true;
+    setTimeout(function () { if (cur().name === 'home' && !S.q) drawResults(); }, 0);
   }
   if (v.name === 'edit' && v.snap) editRestore(v);
   if (v.name === 'edit' && v.need && !v._focused) { v._focused = true; showNeed(v.need); }
@@ -7485,7 +7490,7 @@ function starterStrip() {
 }
 function vStarter() {
   var list = starterMine();
-  return top(true) + '<h1 class="title">' + esc(tl('To confirm ({n})', { n: list.length })) + '</h1><p class="sub">' + tl('Usual things. Nothing counts until you confirm.') + '</p>' +
+  return top(true) + '<h1 class="title">' + esc(tl('To confirm ({n})', { n: list.length })) + '</h1><p class="sub">' + tl('Nothing counts until you confirm.') + '</p>' +
     (list.length ? '<div class="rows">' + list.map(function (s) {
       return '<div class="brow"><p class="name">' + esc(tl(s.name)) + '</p><p class="line">' + esc(s.alt) + '</p><span class="badge plain">' + tl('Not confirmed · 0 in stock') + '</span>' +
         '<div class="two" style="margin-top:var(--s2)"><button class="btn" data-act="starterNo" data-id="' + esc(s.id) + '">' + tl('We don’t have it') + '</button>' +
@@ -7618,7 +7623,7 @@ function resultsHtml(v) {
       : emptyArt('search', tl('Nothing matches the filters.'), '<button class="btn" data-act="filterClear">' + tl('Clear all') + '</button>'));
   }
   if (!q) {
-    return starterStrip() + lowStripHtml() + recentHtml() + allItemsHtml() + (scoped(S.groups).length ? '' : emptyHomeHtml());
+    return starterStrip() + lowStripHtml() + recentHtml() + (S.lpTip ? '<p class="note" id="lptip">' + tl('Tip: press and hold an item for shortcuts.') + '</p>' : '') + allItemsHtml() + (scoped(S.groups).length ? '' : emptyHomeHtml());
   }
   var r = RMSearch.search(scoped(S.groups), anyBarcode(q) || q);   // an ISBN typed with dashes or as ISBN-10 still finds the book
   var elsewhere = !S.allCentres && !r.strong.length ? RMSearch.search(S.groups, anyBarcode(q) || q).strong : [];
@@ -7760,7 +7765,7 @@ function vItem(v) {
     (can ? '<button class="rowbtn" data-act="moveRoomOpen"><span>' + tl('Move to another room') + '</span>' + ICON.go + '</button>' : '') +
     (S.admin && can && !isLevel(sel) && sel.qty > 0 && S.centres.length > 1
       ? '<button class="rowbtn" data-act="moveOpen"><span>' + tl('Send to another centre') + '</span>' + ICON.go + '</button>' : '') +
-    (can && S.admin ? '<button class="rowbtn" data-act="sameOpen"><span>' + tl('Same item as…') + '<small>' + tl('Listed twice under two names') + '</small></span>' + ICON.go + '</button>' : '') +
+    (can && S.admin ? '<button class="rowbtn" data-act="sameOpen"><span>' + tl('Same item as…') + '</span>' + ICON.go + '</button>' : '') +
     (can && canCorrect(sel) ? '<button class="rowbtn" data-act="kindOpen"><span>' + tl('How it’s kept') + '<small>' + esc(keptName(keptMode(sel))) + '</small></span>' + ICON.go + '</button>' : '') +
     '<button class="rowbtn" data-act="addPlace"><span>' + (g.rows.some(function (r) { return r.centre === myCentre(); }) ? tl('Add in another room') : esc(tl('Add it at {centre}', { centre: myCentre() }))) + '</span>' + ICON.go + '</button>' +
     (!sel.cat ? '<button class="rowbtn" data-act="setTypeOpen"><span>' + tl('Set the type') + '<small>' + tl('Needs details') + '</small></span>' + ICON.go + '</button>' : '') +
@@ -7950,7 +7955,7 @@ function askRemove(id, fromMenu) {
   if (!it) return;
   M = { type: 'remove', id: it.id, fromMenu: !!fromMenu };
   openSheet('<h2>' + esc(tl('Remove “{name}”?', { name: shown(it) })) + '</h2><p class="sub">' + esc(it.centre) + ' · ' + esc(it.loc) + ' · ' + esc(amountOf(it)) +
-    '</p><p class="help">' + tl('You can restore it from Me, under Trash.') + '</p>' +
+    '</p><p class="help">' + tl('It goes to Trash.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><div class="two"><button class="btn" data-act="closeSheet">' + tl('Cancel') + '</button><button class="btn primary" id="m-go" data-act="removeItemGo">' + tl('Remove') + '</button></div>');
 }
 function reopenMenu(id) { var it = S.byId[id]; if (!it) return closeSheet(); M = { type: 'itemmenu', id: it.id }; openSheet(itemMenuHtml(it), null, null, function () { reopenMenu(id); }); }
@@ -8228,11 +8233,11 @@ function vAdd(v) {
   var dr = v.fromAdd && !g && !kept ? addDraftLoad() : null;
   if (dr) {
     F.cat = dr.cat || ''; F.sub = dr.sub || ''; F.kind = dr.kind || ''; F.kindTouched = !!dr.kindTouched; F.tracking = dr.tracking || 'count';
-    F.level = dr.level || 'Plenty'; F.set = !!dr.set; F.parts = dr.parts || ''; v.text = dr.name || ''; v._draft = dr;
+    F.catPicked = !!dr.cat; F.level = dr.level || 'Plenty'; F.set = !!dr.set; F.parts = dr.parts || ''; v.text = dr.name || ''; v._draft = dr;
   } else { v._draft = null; if (v.fromAdd) v.text = ''; }
   if (kept) { F.cat = kept.cat; F.sub = kept.sub; F.kind = kept.kind; F.kindTouched = kept.kindTouched; F.tracking = kept.tracking; F.set = kept.set; F.parts = kept.parts; }
   return top(true) + '<h1 class="title">' + (g ? (scanned || !g.rows.some(function (r) { return r.centre === F.centre; }) ? esc(tl('Add it at {centre}', { centre: F.centre })) : tl('Add in another room')) : tl('Add an item')) + '</h1>' +
-    (scanned && !g ? '<p class="note" role="status" id="scan-note">' + (v.text ? tl('This barcode isn’t on the list yet. Check the details, then tap Add. Nothing is saved before that.') : tl('This barcode isn’t on the list yet, and no name was found for it. Type the name, then tap Add. Nothing is saved before that.')) + '</p>' : '') +
+    (scanned && !g ? '<p class="note" role="status" id="scan-note">' + (v.text ? tl('New barcode. Check, then tap Add.') : tl('New barcode. Type the name.')) + '</p>' : '') +
     (v.fromAdd ? modeStrip('type') + '<button class="btn ctxchip" id="bk-ctx" data-act="ctxOpen" title="' + esc(ctxLabel()) + '">' + ctxHtml() + '</button>' : '') +
     (dr ? '<p class="note" id="draft-note">' + tl('Draft restored.') + ' <button type="button" class="chip" data-act="addDraftClear">' + tl('Clear') + '</button></p>' : '') +
     (g ? '<p class="sub">' + (scanned ? esc(tl('Barcode {code}', { code: scanned })) : tl('Same item, new place.')) + '</p>' : '') +
@@ -8405,7 +8410,7 @@ function vEdit(v) {
     (!S.admin && needsNameText(it.name) ? '<label class="lab" for="f-nname">' + tl('Name') + '</label><input id="f-nname" class="inp" maxlength="80" autocomplete="off" placeholder="' + esc(tl('What is it called?')) + '">' : '') +
     (!S.admin && !needsNameText(it.name) ? (canCorrect(it)
       ? '<label class="lab" for="f-name">' + tl('Name') + '</label><input id="f-name" class="inp" maxlength="80" autocomplete="off" value="' + esc(it.name) + '">' + (isLevel(it) ? '' : '<label class="lab" for="f-unit">' + tl('Unit') + '</label><input id="f-unit" class="inp" maxlength="20" autocomplete="off" autocapitalize="off" value="' + esc(it.unit) + '">')
-      : it.shared ? '<p class="help">' + tl('Another centre has this too, so your admin changes its name and unit.') + '</p>' : '') : '') +
+      : it.shared ? '<p class="help">' + tl('Shared with another centre: admin edits name and unit.') + '</p>' : '') : '') +
     admin + '<div id="edit-codes">' + codesHtml(it) + '</div>' + adminRest +
     '<div class="labrow"><label class="lab">' + tl('Type') + '</label><button type="button" class="info" data-act="infoToggle" data-for="note-type" aria-expanded="false" aria-label="' + esc(tl('More information')) + '"><i aria-hidden="true">i</i></button></div>' +
     '<p class="typenote" id="note-type" role="note" hidden>' + (typeLock() ? esc(typeLockMsg()) : tl('Type and subtype are shared by all centres.')) + '</p>' + typePicker() +
@@ -8932,7 +8937,7 @@ function addDraftSave() {
   if (v.name !== 'add' || !v.fromAdd || v.key || !F) return;
   var d = { t: Date.now(), name: val('f-name'), qty: val('f-qty'), unit: val('f-unit'), alt: val('f-alt'), min: val('f-min'), notes: val('f-notes'),
     cat: F.cat || '', sub: F.sub || '', kind: F.kind || '', kindTouched: !!F.kindTouched, tracking: F.tracking, level: F.level, set: !!F.set, parts: val('f-parts') || F.parts || '' };
-  var any = d.name || d.qty || d.unit || d.alt || d.min || d.notes || d.cat || d.parts;
+  var any = d.name || (F.catPicked && d.cat);
   store.set('rm_adddraft', any ? d : null);
 }
 function addDraftLoad() { var d = store.get('rm_adddraft', null); return d && Date.now() - (d.t || 0) < 7 * 86400000 ? d : null; }
@@ -9377,7 +9382,7 @@ function vUnknown(v) {
     (v.notIt ? '<p class="note" role="status">' + esc(tl('The barcode is on “{name}”. Choose what it really is.', { name: v.notName })) + '</p>' : '') +
     '<div class="formend"><button class="btn primary" data-act="unknownAdd">' + (v.notIt ? tl('Add it as something new') : tl('Add it')) + '</button>' +
     '<div class="two"><button class="btn" data-act="linkPick">' + tl('Link to an item') + '</button>' +
-    '<button class="btn quiet" data-act="findScan">' + tl('Scan next') + '</button></div></div>';
+    '<button class="btn primary" data-act="findScan">' + tl('Scan next') + '</button></div></div>';
 }
 // "Add it": ask the free catalogues for a name, then open the Add form. Nothing is saved here.
 function addScanned(code) {
@@ -9867,12 +9872,12 @@ function vLabels(v) {
       : '<p class="err">' + tl('Open the app from its own link first.') + '</p>') +
     '<div class="selbar"><span class="selcount">' + esc(tl('{n} of {total} selected', { n: chosen, total: cards.length })) + '</span><span class="selact">' +
       '<button class="chip" data-act="labelAll" data-val="1">' + tl('Select all') + '</button><button class="chip" data-act="labelAll" data-val="">' + tl('None') + '</button></span></div>' +
-    '<p class="help" style="margin-top:var(--s1)">' + tl('Tap a sticker to skip it.') + '</p></div>' +
+    '</div>' +
     (S.appUrl && !cards.length ? '<div class="noprint card empty" id="no-labels"><h2>' + (v.mode === 'shelves' ? tl('No rooms here yet.') : tl('No items here yet.')) + '</h2><p>' +
       (v.mode === 'shelves' ? tl('Add rooms in Manage rooms, then print their stickers.') : tl('Add items first, or print one sticker per shelf.')) + '</p></div>' : '') +
     (S.appUrl ? '<div class="lbls">' + cards.join('') + '</div>' : '') +
     '<div class="addbar noprint"><button class="btn primary" data-act="print"' + (S.appUrl && chosen ? '' : ' disabled') + '>' + (chosen === 1 ? tl('Print 1 sticker') : tl('Print {n} stickers', { n: chosen })) + '</button>' +
-    '<p class="help" style="text-align:center">' + tl('Then choose your printer, or Save as PDF.') + '</p></div></div>';
+    '</div></div>';
 }
 
 // ---------- toast ----------
@@ -10216,12 +10221,12 @@ var ACT = {
   catPick: function (el) {
     if (typeLock()) return toast(typeLockMsg());
     var v = el.dataset.val;
-    F.cat = F.cat === v ? '' : v; F.sub = '';
+    F.cat = F.cat === v ? '' : v; F.sub = ''; F.catPicked = !!F.cat;
     byIdEl('f-type').innerHTML = typeInner();
     suggestType(''); autoKind();
   },
   subPick: function (el) { if (typeLock() === 'all') return toast(typeLockMsg()); F.sub = F.sub === el.dataset.val ? '' : el.dataset.val; byIdEl('f-type').innerHTML = typeInner(); autoKind(); },
-  suggestYes: function (el) { if (typeLock()) return toast(typeLockMsg()); F.cat = el.dataset.cat; F.sub = el.dataset.sub || ''; byIdEl('f-type').innerHTML = typeInner(); suggestType(''); autoKind(); },
+  suggestYes: function (el) { if (typeLock()) return toast(typeLockMsg()); F.cat = el.dataset.cat; F.sub = el.dataset.sub || ''; F.catPicked = true; byIdEl('f-type').innerHTML = typeInner(); suggestType(''); autoKind(); },
   subFilter: function (el) { var v = cur(); v.sub = v.sub === el.dataset.val ? '' : el.dataset.val; drawResults(); },
   clearCat: function () { back(); },
   catFilter: function (el) { cur().lowOnly = !!el.dataset.val; drawResults(); },
@@ -10448,8 +10453,8 @@ var ACT = {
     var it = S.byId[el.dataset.id];
     if (!it) return;
     M = { type: 'codetype', id: it.id };
-    openSheet('<h2>' + tl('Type a barcode') + '</h2><p class="sub">' + esc(shown(it)) + '</p><label class="lab" for="m-code">' + tl('The number under the bars') + '</label>' +
-      '<input id="m-code" class="inp" inputmode="numeric" maxlength="20" autocomplete="off"><p class="err" id="m-err" hidden></p>' +
+    openSheet('<h2>' + tl('Type a barcode') + '</h2><p class="sub">' + esc(shown(it)) + '</p>' +
+      '<input aria-label="' + esc(tl('Type a barcode')) + '" id="m-code" class="inp" inputmode="numeric" maxlength="20" autocomplete="off"><p class="err" id="m-err" hidden></p>' +
       '<button class="btn primary" id="m-go" data-act="codeTypeGo">' + tl('Save') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
   },
   codeTypeGo: function () {
@@ -10717,7 +10722,7 @@ var ACT = {
   starterSkip: function (el) { S.skipped[el.dataset.id] = 1; render(); },
   starterAdmin: function () {
     M = { type: 'starterAdmin', centre: myCentre() };
-    openSheet('<h2>' + tl('Setup checklist') + '</h2><p class="sub">' + tl('Usual things. Nothing counts until you confirm.') + '</p>' +
+    openSheet('<h2>' + tl('Setup checklist') + '</h2><p class="sub">' + tl('Nothing counts until you confirm.') + '</p>' +
       '<label class="lab">' + tl('Which centre?') + '</label><div class="chips picks" data-group="stc">' + S.centres.map(function (c) {
         return '<button type="button" class="chip' + (c === M.centre ? ' on' : '') + '" data-act="starterCentre" data-val="' + esc(c) + '">' + esc(c) + '</button>';
       }).join('') + '</div><p class="err" id="m-err" hidden></p>' +
@@ -10952,7 +10957,7 @@ var ACT = {
       }
       var text = tl('Please can we buy {qty} {unit} of {name} for {centre}.', { qty: qty, unit: data.unit || 'pcs', name: name, centre: F.centre }) +
         (data.why ? ' ' + tl('Why: {why}.', { why: data.why }) : '') + (price ? ' ' + tl('About RM {price}.', { price: price }) : '') + ' (' + res.id + ')';
-      openSheet('<h2>' + tl('Suggestion sent') + '</h2><p class="sub">' + tl('See it under Me › Suggestions.') + '</p>' +
+      openSheet('<h2>' + tl('Suggestion sent') + '</h2>' +
         '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text) + '">' + tl('Also send on WhatsApp') + '</a>' +
         '<button class="btn primary" data-act="closeSheet">' + tl('Done') + '</button>');
     }).catch(failed);
@@ -11091,7 +11096,7 @@ var ACT = {
   countPlaceHere: function (el) { go({ name: 'countList', centre: cur().centre, loc: el.dataset.val }); },
   roomAdd: function (el) {
     M = { type: 'room', op: 'add', centre: el.dataset.centre };
-    openSheet('<h2>' + tl('Add a room') + '</h2><p class="sub">' + esc(M.centre === ALL_CENTRES ? tl('Each centre gets its own.') : M.centre) + '</p>' +
+    openSheet('<h2>' + tl('Add a room') + '</h2><p class="sub">' + esc(M.centre === ALL_CENTRES ? '' : M.centre) + '</p>' +
       '<label class="lab" for="m-room">' + tl('Room name') + '</label><input id="m-room" class="inp" maxlength="60" autocomplete="off" placeholder="' + tl('e.g. Reading corner') + '">' +
       '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="roomGo">' + tl('Add room') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
   },
@@ -11267,7 +11272,7 @@ var ACT = {
       '<p class="sub">' + tl('Using:') + ' ' + esc((S.admin && S.admin.sheetName) || tl('the original sheet')) + '</p>' +
       '<label class="lab" for="m-url">' + tl('Link to the new sheet') + '</label>' +
       '<input id="m-url" class="inp" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + tl('https://docs.google.com/spreadsheets/d/…') + '">' +
-      '<p class="help">' + tl('Share the sheet with the app owner (Editor). Staff keep the same link.') + '</p>' +
+      infoLine('note-sheet', tl('Share the sheet with the app owner (Editor). Staff keep the same link.')) +
       '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="sheetChangeGo">' + tl('Use this sheet') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
   },
   sheetChangeGo: function () {
@@ -11854,7 +11859,7 @@ function pickCentreNow(centre) {
 ACT.pickCentre = function (el) {
   var c = el.dataset.val;
   M = { type: 'pickconfirm', centre: c };
-  openSheet('<h2>' + esc(tl('Is your centre {centre}?', { centre: c })) + '</h2><p class="sub">' + tl('You’ll see and change this centre’s things. You can switch later under Me.') + '</p>' + confirmBtns('pickCentreGo', tl('Yes')));
+  openSheet('<h2>' + esc(tl('Is your centre {centre}?', { centre: c })) + '</h2><p class="sub">' + tl('You can switch later under Me.') + '</p>' + confirmBtns('pickCentreGo', tl('Yes')));
 };
 ACT.pickCentreGo = function () { var c = M.centre; if (!c) return; closeSheet(); pickCentreNow(c); };
 ACT.myCentre = function (el) {
@@ -12011,12 +12016,12 @@ function vMore() {
     '<p class="sub">' + esc(tl('Updated {when}', { when: when(S.syncedAt) })) + '</p></div>' +
     '<button type="button" class="ib' + (S.refreshing ? ' spin' : '') + '" data-act="refresh" aria-label="' + tl('Refresh') + '" title="' + tl('Refresh') + '">' + ICON.refresh + '</button></div>' +
     '<div class="card rows onelist">' +
-      (S.admin ? meRow('go', ' data-to="admin"', ICON.shield, tl('Admin panel'), tl('Centres, rooms, phones, backups')) + (shopOn() ? meRow('go', ' data-to="requests"', ICON.receipt, tl('Shopping list'), '') : '') : '') +
+      (S.admin ? meRow('go', ' data-to="admin"', ICON.shield, tl('Admin panel'), '') + (shopOn() ? meRow('go', ' data-to="requests"', ICON.receipt, tl('Shopping list'), '') : '') : '') +
       meRow('centrePick', '', ICON.pin, tl('Centre'), esc(S.me.centre)) +
       meRow('displayOpen', '', ICON56.display, tl('Display'), esc(themeName() + ' · ' + textName())) +
-      meRow('go', ' data-to="howto"', ICON56.book, tl('How to use'), tl('Short steps with pictures')) +
-      meRow('go', ' data-to="conncheck"', ICON56.pulse, tl('Connection'), esc(connShort())) +
-      meRow('go', ' data-to="removed"', ICON.trash, tl('Trash'), tl('Restore removed items')) + '</div>' +
+      meRow('go', ' data-to="howto"', ICON56.book, tl('How to use'), '') +
+      meRow('go', ' data-to="conncheck"', ICON56.pulse, tl('Connection'), connShort() === tl('Everything is saved') ? '' : esc(connShort())) +
+      meRow('go', ' data-to="removed"', ICON.trash, tl('Trash'), '') + '</div>' +
     (S.admin ? '<button type="button" class="btn quiet adminout" data-act="adminLeave">' + tl('Sign out of admin') + '</button>' : '') +
     '<p class="help verline"><button type="button" data-act="verTap">' + esc(tl('Beta {v} · updated {date}', { v: APP_REL, date: builtText() })) + '</button></p>';
 }
@@ -12041,6 +12046,10 @@ ACT.setLook = function (el) {
   if (M.type === 'display' && !byIdEl('sheet').hidden) { $('#sheet .panel').innerHTML = displaySheet(); fitSheet(); }
 };
 
+// a longer explanation, shut until the small i is tapped
+function infoLine(id, html) {
+  return '<div class="iline"><button type="button" class="info" data-act="infoToggle" data-for="' + id + '" aria-expanded="false" aria-label="' + esc(tl('More information')) + '"><i aria-hidden="true">i</i></button></div><p class="help" id="' + id + '" role="note" hidden>' + html + '</p>';
+}
 // ----- How to use: one job at a time, each step with a picture of the button it means -----
 function howSvg(d, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
 var HOW_D = {
@@ -12056,7 +12065,7 @@ function howJobs() {
   var jobs = [
     ['find', tl('Find'), 'home', [
       [howTab('find'), tl('Tap Find at the bottom.')],
-      [howBtn(tl('Search…'), false, howSvg(HOW_D.find, 16)), tl('Type a name, or tap the camera in the box.')],
+      [howBtn(tl('Search…'), false, howSvg(HOW_D.find, 16)), scanOk() ? tl('Type a name, or tap the camera in the box.') : tl('Type a name.')],
       [howBtn('📚 <b>12</b>'), tl('The number is how many we have. Tap it to see the room.')],
       [howBtn('+ ' + tl('Add more'), true), tl('When the number changes, tap Add more or Take some.')]]],
     ['add', tl('Add'), 'add', [
@@ -12147,7 +12156,7 @@ function vConncheck(v) {
 ACT.connTest = function () { checkConn(true); };
 ACT.reportOpen = function () {
   M = { type: 'report' };
-  openSheet('<div class="sheetbody"><h2>' + tl('Report for your admin') + '</h2><p class="sub">' + tl('Copy it, then paste it in a message to your admin. It has no item names.') + '</p><pre id="connlog-text" class="conn-pre">' + esc(connText()) + '</pre></div>' +
+  openSheet('<div class="sheetbody"><h2>' + tl('Report for your admin') + '</h2>' + infoLine('note-report', tl('Copy it, then paste it in a message to your admin. It has no item names.')) + '<pre id="connlog-text" class="conn-pre">' + esc(connText()) + '</pre></div>' +
     '<div class="sheetfoot"><div class="two"><button type="button" class="btn" data-act="closeSheet">' + tl('Close') + '</button><button type="button" class="btn primary" data-act="connCopy">' + tl('Copy report') + '</button></div></div>', null, 'has-foot');
 };
 ['online', 'offline'].forEach(function (n) { window.addEventListener(n, function () { setTimeout(function () { if (S.loaded && cur().name === 'conncheck') checkConn(true); }, 50); }); });
@@ -12564,7 +12573,7 @@ function vBackups(v) {
   if (v.err) return head + emptyArt('search', esc(v.err), '<button type="button" class="btn primary" data-act="backupRetry">' + tl('Try again') + '</button>', true);
   if (!v.data) return head + '<div class="card empty centreload" role="status"><span class="lockring" aria-hidden="true"></span><h2>' + tl('Loading…') + '</h2></div>';
   var d = v.data;
-  return head + '<p class="sub">' + esc(tl('A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.', { n: d.keep })) + '</p>' +
+  return head + infoLine('note-backup', esc(tl('A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.', { n: d.keep }))) +
     (d.info.failed ? '<p class="note backupfail" role="alert">' + (driveOff(d.info.why) ? tl('The last copy failed: Google Drive access is off. The app’s owner needs to allow it again. New photos may not save either.') : tl('The last copy failed. Tap Back up now.')) + backupWhy(d.info.why) + '</p>' : '') +
     '<button type="button" class="btn primary backupgo" data-act="backupNow">' + tl('Back up now') + '</button>' +
     (d.backups.length ? '<div class="card rows" style="margin-top:var(--s3)">' + d.backups.map(function (b) {
@@ -12608,12 +12617,12 @@ function vPhones(v) {
   if (!v.data) return head + '<div class="card empty centreload" role="status"><span class="lockring" aria-hidden="true"></span><h2>' + tl('Loading…') + '</h2></div>';
   var d = v.data, me = d.me, dev = me.status === 'approved' && me.role === 'developer';
   var waiting = d.phones.filter(function (p) { return p.status === 'Waiting'; }), ok = d.phones.filter(function (p) { return p.status === 'Approved'; });
-  return head + '<div class="card" style="padding:var(--s4)"><h2 style="margin:0 0 var(--s1)">' + (d.on ? tl('Phone approval is on') : tl('Phone approval is off')) + '</h2><p class="help" style="margin:0">' + (d.on ? tl('Only approved phones can see or change the list.') : tl('Anyone with the link can use the app, as before.')) + '</p>' +
+  return head + '<div class="card" style="padding:var(--s4)"><h2 style="margin:0 0 var(--s1)">' + (d.on ? tl('Phone approval is on') : tl('Phone approval is off')) + '</h2>' + infoLine('note-approval', d.on ? tl('Only approved phones can see or change the list.') : tl('Anyone with the link can use the app, as before.')) +
     '<p style="margin:var(--s3) 0 0">' + tl('This phone’s code:') + ' <b>' + esc(me.code) + '</b>' + (me.status === 'approved' ? ' · ' + tl(ROLE_NAMES[me.role]) : '') + '</p>' +
     (dev ? '<button type="button" class="btn' + (d.on ? ' quiet' : ' primary') + '" style="margin-top:var(--s3)" data-act="accessSwitchOpen">' + (d.on ? tl('Turn approval off') : tl('Turn approval on')) + '</button>' : '') + '</div>' +
     (!dev ? '<details class="settings" data-keep="adm-first"><summary>' + tl('Set up the first developer phone') + '</summary><div class="card howto" style="padding:var(--s4)"><ol><li>' + tl('In the Google Sheet: Resource Manager menu, Phone setup code.') + '</li><li>' + tl('Type the code below within 15 minutes.') + '</li></ol></div></details>' + claimFold() : '') +
-    '<div class="card" style="padding:var(--s4);margin-top:var(--s2)"><label class="lab" for="join-link" style="margin-top:0">' + tl('Join link') + '</label><div class="linkrow"><input id="join-link" class="inp" readonly value="' + esc(joinLink()) + '" onclick="this.select()"><button type="button" class="btn" data-act="copyLink" data-for="join-link">' + tl('Copy') + '</button></div><p class="help" style="margin-bottom:0">' + (d.on ? tl('Open it on a new phone. It asks to join, and you approve it here.') : tl('For phones you want to approve before turning approval on.')) + '</p></div>' +
-    (!d.devPinSet ? '<p class="note">' + tl('Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).') + '</p>' : '') +
+    '<div class="card" style="padding:var(--s4);margin-top:var(--s2)"><label class="lab" for="join-link" style="margin-top:0">' + tl('Join link') + '</label><div class="linkrow"><input id="join-link" class="inp" readonly value="' + esc(joinLink()) + '" onclick="this.select()"><button type="button" class="btn" data-act="copyLink" data-for="join-link">' + tl('Copy') + '</button></div>' + infoLine('note-join', d.on ? tl('Open it on a new phone. It asks to join, and you approve it here.') : tl('For phones you want to approve before turning approval on.')) + '</div>' +
+    (!d.devPinSet ? infoLine('note-devpin', tl('Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).')) : '') +
     (waiting.length ? '<h2 class="sec">' + tl('Waiting') + '</h2>' + waiting.map(function (p) { return phoneCard(p, me); }).join('') : '') +
     (ok.length ? '<h2 class="sec">' + tl('Approved') + '</h2>' + ok.map(function (p) { return phoneCard(p, me); }).join('') : '') +
     (!waiting.length && !ok.length ? emptyArt('box', tl('No phones have asked yet.'), '', true) : '');
@@ -12702,9 +12711,9 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '72';          // the build number: up by one every release
+var APP_VER = '73';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
-var APP_BUILT = '2026-12-02';   // bump the date each release
+var APP_BUILT = '2026-12-15';   // bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
