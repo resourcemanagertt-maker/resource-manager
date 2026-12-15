@@ -1344,14 +1344,10 @@ body.typing #pops #toast{top:auto}
 #sheet .panel .chip.longword .cl,#sheet .panel .chip.longword .cl > span{min-width:0;overflow-wrap:anywhere}
 
 /* ===== build 73 ===== */
-/* two choices: the quiet one is soft grey, the action is solid blue (1C) */
+/* two choices: the quiet one is outlined, the action is solid blue and sits on the right (as on 2 Dec) */
 :root{--soft:#ece6da;--pick:#dcdcec}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--soft:#2f2b25;--pick:#33334a}}
 :root[data-theme=dark]{--soft:#2f2b25;--pick:#33334a}
-.btn:not(.primary):not(.ctxchip){background:var(--soft);border-color:transparent}
-.btn:not(.primary):not(.ctxchip):active:not([disabled]){background:var(--soft);filter:brightness(.94)}
-.btn:not(.primary):not(.ctxchip)[disabled]{border-color:transparent;color:var(--muted)}
-.btn.quiet,.formend.pair .btn.quiet:not(.next),.formend.edit .btn[data-act=removeItem]{border-color:transparent;background:var(--soft);color:var(--ink)}
 .formend.pair .btn.primary{order:3}
 .formend.edit #f-next{order:-1}
 /* one look for "this one is chosen" (10A): pale blue with a blue edge; solid blue is only for buttons that do something */
@@ -1372,9 +1368,23 @@ details.more > summary,details.histfold > summary{min-height:58px}
 details.more > .card.rows{margin:0;border:0;box-shadow:none;padding:0;background:transparent;border-top:1px solid var(--line);border-radius:0}
 /* a saving button on a narrow phone keeps its words on one line */
 .lowact .btn.pendb{padding:0 var(--s3);white-space:nowrap}
-/* 6: a note folded behind a small i */
-.iline{display:flex;align-items:center;justify-content:flex-end;margin:0}
-.iline .info{margin:0}
+/* 1C: a button that removes something is pale red, never the same grey as a neutral button */
+:root{--dangerbg:#f6e0dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--dangerbg:#3a2522}}
+:root[data-theme=dark]{--dangerbg:#3a2522}
+:is(#app,#sheet) .btn.danger{background:var(--dangerbg);color:var(--alert);border-color:transparent;box-shadow:none}
+[data-act=typeDrop]{margin-top:var(--s5)}
+#app .ib[data-act=subDrop],#sheet .ib[data-act=subDrop],#app .ib[data-act=roomRemove],#sheet .ib[data-act=roomRemove],#app .ib[data-act=centreRemove],#sheet .ib[data-act=centreRemove]{color:var(--alert)!important}
+#app .ib[data-act=subDrop] svg,#sheet .ib[data-act=subDrop] svg,#app .ib[data-act=roomRemove] svg,#sheet .ib[data-act=roomRemove] svg,#app .ib[data-act=centreRemove] svg,#sheet .ib[data-act=centreRemove] svg{color:var(--alert)!important}
+.rtext small,.rowbtn small,.roomrow .rowmain small{text-wrap:balance}
+.place.on .badge.plain,.place.on .badge.need{background:var(--surface)}
+:is(#app,#sheet) .btn.danger:active:not([disabled]){background:var(--dangerbg);filter:brightness(.94)}
+/* an i sits right after its heading, level with it */
+.titleinfo{margin:0 0 var(--s3)}
+.titleinfo > h1,.titleinfo > h2,.titleinfo > .title{margin:0}
+.titleinfo + .help{margin:calc(var(--s1) * -1) 0 var(--s3)}
+/* folds that follow each other share one rule and no gap, so text sits centred between rules */
+details.settings + details.settings,.card > details.settings.foldpick{margin-top:0}
 </style>
 </head>
 <body>
@@ -8424,7 +8434,7 @@ function vEdit(v) {
     '<p class="err" id="f-err" hidden></p>' +
     '<div class="formend edit"><button class="btn primary" id="f-go" data-act="editGo">' + tl('Save') + '</button>' +
     (v.finish && tags.length && more ? '<button type="button" class="btn next" id="f-next" data-act="editNext">' + tl('Save & next') + '</button>' : '') +
-    '<button type="button" class="btn quiet" data-act="removeItem">' + tl('Remove item') + '</button></div>';
+    '<button type="button" class="btn quiet danger" data-act="removeItem">' + tl('Remove item') + '</button></div>';
 }
 
 // ----- Running low -----
@@ -9314,7 +9324,7 @@ function vAdminType(v) {
         '<button type="button" class="ib" data-act="subDrop" data-val="' + esc(x) + '" aria-label="' + esc(tl('Remove {name}', { name: tl(x) })) + '" title="' + esc(tl('Remove')) + '">' + ICON.trash + '</button></span></div>';
     }).join('') + '</div>' : '<p class="hint">' + tl('No subtypes.') + '</p>') +
     '<button type="button" class="btn" data-act="subNew">' + tl('Add a subtype') + '</button>' +
-    '<button type="button" class="btn quiet" data-act="typeDrop">' + tl('Remove this type') + '</button>';
+    '<button type="button" class="btn quiet danger" data-act="typeDrop">' + tl('Remove this type') + '</button>';
 }
 // exactly one emoji (or a flag): letters, numbers and signs are not pictures
 var ONE_EMOJI = (function () { try { return new RegExp('^(\\p{Regional_Indicator}{2}|\\p{Extended_Pictographic}(\\uFE0F|\\p{Emoji_Modifier})?(\\u200D\\p{Extended_Pictographic}(\\uFE0F|\\p{Emoji_Modifier})?)*)$', 'u'); } catch (e) { return null; } })();
@@ -9456,7 +9466,7 @@ function codesHtml(it) {
       return '<div class="coderow"><span>' + esc(c) + '</span>' + (canRemove ? '<button type="button" class="chip" data-act="codeRemove" data-val="' + esc(c) + '" data-id="' + esc(it.id) + '">' + tl('Remove') + '</button>' : '') + '</div>';
     }).join('') + '</div>' : '') +
     '<div class="codeacts">' + (scanOk() ? '<button type="button" class="chip" data-act="codeScan" data-id="' + esc(it.id) + '">' + ICON.scanq + '<span>' + tl('Scan barcode') + '</span></button>' : '') +
-    '<button type="button" class="chip" data-act="codeType" data-id="' + esc(it.id) + '">' + tl('Type number') + '</button></div><p class="help">' + tl('Barcode changes are saved straight away.') + '</p>';
+    '<button type="button" class="btn" data-act="codeType" data-id="' + esc(it.id) + '">' + tl('Type number') + '</button></div><p class="help">' + tl('Barcode changes are saved straight away.') + '</p>';
 }
 function drawCodes() {
   var el = byIdEl('edit-codes'), it = S.byId[cur().id];
@@ -11270,9 +11280,9 @@ var ACT = {
     M = { type: 'sheet' };
     openSheet('<h2>' + tl('Switch Google Sheet') + '</h2>' +
       '<p class="sub">' + tl('Using:') + ' ' + esc((S.admin && S.admin.sheetName) || tl('the original sheet')) + '</p>' +
-      '<label class="lab" for="m-url">' + tl('Link to the new sheet') + '</label>' +
+      '<div class="labrow"><label class="lab" for="m-url">' + tl('Link to the new sheet') + '</label>' + infoBtn('note-sheet') + '</div>' +
       '<input id="m-url" class="inp" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + tl('https://docs.google.com/spreadsheets/d/…') + '">' +
-      infoLine('note-sheet', tl('Share the sheet with the app owner (Editor). Staff keep the same link.')) +
+      infoNote('note-sheet', tl('Share the sheet with the app owner (Editor). Staff keep the same link.')) +
       '<p class="err" id="m-err" hidden></p><button class="btn primary" id="m-go" data-act="sheetChangeGo">' + tl('Use this sheet') + '</button><button class="btn quiet" data-act="closeSheet">' + tl('Cancel') + '</button>');
   },
   sheetChangeGo: function () {
@@ -12047,9 +12057,12 @@ ACT.setLook = function (el) {
 };
 
 // a longer explanation, shut until the small i is tapped
-function infoLine(id, html) {
-  return '<div class="iline"><button type="button" class="info" data-act="infoToggle" data-for="' + id + '" aria-expanded="false" aria-label="' + esc(tl('More information')) + '"><i aria-hidden="true">i</i></button></div><p class="help" id="' + id + '" role="note" hidden>' + html + '</p>';
+function infoBtn(id) {
+  return '<button type="button" class="info" data-act="infoToggle" data-for="' + id + '" aria-expanded="false" aria-label="' + esc(tl('More information')) + '"><i aria-hidden="true">i</i></button>';
 }
+function infoNote(id, html) { return '<p class="help" id="' + id + '" role="note" hidden>' + html + '</p>'; }
+// a heading or a label with its note: the i sits right after the words, like beside Type and Which room on the Edit page
+function infoHead(tag, words, id, html) { return '<div class="titleinfo"><' + tag + '>' + words + '</' + tag + '>' + infoBtn(id) + '</div>' + infoNote(id, html); }
 // ----- How to use: one job at a time, each step with a picture of the button it means -----
 function howSvg(d, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
 var HOW_D = {
@@ -12156,7 +12169,7 @@ function vConncheck(v) {
 ACT.connTest = function () { checkConn(true); };
 ACT.reportOpen = function () {
   M = { type: 'report' };
-  openSheet('<div class="sheetbody"><h2>' + tl('Report for your admin') + '</h2>' + infoLine('note-report', tl('Copy it, then paste it in a message to your admin. It has no item names.')) + '<pre id="connlog-text" class="conn-pre">' + esc(connText()) + '</pre></div>' +
+  openSheet('<div class="sheetbody">' + infoHead('h2', tl('Report for your admin'), 'note-report', tl('Copy it, then paste it in a message to your admin. It has no item names.')) + '<pre id="connlog-text" class="conn-pre">' + esc(connText()) + '</pre></div>' +
     '<div class="sheetfoot"><div class="two"><button type="button" class="btn" data-act="closeSheet">' + tl('Close') + '</button><button type="button" class="btn primary" data-act="connCopy">' + tl('Copy report') + '</button></div></div>', null, 'has-foot');
 };
 ['online', 'offline'].forEach(function (n) { window.addEventListener(n, function () { setTimeout(function () { if (S.loaded && cur().name === 'conncheck') checkConn(true); }, 50); }); });
@@ -12390,7 +12403,7 @@ function selBarHtml(v, all) {
   var allBtn = '<button type="button" class="btn quiet" data-act="selAll">' + (n === all.length ? tl('Select none') : tl('Select all')) + '</button>';
   var moveBtn = '<button type="button" class="btn primary" data-act="bulkMove"' + (n ? '' : ' disabled') + '>' + esc(tl('Move ({n})', { n: n })) + '</button>';
   return '<div class="after">' +
-    (S.admin ? allBtn + '<div class="two"><button type="button" class="btn" data-act="bulkRemoveAsk"' + (n ? '' : ' disabled') + '>' + esc(tl('Remove ({n})', { n: n })) + '</button>' + moveBtn + '</div>'
+    (S.admin ? allBtn + '<div class="two"><button type="button" class="btn danger" data-act="bulkRemoveAsk"' + (n ? '' : ' disabled') + '>' + esc(tl('Remove ({n})', { n: n })) + '</button>' + moveBtn + '</div>'
       : '<div class="two">' + allBtn + moveBtn + '</div>') + '</div>';
 }
 ACT.selStart = function () { S.sel = { loc: cur().loc, ids: {} }; render(); };
@@ -12569,11 +12582,11 @@ function loadBackups(v) {
 function vBackups(v) {
   if (!S.admin) return vMore();
   if (!v.data && !v.err && !v.loading) { v.loading = true; setTimeout(function () { loadBackups(v); }, 0); }
-  var head = top(true) + '<h1 class="title">' + tl('Backups') + '</h1>';
+  var head = top(true) + '<h1 class="title">' + tl('Backups') + '</h1>', headInfo = function (note) { return top(true) + infoHead('h1 class="title"', tl('Backups'), 'note-backup', note).replace('</h1 class="title">', '</h1>'); };
   if (v.err) return head + emptyArt('search', esc(v.err), '<button type="button" class="btn primary" data-act="backupRetry">' + tl('Try again') + '</button>', true);
   if (!v.data) return head + '<div class="card empty centreload" role="status"><span class="lockring" aria-hidden="true"></span><h2>' + tl('Loading…') + '</h2></div>';
   var d = v.data;
-  return head + infoLine('note-backup', esc(tl('A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.', { n: d.keep }))) +
+  return headInfo(esc(tl('A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.', { n: d.keep }))) +
     (d.info.failed ? '<p class="note backupfail" role="alert">' + (driveOff(d.info.why) ? tl('The last copy failed: Google Drive access is off. The app’s owner needs to allow it again. New photos may not save either.') : tl('The last copy failed. Tap Back up now.')) + backupWhy(d.info.why) + '</p>' : '') +
     '<button type="button" class="btn primary backupgo" data-act="backupNow">' + tl('Back up now') + '</button>' +
     (d.backups.length ? '<div class="card rows" style="margin-top:var(--s3)">' + d.backups.map(function (b) {
@@ -12607,7 +12620,7 @@ function phoneCard(p, me) {
   var waiting = p.status === 'Waiting';
   var line = waiting ? tl('Asked for: {list}', { list: p.centres.join(', ') }) : tl(ROLE_NAMES[p.role]) + (p.role === 'staff' ? ' · ' + p.centres.join(', ') : '') + (p.seen ? ' · ' + tl('seen {when}', { when: ago(p.seen) }) : '');
   return '<div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s2)"><p style="margin:0"><b>' + esc(p.code) + '</b>' + (p.code === me.code ? ' · ' + tl('this phone') : '') + '</p><p class="help" style="margin:var(--s1) 0 var(--s2)">' + esc(line) + '</p>' +
-    '<div class="two"><button type="button" class="btn quiet" data-act="phoneRemove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Refuse') : tl('Remove')) + '</button><button type="button" class="btn' + (waiting ? ' primary' : ' quiet') + '" data-act="phoneApprove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Approve') : tl('Change')) + '</button></div></div>';
+    '<div class="two"><button type="button" class="btn quiet danger" data-act="phoneRemove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Refuse') : tl('Remove')) + '</button><button type="button" class="btn' + (waiting ? ' primary' : ' quiet') + '" data-act="phoneApprove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Approve') : tl('Change')) + '</button></div></div>';
 }
 function vPhones(v) {
   if (!S.admin) return vMore();
@@ -12617,12 +12630,12 @@ function vPhones(v) {
   if (!v.data) return head + '<div class="card empty centreload" role="status"><span class="lockring" aria-hidden="true"></span><h2>' + tl('Loading…') + '</h2></div>';
   var d = v.data, me = d.me, dev = me.status === 'approved' && me.role === 'developer';
   var waiting = d.phones.filter(function (p) { return p.status === 'Waiting'; }), ok = d.phones.filter(function (p) { return p.status === 'Approved'; });
-  return head + '<div class="card" style="padding:var(--s4)"><h2 style="margin:0 0 var(--s1)">' + (d.on ? tl('Phone approval is on') : tl('Phone approval is off')) + '</h2>' + infoLine('note-approval', d.on ? tl('Only approved phones can see or change the list.') : tl('Anyone with the link can use the app, as before.')) +
+  return head + '<div class="card" style="padding:var(--s4)">' + infoHead('h2', (d.on ? tl('Phone approval is on') : tl('Phone approval is off')), 'note-approval', d.on ? tl('Only approved phones can see or change the list.') : tl('Anyone with the link can use the app, as before.')) +
     '<p style="margin:var(--s3) 0 0">' + tl('This phone’s code:') + ' <b>' + esc(me.code) + '</b>' + (me.status === 'approved' ? ' · ' + tl(ROLE_NAMES[me.role]) : '') + '</p>' +
     (dev ? '<button type="button" class="btn' + (d.on ? ' quiet' : ' primary') + '" style="margin-top:var(--s3)" data-act="accessSwitchOpen">' + (d.on ? tl('Turn approval off') : tl('Turn approval on')) + '</button>' : '') + '</div>' +
     (!dev ? '<details class="settings" data-keep="adm-first"><summary>' + tl('Set up the first developer phone') + '</summary><div class="card howto" style="padding:var(--s4)"><ol><li>' + tl('In the Google Sheet: Resource Manager menu, Phone setup code.') + '</li><li>' + tl('Type the code below within 15 minutes.') + '</li></ol></div></details>' + claimFold() : '') +
-    '<div class="card" style="padding:var(--s4);margin-top:var(--s2)"><label class="lab" for="join-link" style="margin-top:0">' + tl('Join link') + '</label><div class="linkrow"><input id="join-link" class="inp" readonly value="' + esc(joinLink()) + '" onclick="this.select()"><button type="button" class="btn" data-act="copyLink" data-for="join-link">' + tl('Copy') + '</button></div>' + infoLine('note-join', d.on ? tl('Open it on a new phone. It asks to join, and you approve it here.') : tl('For phones you want to approve before turning approval on.')) + '</div>' +
-    (!d.devPinSet ? infoLine('note-devpin', tl('Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).')) : '') +
+    '<div class="card" style="padding:var(--s4);margin:var(--s2) 0 var(--s3)"><div class="labrow" style="margin-top:0"><label class="lab" for="join-link">' + tl('Join link') + '</label>' + infoBtn('note-join') + '</div><div class="linkrow"><input id="join-link" class="inp" readonly value="' + esc(joinLink()) + '" onclick="this.select()"><button type="button" class="btn" data-act="copyLink" data-for="join-link">' + tl('Copy') + '</button></div>' + infoNote('note-join', d.on ? tl('Open it on a new phone. It asks to join, and you approve it here.') : tl('For phones you want to approve before turning approval on.')) + '</div>' +
+    (!d.devPinSet ? '<p class="help" role="note" style="margin:var(--s3) 0">' + tl('Before turning approval on: in the sheet’s Setup tab, add a setting called Developer PIN (6 digits or more, not the admin PIN).') + '</p>' : '') +
     (waiting.length ? '<h2 class="sec">' + tl('Waiting') + '</h2>' + waiting.map(function (p) { return phoneCard(p, me); }).join('') : '') +
     (ok.length ? '<h2 class="sec">' + tl('Approved') + '</h2>' + ok.map(function (p) { return phoneCard(p, me); }).join('') : '') +
     (!waiting.length && !ok.length ? emptyArt('box', tl('No phones have asked yet.'), '', true) : '');
@@ -12711,7 +12724,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '73';          // the build number: up by one every release
+var APP_VER = '74';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
 var APP_BUILT = '2026-12-15';   // bump the date each release
 (function () {
