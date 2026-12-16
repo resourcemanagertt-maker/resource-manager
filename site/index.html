@@ -1413,6 +1413,10 @@ summary::after,details.settings summary::after{flex:none}
 #sheet .opt.danger{background:var(--dangerbg);border-color:transparent;color:var(--alert);box-shadow:none}
 /* pencil and bin stay side by side at the row's end, never dropped onto a line of their own */
 .rowbtn > .chips{flex:none;flex-wrap:nowrap;gap:0;margin:0}
+/* build 76: the loading screen sits in the middle of the screen; the empty QR card keeps a gap under the selection bar */
+#app > .splash{margin-bottom:-112px;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--s4)}
+#app > .splash:not(:has(.btn))::before{margin-bottom:var(--s3)}
+#no-labels{margin-top:var(--s4)}
 /* admin rows: the icon sits close to its words */
 .rowbtn .lead{width:24px;margin-right:var(--s2)}
 </style>
@@ -12754,7 +12758,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '75';          // the build number: up by one every release
+var APP_VER = '76';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
 var APP_BUILT = '2026-12-16';   // bump the date each release
 (function () {
