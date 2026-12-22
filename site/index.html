@@ -12700,7 +12700,7 @@ function joinLink() { return HOSTED && BACKEND.id ? location.origin + location.p
 function phoneByCode(code) { var v = cur(); return v.data ? v.data.phones.filter(function (p) { return p.code === code; })[0] : null; }
 function devPinField() { return '<label class="lab" for="m-devpin">' + tl('Developer PIN') + '</label><input id="m-devpin" class="inp" type="password" inputmode="numeric" maxlength="12" autocomplete="off">'; }
 function approveSheetHtml() {
-  var m = M, rights = m.role !== 'staff' || m.was;
+  var m = M, rights = m.role === 'developer' || m.was;
   return footed('<h2>' + esc(tl('Phone {code}', { code: m.code })) + '</h2><label class="lab">' + tl('What is it?') + '</label><div class="chips eq">' + ['staff', 'admin', 'developer'].map(function (r) { return '<button type="button" class="chip' + (m.role === r ? ' on' : '') + '" data-act="phoneRole" data-val="' + r + '">' + tl(ROLE_NAMES[r]) + '</button>'; }).join('') + '</div>' +
     (m.role === 'staff' ? '<label class="lab">' + tl('Centres (one or two)') + '</label><div class="chips picks">' + S.centres.map(function (c) { return '<button type="button" class="chip' + (m.centres[c] ? ' on' : '') + '" aria-pressed="' + (!!m.centres[c]) + '" data-act="phoneCentre" data-val="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' : '') +
     (rights ? devPinField() : ''), confirmBtns('phoneDecideGo', tl('Approve')));
@@ -12709,7 +12709,7 @@ ACT.phoneApprove = function (el) {
   var p = phoneByCode(el.dataset.val);
   if (!p) return;
   var centres = {}; p.centres.slice(0, 2).forEach(function (c) { centres[c] = true; });
-  M = { type: 'phone', op: 'approve', code: p.code, role: p.status === 'Approved' ? p.role : 'staff', was: p.status === 'Approved' && p.role !== 'staff', centres: centres };
+  M = { type: 'phone', op: 'approve', code: p.code, role: p.status === 'Approved' ? p.role : 'staff', was: p.status === 'Approved' && p.role === 'developer', centres: centres };
   openSheet(approveSheetHtml(), null, 'has-foot');
 };
 ACT.phoneRole = function (el) { M.role = el.dataset.val; redrawFooted(approveSheetHtml()); };
@@ -12734,7 +12734,7 @@ ACT.phoneLabelGo = function () {
 ACT.phoneRemove = function (el) {
   var p = phoneByCode(el.dataset.val);
   if (!p) return;
-  M = { type: 'phone', op: 'remove', code: p.code, role: p.role, was: p.status === 'Approved' && p.role !== 'staff', centres: {} };
+  M = { type: 'phone', op: 'remove', code: p.code, role: p.role, was: p.status === 'Approved' && p.role === 'developer', centres: {} };
   openSheet('<h2>' + esc(p.status === 'Waiting' ? tl('Refuse phone {code}?', { code: p.code }) : tl('Remove phone {code}?', { code: p.code })) + '</h2>' + (phoneLabel(p.code) ? '<p class="help"><b>' + esc(phoneLabel(p.code)) + '</b></p>' : '') + '<p class="sub">' + tl('While approval is on, it can’t see or change the list.') + '</p>' + (M.was ? devPinField() : '') + confirmBtns('phoneDecideGo', p.status === 'Waiting' ? tl('Refuse') : tl('Remove'), '', true));
 };
 ACT.phoneDecideGo = function () {
@@ -12795,7 +12795,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '77';          // the build number: up by one every release
+var APP_VER = '78';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
 var APP_BUILT = '2026-12-22';   // bump the date each release
 (function () {
