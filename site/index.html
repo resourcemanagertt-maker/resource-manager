@@ -778,6 +778,7 @@ details.settings summary{flex-direction:row!important;align-items:center!importa
 h1.title{margin:0 0 var(--s4)}
 h1.title:has(+ .sub){margin-bottom:var(--s1)}
 .sub{margin:0 0 var(--s4)}
+b.stale{color:var(--alert)}
 .hero{margin:var(--s3) 0 var(--s4)}
 .pagehead{display:flex;align-items:center;gap:var(--s3);margin:var(--s1) 0 var(--s4)}
 .pagehead .ph-text{flex:1;min-width:0}
@@ -1419,6 +1420,7 @@ summary::after,details.settings summary::after{flex:none}
 #no-labels{margin-top:var(--s4)}
 /* admin rows: the icon sits close to its words */
 .rowbtn .lead{width:24px;margin-right:var(--s2)}
+.photorow + .btn.quiet,.two + .btn.quiet{margin-top:var(--s2)}
 </style>
 </head>
 <body>
@@ -1444,7 +1446,8 @@ try{var __t=JSON.parse(localStorage.getItem('rm_admin_tok')||'null');if(__t&&__t
 <div class="campanel" id="cam-panel" hidden></div>
 <div class="camlog"><p id="cam-msg">Point the camera at a barcode.</p><p id="cam-n">0 recorded</p>
 <div class="modestrip" role="group" aria-label="How to add"><button class="on" data-act="modeScan" aria-pressed="true">Scan</button><button data-act="modeType" aria-pressed="false">Type</button></div></div></div>
-<input type="file" accept="image/*" id="file" hidden>
+<input type="file" accept="image/*" capture="environment" id="file" hidden>
+<input type="file" accept="image/*" id="filegal" hidden>
 <input type="file" accept="image/*" capture="environment" id="scan" hidden>
 
 <script id="rm-qr">
@@ -4262,6 +4265,7 @@ L.ms = {
   "Choose another centre.": "Pilih pusat lain.",
   "Choose another subtype.": "Pilih subjenis lain.",
   "Choose another type.": "Pilih jenis lain.",
+  "Choose from photos": "Pilih daripada gambar",
   "Choose one or two centres.": "Pilih satu atau dua pusat.",
   "Choose something to move.": "Pilih sesuatu untuk dipindah.",
   "Choose something to remove.": "Pilih sesuatu untuk dibuang.",
@@ -4479,6 +4483,7 @@ L.ms = {
   "Moving…": "Memindahkan…",
   "Music and instruments": "Muzik dan alat muzik",
   "Name": "Nama",
+  "Name this phone": "Namakan telefon ini",
   "Needs attention": "Perlu perhatian",
   "Needs details": "Perlu butiran",
   "Needs fixing": "Perlu dibaiki",
@@ -4529,6 +4534,7 @@ L.ms = {
   "Not sorted yet": "Belum disusun",
   "Not sure": "Tidak pasti",
   "Not this one?": "Bukan yang ini?",
+  "Not used for 30 days": "Tidak digunakan selama 30 hari",
   "Not what you need?": "Bukan yang anda cari?",
   "Note": "Nota",
   "Note for them": "Nota untuk mereka",
@@ -4567,6 +4573,7 @@ L.ms = {
   "Only approved phones can see or change the list.": "Hanya telefon diluluskan boleh melihat atau mengubah senarai.",
   "Only empty centres can be removed.": "Hanya pusat yang kosong boleh dibuang.",
   "Only the admin has the shopping list.": "Hanya admin mempunyai senarai beli-belah.",
+  "Only you see this name. It stays on this phone, not in the sheet.": "Hanya anda nampak nama ini. Ia kekal pada telefon ini, bukan dalam helaian.",
   "Only your admin can send things to another centre.": "Hanya admin boleh menghantar barang ke pusat lain.",
   "Only {centre} can change this.": "Hanya {centre} boleh mengubah ini.",
   "Only {n} here.": "Hanya ada {n} di sini.",
@@ -5057,6 +5064,7 @@ L.ms = {
   "e.g. borrowing for the concert": "cth. dipinjam untuk konsert",
   "e.g. concert": "cth. konsert",
   "e.g. delivery": "cth. penghantaran",
+  "e.g. front desk": "cth. kaunter depan",
   "e.g. kertas A4, 复印纸": "cth. kertas A4, 复印纸",
   "e.g. ream": "cth. rim",
   "e.g. set of 10, check all pieces": "cth. set 10 keping, semak semua",
@@ -5338,6 +5346,7 @@ L.zh = {
   "Choose another centre.": "请选择别的分园。",
   "Choose another subtype.": "请选另一个子类型。",
   "Choose another type.": "请选另一个类型。",
+  "Choose from photos": "从相册选择",
   "Choose one or two centres.": "请选择一或两个分园。",
   "Choose something to move.": "请选择要移动的物品。",
   "Choose something to remove.": "请选择要删除的物品。",
@@ -5555,6 +5564,7 @@ L.zh = {
   "Moving…": "正在移动…",
   "Music and instruments": "音乐与乐器",
   "Name": "名称",
+  "Name this phone": "给这部手机起名",
   "Needs attention": "需要处理",
   "Needs details": "需要补充资料",
   "Needs fixing": "需要修理",
@@ -5605,6 +5615,7 @@ L.zh = {
   "Not sorted yet": "还没整理",
   "Not sure": "不确定",
   "Not this one?": "不是这个？",
+  "Not used for 30 days": "30 天没有使用",
   "Not what you need?": "不是你要找的？",
   "Note": "备注",
   "Note for them": "给对方的备注",
@@ -5643,6 +5654,7 @@ L.zh = {
   "Only approved phones can see or change the list.": "只有获批的手机能查看或更改清单。",
   "Only empty centres can be removed.": "只有空的分园才能删除。",
   "Only the admin has the shopping list.": "只有管理员能看购物清单。",
+  "Only you see this name. It stays on this phone, not in the sheet.": "只有你能看到这个名字。它只保存在这部手机上，不会写入表格。",
   "Only your admin can send things to another centre.": "只有管理员能把物品送到其他分园。",
   "Only {centre} can change this.": "只有{centre}可以更改这个。",
   "Only {n} here.": "这里只有 {n}。",
@@ -6133,6 +6145,7 @@ L.zh = {
   "e.g. borrowing for the concert": "例如：借去办音乐会",
   "e.g. concert": "例：音乐会",
   "e.g. delivery": "例：到货",
+  "e.g. front desk": "例如：前台",
   "e.g. kertas A4, 复印纸": "例如：kertas A4、复印纸",
   "e.g. ream": "例如：令",
   "e.g. set of 10, check all pieces": "例如：一套 10 个，要检查是否齐全",
@@ -8259,7 +8272,8 @@ function setRoomValue(v) {
 function photoField() {
   return '<label class="lab">' + tl('Photo') + ' <i>' + tl('(optional)') + '</i></label><div class="photorow"><span id="f-thumb">' +
     (F.photo ? '<span class="tile"><img alt="" src="' + F.photo + '"></span>' : '') + '</span>' +
-    '<button type="button" class="btn" data-act="photo">' + ICON.camera + '<span>' + (F.photo ? tl('Retake') : tl('Take photo')) + '</span></button></div>';
+    '<button type="button" class="btn" data-act="photo">' + ICON.camera + '<span>' + (F.photo ? tl('Retake') : tl('Take photo')) + '</span></button></div>' +
+    '<button type="button" class="btn quiet" data-act="photoGallery">' + tl('Choose from photos') + '</button>';
 }
 function vAdd(v) {
   var g = v.key ? S.gmap[v.key] : null;
@@ -10894,6 +10908,7 @@ var ACT = {
   },
   subSet: function (el) { if (typeLock() === 'all') return toast(typeLockMsg()); F.sub = el.dataset.val; closeSheet(); byIdEl('f-type').innerHTML = typeInner(); autoKind(); },
   photo: function () { S.photoFor = ''; byIdEl('file').value = ''; byIdEl('file').click(); },
+  photoGallery: function () { S.photoFor = ''; byIdEl('filegal').value = ''; byIdEl('filegal').click(); },
   photoItem: function () { var it = S.byId[cur().id]; if (!it) return; S.photoFor = it.id; byIdEl('file').value = ''; byIdEl('file').click(); },
 
   addDraftClear: function () { store.set('rm_adddraft', null); var n = byIdEl('draft-note'); if (n) n.remove(); render(); },
@@ -11782,7 +11797,7 @@ byIdEl('scan').addEventListener('change', function () {
     return;
   }
 });
-byIdEl('file').addEventListener('change', function () {
+var onPhotoFile = function () {
   var f = this.files && this.files[0];
   if (!f) return;
   var forItem = S.photoFor;
@@ -11802,7 +11817,9 @@ byIdEl('file').addEventListener('change', function () {
     var th = byIdEl('f-thumb');
     if (th) th.innerHTML = '<span class="tile"><img alt="" src="' + dataUrl + '"></span>';
   }).catch(function () { toast(tl('Photo didn’t work. Try another.')); });
-});
+};
+byIdEl('file').addEventListener('change', onPhotoFile);
+byIdEl('filegal').addEventListener('change', onPhotoFile);
 // While the app believes it is offline it asks the sheet a tiny question after 2, 3, 5 and then every 8 seconds (only while it is on screen).
 // The phone's own "online" announcement is often late or missing, so it is only a hint to ask at once.
 var PROBE_MS = [1000, 2000, 3000, 4000];
@@ -12650,11 +12667,16 @@ function loadPhones(v) {
   callRaw('accessList', { pin: S.pin }).then(function (res) { v.data = res; v.loading = false; if (cur() === v) render(); })
     .catch(function (e) { v.loading = false; v.err = e.network ? tl('Can’t reach the list.') : e.message; if (cur() === v) render(); });
 }
+// a private name for a phone: kept only on this admin's own phone, never sent to the list or the sheet
+function phoneLabels() { var o = store.get('rm_phone_labels', {}); return o && typeof o === 'object' ? o : {}; }
+function phoneLabel(code) { return String(phoneLabels()[code] || ''); }
 function phoneCard(p, me) {
   var waiting = p.status === 'Waiting';
   var line = waiting ? tl('Asked for: {list}', { list: p.centres.join(', ') }) : tl(ROLE_NAMES[p.role]) + (p.role === 'staff' ? ' · ' + p.centres.join(', ') : '') + (p.seen ? ' · ' + tl('seen {when}', { when: ago(p.seen) }) : '');
-  return '<div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s2)"><p style="margin:0"><b>' + esc(p.code) + '</b>' + (p.code === me.code ? ' · ' + tl('this phone') : '') + '</p><p class="help" style="margin:var(--s1) 0 var(--s2)">' + esc(line) + '</p>' +
-    '<div class="two"><button type="button" class="btn quiet danger" data-act="phoneRemove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Refuse') : tl('Remove')) + '</button><button type="button" class="btn' + (waiting ? ' primary' : ' quiet') + '" data-act="phoneApprove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Approve') : tl('Change')) + '</button></div></div>';
+  var mine = phoneLabel(p.code), stale = !waiting && p.seen && Date.now() - p.seen > 30 * 86400000;   // the name is private: it lives on this admin's phone only
+  return '<div class="card" style="padding:var(--s3) var(--s4);margin-top:var(--s2)"><p style="margin:0"><b>' + esc(mine || p.code) + '</b>' + (mine ? ' · ' + esc(p.code) : '') + (p.code === me.code ? ' · ' + tl('this phone') : '') + '</p><p class="help" style="margin:var(--s1) 0 var(--s2)">' + esc(line) + (stale ? ' · <b class="stale">' + tl('Not used for 30 days') + '</b>' : '') + '</p>' +
+    '<div class="two"><button type="button" class="btn quiet danger" data-act="phoneRemove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Refuse') : tl('Remove')) + '</button><button type="button" class="btn' + (waiting ? ' primary' : ' quiet') + '" data-act="phoneApprove" data-val="' + esc(p.code) + '">' + (waiting ? tl('Approve') : tl('Change')) + '</button></div>' +
+    '<button type="button" class="btn quiet" data-act="phoneLabel" data-val="' + esc(p.code) + '">' + (mine ? tl('Rename') : tl('Name this phone')) + '</button></div>';
 }
 function vPhones(v) {
   if (!S.admin) return vMore();
@@ -12696,18 +12718,33 @@ ACT.phoneCentre = function (el) {
   if (M.centres[c]) delete M.centres[c]; else { if (Object.keys(M.centres).length >= 2) return toast(tl('Two centres at most.')); M.centres[c] = true; }
   redrawFooted(approveSheetHtml());
 };
+ACT.phoneLabel = function (el) {
+  var code = el.dataset.val;
+  M = { type: 'phonelabel', code: code };
+  openSheet('<h2>' + tl('Name this phone') + '</h2><p class="sub">' + esc(code) + '</p><p class="help">' + tl('Only you see this name. It stays on this phone, not in the sheet.') + '</p>' +
+    '<label class="lab" for="m-plabel">' + tl('Name') + '</label><input id="m-plabel" class="inp" maxlength="30" autocomplete="off" placeholder="' + esc(tl('e.g. front desk')) + '" value="' + esc(phoneLabel(code)) + '">' +
+    confirmBtns('phoneLabelGo', tl('Save')));
+};
+ACT.phoneLabelGo = function () {
+  var name = String(val('m-plabel') || '').trim().slice(0, 30), o = phoneLabels();
+  if (name) o[M.code] = name; else delete o[M.code];
+  store.set('rm_phone_labels', o);
+  closeSheet(); render(); toast(tl('Saved.'));
+};
 ACT.phoneRemove = function (el) {
   var p = phoneByCode(el.dataset.val);
   if (!p) return;
   M = { type: 'phone', op: 'remove', code: p.code, role: p.role, was: p.status === 'Approved' && p.role !== 'staff', centres: {} };
-  openSheet('<h2>' + esc(p.status === 'Waiting' ? tl('Refuse phone {code}?', { code: p.code }) : tl('Remove phone {code}?', { code: p.code })) + '</h2><p class="sub">' + tl('While approval is on, it can’t see or change the list.') + '</p>' + (M.was ? devPinField() : '') + confirmBtns('phoneDecideGo', p.status === 'Waiting' ? tl('Refuse') : tl('Remove'), '', true));
+  openSheet('<h2>' + esc(p.status === 'Waiting' ? tl('Refuse phone {code}?', { code: p.code }) : tl('Remove phone {code}?', { code: p.code })) + '</h2>' + (phoneLabel(p.code) ? '<p class="help"><b>' + esc(phoneLabel(p.code)) + '</b></p>' : '') + '<p class="sub">' + tl('While approval is on, it can’t see or change the list.') + '</p>' + (M.was ? devPinField() : '') + confirmBtns('phoneDecideGo', p.status === 'Waiting' ? tl('Refuse') : tl('Remove'), '', true));
 };
 ACT.phoneDecideGo = function () {
   var m = M, v = cur(), centres = Object.keys(m.centres);
   if (m.op === 'approve' && m.role === 'staff' && !centres.length) { var e = byIdEl('m-err'); e.textContent = tl('Choose one or two centres.'); e.hidden = false; return; }
   busy(true, tl('Saving…'));
   callB('accessDecide', { pin: S.pin, code: m.code, op: m.op, role: m.role, centres: centres, devPin: val('m-devpin') }).then(function (res) {
-    busy(false); v.data = res; closeSheet(); render(); toast(tl('Saved.')); refresh();
+    busy(false); v.data = res; closeSheet();
+    if (m.op === 'remove') { var o = phoneLabels(); if (o[m.code]) { delete o[m.code]; store.set('rm_phone_labels', o); } }   // a removed phone's private name goes with it
+    render(); toast(tl('Saved.')); refresh();
   }).catch(sheetErr);
 };
 ACT.accessSwitchOpen = function () {
@@ -12758,9 +12795,9 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '76';          // the build number: up by one every release
+var APP_VER = '77';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
-var APP_BUILT = '2026-12-16';   // bump the date each release
+var APP_BUILT = '2026-12-22';   // bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
