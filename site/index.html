@@ -153,7 +153,7 @@ h1.title{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em;m
 
 .after{margin-top:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
 .after p{color:var(--muted);font-size:14px}
-.after.sticky{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5;background:var(--paper);margin-top:var(--s4);padding:var(--s2) 0 var(--s3);border-top:1px solid var(--line-strong)}
+.after.sticky{position:sticky;bottom:0;z-index:5;background:var(--paper);margin:var(--s4) calc(-1 * var(--s4)) calc(-1 * var(--navh,72px));padding:var(--s2) var(--s4) calc(var(--navh,72px) + var(--s3));border-top:1px solid var(--line-strong)}
 .after.sticky .two{margin-top:0}
 .selhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
 .selall{min-height:44px;padding:0 var(--s2);border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -1336,6 +1336,7 @@ html[data-text="2"] #sheet .panel:has(#lp-q):not(.compact),html[data-text="2"] #
 body.typing #nav{display:none}
 body.typing .savebar{position:static;padding-left:0;padding-right:0;background:none}
 body.typing .addbar{position:static}
+body.typing .after.sticky{position:static;margin:var(--s4) 0 0;padding:var(--s2) 0 var(--s3)}
 body.typing #pops{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
 /* (a standing notice, such as "no signal", waits until the keyboard is away: at the top it would sit on the search box) */
 body.typing #dock{display:none}
@@ -4094,6 +4095,7 @@ L.ms = {
   "100 at most.": "Paling banyak 100.",
   "A change wasn’t saved": "Satu perubahan tidak disimpan",
   "A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.": "Salinan seluruh helaian dibuat sebelum perubahan pertama setiap hari. {n} yang terbaharu disimpan di Google Drive anda.",
+  "A new version is ready.": "Versi baharu sudah sedia.",
   "A photo needs a connection. Wait, or add it without the photo.": "Gambar perlukan sambungan. Tunggu, atau tambah tanpa gambar.",
   "A piece is missing": "Ada bahagian hilang",
   "A request that has been decided can’t be withdrawn.": "Permintaan yang sudah diputuskan tidak boleh ditarik balik.",
@@ -5003,7 +5005,9 @@ L.ms = {
   "Undoing…": "Membuat asal…",
   "Undone.": "Sudah dibuat asal.",
   "Unit": "Unit",
+  "Update": "Kemas kini",
   "Updated by someone else: {fields}. Check it and save again.": "Dikemas kini oleh orang lain: {fields}. Semak dan simpan semula.",
+  "Updated to the latest version.": "Dikemas kini ke versi terkini.",
   "Updated {when}": "Dikemas kini {when}",
   "Updating the list…": "Mengemas kini senarai…",
   "Use Add more or Take some.": "Guna Tambah atau Ambil.",
@@ -5194,6 +5198,7 @@ L.zh = {
   "100 at most.": "最多 100 个。",
   "A change wasn’t saved": "有一项更改未保存",
   "A copy of the whole sheet is made before the first change of each day. The newest {n} are kept in your Google Drive.": "每天第一次更改前会复制整个表格。最新的 {n} 份保存在您的 Google 云端硬盘。",
+  "A new version is ready.": "新版本已准备好。",
   "A photo needs a connection. Wait, or add it without the photo.": "照片需要网络。请稍候，或不带照片添加。",
   "A piece is missing": "缺了一个零件",
   "A request that has been decided can’t be withdrawn.": "已处理的申请不能撤回。",
@@ -6103,7 +6108,9 @@ L.zh = {
   "Undoing…": "正在撤销…",
   "Undone.": "已撤销。",
   "Unit": "单位",
+  "Update": "更新",
   "Updated by someone else: {fields}. Check it and save again.": "已被别人更新：{fields}。请检查后再保存。",
+  "Updated to the latest version.": "已更新到最新版本。",
   "Updated {when}": "{when} 更新",
   "Updating the list…": "正在更新清单…",
   "Use Add more or Take some.": "请用“增加”或“取用”。",
@@ -6616,10 +6623,50 @@ function pollNow() {
   if (S.asking) return S.asking;   // one check at a time
   var done = function () { S.asking = null; };
   S.asking = callRaw('version', {}).then(function (res) {
+    noteBuild(res.build);
     if (S.ver == null) { S.ver = res.v; return; }
     if (res.v !== S.ver) { S.ver = res.v; S.updating = true; refresh(false); softRedraw(); }   // a small note says new numbers are on their way
   }).catch(function () { /* the next tick tries again */ }).then(done, done);
   return S.asking;
+}
+// ----- updates: when a newer build is published, an open page updates itself the moment nothing can be lost -----
+// The backend says which build it is (answers to "version" and "getData"). A page older than that waits until: no popup, nothing typed, no form,
+// nothing selected, no camera, no change still waiting to be sent, nobody touching the screen. Then it reloads (a reload keeps the page and where it was scrolled to).
+function noteBuild(b) {
+  b = Number(b);
+  if (!b || b <= Number(APP_VER)) return;
+  S.newBuild = Math.max(S.newBuild || 0, b);
+  if (!S.updT) S.updT = setTimeout(updateWhenIdle, 0);
+}
+function updateBusy() {
+  var v = cur(), ae = document.activeElement, cam = byIdEl('cam');
+  return sheetUp() || !!S.locked || !!S.flushing || S.outbox.length > 0 || !!S.sel || NO_PEEK.indexOf(v.name) >= 0 ||
+    document.body.classList.contains('typing') || !!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) ||
+    !!(SC && (SC.stream || SC.photo)) || !!(cam && !cam.hidden) || Date.now() - (S.touched || 0) < 2500;
+}
+function reloadNow() { if (window.__rmReloadHook) return window.__rmReloadHook(); location.reload(); }
+function updateWhenIdle() {
+  S.updT = 0;
+  if (!S.newBuild || S.newBuild <= Number(APP_VER)) return;
+  var again = function (ms) { S.updT = setTimeout(updateWhenIdle, ms || 2500); };
+  if (S.updGiveUp && Date.now() < S.updGiveUp) return again(30000);
+  if (updateBusy() || offlineNow()) return again();
+  if (!HOSTED) {   // the Apps Script page cannot be reloaded without a tap: say so, once, with the button
+    if (!S.updAsked) { S.updAsked = true; toast(tl('A new version is ready.'), tl('Update'), function () { S.updAsked = false; try { window.top.location.reload(); } catch (e) { reloadNow(); } }); }
+    return again(60000);
+  }
+  // the hosted page is published a minute after the backend: only reload once the page itself is the new build
+  var tries = Number(sessionStorage.getItem('rm_upd_n') || 0), mark = sessionStorage.getItem('rm_upd_b');
+  if (mark !== String(S.newBuild)) { tries = 0; }
+  if (tries >= 3) { S.updGiveUp = Date.now() + 600000; sessionStorage.setItem('rm_upd_n', '0'); return again(30000); }   // never a reload loop
+  fetch(location.pathname + '?b=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+    var m = /APP_VER = '(\d+)'/.exec(html);
+    if (!m || Number(m[1]) < S.newBuild) return again(20000);   // not there yet
+    if (updateBusy()) return again();
+    try { sessionStorage.setItem('rm_upd_b', String(S.newBuild)); sessionStorage.setItem('rm_upd_n', String(tries + 1)); sessionStorage.setItem('rm_updated', String(S.newBuild)); } catch (e) { /* none */ }
+    var done = function () { reloadNow(); };
+    try { navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(function (g) { return g && g.update(); }).then(done, done); } catch (e) { done(); }
+  }).catch(function () { again(20000); });
 }
 // v64: moving to another screen asks too, so a change made on another phone is not left waiting for the next half minute.
 // At most one such check in 5 seconds: moving again sooner books one for when the 5 seconds are up.
@@ -6641,7 +6688,18 @@ function pollTick() {
   S.pollT = setTimeout(pollTick, window.__rmPollMs || 30000);
   pollNow();
 }
-window.RMPoll = { qr: function () { return { linkTo: linkTo, qrSvg: qrSvg, loadReader: loadReader, stickerFrom: stickerFrom, readCodes: readCodes, formats: READ_FORMATS }; }, roomIcons: function () { return ICON.room; }, draw: function () { render(); }, kb: function (n) { placeSheet(n); }, setAll: function (on) { S.allCentres = !!on; S.lowAll = !!on; render(); }, now: function () { S.touched = Date.now(); return pollNow(); }, ver: function () { return S.ver; }, setVer: function (v) { S.ver = v; }, looksSame: looksSame, rememberType: rememberType, roomIcon: roomIconKey,
+window.RMPoll = { upd: function (o) {   // for the tests of automatic updates: set a few things, read what it thinks
+    o = o || {};
+    if (o.reset) { clearTimeout(S.updT); S.updT = 0; S.newBuild = 0; S.updGiveUp = 0; S.updAsked = false; }
+    if ('ver' in o) APP_VER = o.ver;
+    if ('hosted' in o) HOSTED = !!o.hosted;
+    if ('touched' in o) S.touched = o.touched;
+    if ('sel' in o) S.sel = o.sel;
+    if (o.push) S.outbox.push({ fn: 'changeStock', data: {}, at: Date.now() });
+    if (o.pop) S.outbox.pop();
+    if ('note' in o) noteBuild(o.note);
+    return { busy: updateBusy(), newBuild: S.newBuild || 0, giveUp: S.updGiveUp || 0, ver: APP_VER, sheet: sheetUp(), view: cur().name };
+  }, qr: function () { return { linkTo: linkTo, qrSvg: qrSvg, loadReader: loadReader, stickerFrom: stickerFrom, readCodes: readCodes, formats: READ_FORMATS }; }, roomIcons: function () { return ICON.room; }, draw: function () { render(); }, kb: function (n) { placeSheet(n); }, setAll: function (on) { S.allCentres = !!on; S.lowAll = !!on; render(); }, now: function () { S.touched = Date.now(); return pollNow(); }, ver: function () { return S.ver; }, setVer: function (v) { S.ver = v; }, looksSame: looksSame, rememberType: rememberType, roomIcon: roomIconKey,
   pluralUnit: pluralUnit, unitFor: unitFor,
   skel: function (mode) { S.requests = null; S.reqErr = mode === 'err'; render(); },
   skelHist: function (on) { var v = cur(); v.histOpen = !!on; delete S.history[v.id]; render(); },
@@ -6677,6 +6735,7 @@ function applyData(d) {
   S.syncedAt = d.now || Date.now();
   S.loaded = true;
   rebuild();
+  noteBuild(d.build);
 }
 // A staff phone keeps only its own centre's things. After it switches centre it knows nothing of the new one until the sheet answers.
 // Until then the list pages say so. The flag is kept on the phone, so closing the app part-way cannot show the half list either.
@@ -6848,6 +6907,10 @@ function refresh(manual) {
     if (!S.joinWanted) S.gate = ''; adoptCentre();
     if (S.cover && !S.refreshAgain) coverEnd();
     if (manual) S.sayUpdated = true;
+    if (!S.updNoted) {   // after an automatic update: one quiet line saying so
+      S.updNoted = true;
+      try { var up = Number(sessionStorage.getItem('rm_updated') || 0); if (up) { sessionStorage.removeItem('rm_updated'); if (up <= Number(APP_VER)) { sessionStorage.setItem('rm_upd_n', '0'); setTimeout(function () { toast(tl('Updated to the latest version.')); }, 900); } } } catch (e) { /* none */ }
+    }
   }).catch(function (e) {
     if (gen === (S.modeGen || 0) && gateFrom(e)) return;
     if (S.cover) coverStuck();
@@ -7279,9 +7342,44 @@ function render() {
   restoreOpen();
   if (!held) afterRender(v);
   drawChrome(v);
+  fitNav();
   pillCheck();
   drawCover();
+  persistView();
+  if (S.restoreY) { var y0 = S.restoreY; S.restoreY = 0; setTimeout(function () { window.scrollTo(0, y0); }, 0); }
 }
+// the bottom bar's height, for the bar that sits on top of it
+function fitNav() { var nv = byIdEl('nav'); if (nv && !nv.hidden && nv.offsetHeight) document.documentElement.style.setProperty('--navh', nv.offsetHeight + 'px'); }
+window.addEventListener('resize', fitNav);
+// a reload (pull down, or the browser's refresh) should land on the same page: the screens on the way are kept for this tab, and where it was scrolled to
+var RESTORABLE = { home: 1, item: 1, low: 1, rooms: 1, room: 1, more: 1, allitems: 1, requests: 1, admin: 1, adminRooms: 1, adminTypes: 1, adminType: 1, adminCentres: 1, phones: 1, overview: 1, needName: 1, unsorted: 1, removed: 1, howto: 1, conncheck: 1, backups: 1, adminHist: 1, adminPin: 1, adminSheet: 1, settings: 1 };
+function persistView() {
+  try {
+    var keep = [];
+    for (var i = 0; i < S.stack.length; i++) {
+      var v = S.stack[i]; if (!RESTORABLE[v.name]) break;
+      var o = {}; ['name', 'centre', 'loc', 'id', 'key', 'cat', 'text', 'f', 'code'].forEach(function (k) { if (typeof v[k] === 'string') o[k] = v[k]; });
+      keep.push(o);
+    }
+    if (keep.length) sessionStorage.setItem('rm_view', JSON.stringify(keep)); else sessionStorage.removeItem('rm_view');
+  } catch (e) { /* private mode: it just opens on Find */ }
+}
+function saveScrollY() { try { sessionStorage.setItem('rm_view_y', String(Math.round(window.pageYOffset))); } catch (e) { /* none */ } }
+window.addEventListener('pagehide', saveScrollY);
+document.addEventListener('visibilitychange', function () { if (document.hidden) saveScrollY(); });
+function restoreViewAfterReload() {
+  try {
+    var nav0 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!nav0 || nav0.type !== 'reload') return;
+    var saved = JSON.parse(sessionStorage.getItem('rm_view') || 'null');
+    if (!Array.isArray(saved) || !saved.length || !saved.every(function (v) { return v && RESTORABLE[v.name]; })) return;
+    S.stack = saved; NAV.snaps[0] = { stack: saved.slice(), sheet: false };
+    S.restoreY = Number(sessionStorage.getItem('rm_view_y')) || 0;
+    var top = saved[saved.length - 1];
+    if (top.name === 'room' && top.loc === '*') S.sel = { loc: '*', ids: {} };   // the all-rooms page is a selecting page
+  } catch (e) { /* it opens on Find */ }
+}
+restoreViewAfterReload();   // (here, after the table above exists)
 // a fold (<details data-keep="…">) stays open or shut the way the person left it, however often the page is redrawn
 // read what is open straight from the page before it is replaced: the browser announces an opened fold a moment late, and a redraw in that gap would shut it
 function rememberOpen(app) {
@@ -8701,7 +8799,9 @@ function vRooms(v) {
   roomsFor(centre).forEach(function (n) { if (!isReceivedRoom(n) && !places[n]) { places[n] = { n: 0, oldest: 0 }; names.push(n); } });
   names.sort(function (a, b) { return places[a].oldest - places[b].oldest || a.localeCompare(b); });
   var att = attentionItems(centre);
-  return top(false) + '<h1 class="title">' + tl('Rooms') + '</h1>' +
+  var anyItems = S.items.some(function (it) { return it.centre === centre && !it.pend; });
+  return top(false) + '<div class="pagehead"><div class="ph-text"><h1 class="title">' + tl('Rooms') + '</h1></div>' +
+    (anyItems ? '<div class="tools">' + iconTool('pickAcross', ICON.pick, tl('Select items in all rooms'), false) + '</div>' : '') + '</div>' +
     (names.length ? '<div class="card rows">' + names.map(function (loc) {
       var p = places[loc], days = p.oldest ? Math.floor((Date.now() - p.oldest) / 86400000) : 999;
       return '<div class="roomrow"><button class="rowmain" data-act="roomOpen" data-val="' + esc(loc) + '"><span class="ri" aria-hidden="true">' + roomIcon(loc) + '</span><span class="rtext">' + esc(loc) + '<small>' +
@@ -8709,7 +8809,6 @@ function vRooms(v) {
         (p.n ? (p.n === 1 ? tl('1 item') : tl('{n} items', { n: p.n })) + ' · ' + (p.oldest ? tl('checked {when}', { when: ago(p.oldest).replace(/ /g, '\u00a0') }) : tl('not checked yet')) : tl('Empty')) + '</small></span>' + ICON.go + '</button></div>';
     }).join('') + '</div>' : emptyArt('door', tl('No rooms yet.'), '', true)) +
     '<button type="button" class="btn' + (names.length ? ' quiet' : ' primary') + '" id="room-add-mine" data-act="staffRoomAdd">' + tl('Add a room') + '</button>' +
-    (S.items.some(function (it) { return it.centre === centre && !it.pend; }) ? '<button type="button" class="btn quiet" data-act="pickAcross">' + tl('Select items in all rooms') + '</button>' : '') +
     (att.length ? '<h2 class="sec tidyhead attnhead">' + tl('Needs attention') + '<span class="pn">' + att.length + '</span></h2>' +
       '<div class="card rows">' + att.slice(0, 4).map(attRow).join('') +
       (att.length > 4 ? '<div class="roomrow tidy"><button class="rowmain" data-act="go" data-to="needName"><span class="rtext">' + esc(tl('See all {n}', { n: att.length })) + '</span>' + ICON.go + '</button></div>' : '') + '</div>' : '') +
@@ -12939,7 +13038,7 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '79';          // the build number: up by one every release
+var APP_VER = '80';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
 var APP_BUILT = '2026-12-23';   // bump the date each release
 (function () {

@@ -1,5 +1,5 @@
-// Resource Manager service worker, build 6b27a66ff4
-const CACHE = 'rm-shell-6b27a66ff4';
+// Resource Manager service worker, build 3e4bd63796
+const CACHE = 'rm-shell-3e4bd63796';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -23,7 +23,9 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(function (r) {
+  // a page load always asks the server whether the page changed (a 304 when it did not), so an update is never held back by the browser's own copy
+  var req = e.request.mode === 'navigate' ? new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }) : e.request;
+  e.respondWith(fetch(req).then(function (r) {
     if (r && r.ok) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
     return r;
   }).catch(function () {
