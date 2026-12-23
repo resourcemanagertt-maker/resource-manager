@@ -153,6 +153,10 @@ h1.title{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em;m
 
 .after{margin-top:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
 .after p{color:var(--muted);font-size:14px}
+.after.sticky{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5;background:var(--paper);margin-top:var(--s4);padding:var(--s2) 0 var(--s3);border-top:1px solid var(--line-strong)}
+.after.sticky .two{margin-top:0}
+.selhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.selall{min-height:44px;padding:0 var(--s2);border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .empty{padding:var(--s5) 0;text-align:left;border-top:1px solid var(--ink)}
 .empty h2{font-size:20px;line-height:1.25;margin-bottom:var(--s2);overflow-wrap:anywhere}
 .empty p{color:var(--muted);font-size:16px;margin-bottom:var(--s4)}
@@ -4077,6 +4081,7 @@ L.ms = {
   "1 change is waiting": "1 perubahan menunggu",
   "1 change is waiting on this phone. It will send once you’re approved.": "1 perubahan menunggu pada telefon ini. Ia dihantar selepas diluluskan.",
   "1 change will send when you’re online.": "1 perubahan akan dihantar apabila dalam talian.",
+  "1 estimated thing is left out. It has no number.": "1 barang anggaran ditinggalkan. Ia tiada nombor.",
   "1 item": "1 barang",
   "1 item uses it. Where should it go?": "1 barang menggunakannya. Ke mana ia patut pergi?",
   "1 item will move to Not sorted yet.": "1 barang akan dipindahkan ke Belum disusun.",
@@ -4164,6 +4169,7 @@ L.ms = {
   "Antiseptic and creams": "Antiseptik dan krim",
   "Anyone with the link can use the app again.": "Sesiapa yang ada pautan boleh guna aplikasi semula.",
   "Anyone with the link can use the app, as before.": "Sesiapa yang ada pautan boleh guna aplikasi, seperti dahulu.",
+  "Apply": "Guna",
   "Apply ({n})": "Guna ({n})",
   "Approve": "Luluskan",
   "Approve?": "Luluskan?",
@@ -4227,9 +4233,13 @@ L.ms = {
   "Centres (one or two)": "Pusat (satu atau dua)",
   "Certificates and graduation": "Sijil dan konvokesyen",
   "Change": "Tukar",
+  "Change ({n})": "Ubah ({n})",
   "Change PIN": "Tukar PIN",
   "Change icon": "Tukar ikon",
   "Change name or picture": "Tukar nama atau gambar",
+  "Change type": "Tukar jenis",
+  "Change type of 1 thing": "Tukar jenis 1 barang",
+  "Change type of {n} things": "Tukar jenis {n} barang",
   "Changed while you counted:": "Berubah semasa anda mengira:",
   "Changes are still waiting to be sent to your current list. Send them first.": "Perubahan masih menunggu untuk dihantar ke senarai semasa anda. Hantar dahulu.",
   "Changes made after that copy aren’t in it. The sheet you were using stays in your Drive.": "Perubahan selepas salinan itu tiada di dalamnya. Helaian yang digunakan kekal di Drive anda.",
@@ -4267,6 +4277,7 @@ L.ms = {
   "Choose another type.": "Pilih jenis lain.",
   "Choose from photos": "Pilih daripada gambar",
   "Choose one or two centres.": "Pilih satu atau dua pusat.",
+  "Choose something to change.": "Pilih sesuatu untuk diubah.",
   "Choose something to move.": "Pilih sesuatu untuk dipindah.",
   "Choose something to remove.": "Pilih sesuatu untuk dibuang.",
   "Choose supplies or equipment.": "Pilih bekalan atau peralatan.",
@@ -4417,6 +4428,7 @@ L.ms = {
   "It stopped while {step}.": "Ia terhenti semasa {step}.",
   "It was already here. Only the barcode was saved. Use “Add more” for stock.": "Ia sudah ada di sini. Hanya kod bar disimpan. Guna “Tambah lagi” untuk stok.",
   "Item removed": "Barang dibuang",
+  "Items show under Low when they drop below this. 0 turns the warning off.": "Barang muncul di bawah Rendah apabila kurang daripada ini. 0 menutup amaran.",
   "Its items move too.": "Barangnya turut berpindah.",
   "It’s already in {room}.": "Ia sudah ada di {room}.",
   "It’s already on the list here. Use “Add more”.": "Sudah ada di sini. Guna “Tambah”.",
@@ -4455,6 +4467,12 @@ L.ms = {
   "Low": "Kurang",
   "Low at {n}": "Rendah pada {n}",
   "Low first": "Kurang dahulu",
+  "Low level": "Tahap rendah",
+  "Low level for 1 thing": "Tahap rendah untuk 1 barang",
+  "Low level for {n} things": "Tahap rendah untuk {n} barang",
+  "Low level set for 1 thing.": "Tahap rendah ditetapkan untuk 1 barang.",
+  "Low level set for {n} things.": "Tahap rendah ditetapkan untuk {n} barang.",
+  "Low level set for {n}. {k} estimated left out.": "Tahap rendah ditetapkan untuk {n}. {k} anggaran ditinggalkan.",
   "Lowest first": "Paling sedikit dahulu",
   "Making test data…": "Membuat data ujian…",
   "Manage centres": "Urus pusat",
@@ -4569,6 +4587,7 @@ L.ms = {
   "One more: {n}": "Satu lagi: {n}",
   "One per item": "Satu setiap barang",
   "One per shelf": "Satu setiap rak",
+  "Only 100 can be chosen at a time.": "Hanya 100 boleh dipilih pada satu masa.",
   "Only a developer phone can do that.": "Hanya telefon pembangun boleh melakukannya.",
   "Only approved phones can see or change the list.": "Hanya telefon diluluskan boleh melihat atau mengubah senarai.",
   "Only empty centres can be removed.": "Hanya pusat yang kosong boleh dibuang.",
@@ -4648,7 +4667,6 @@ L.ms = {
   "Refuse phone {code}?": "Tolak telefon {code}?",
   "Remember my choices": "Ingat pilihan saya",
   "Remove": "Buang",
-  "Remove ({n})": "Buang ({n})",
   "Remove 1 thing?": "Buang 1 barang?",
   "Remove barcode {code}?": "Buang kod bar {code}?",
   "Remove from list": "Buang daripada senarai",
@@ -4746,6 +4764,7 @@ L.ms = {
   "See what staff see. You stay signed in.": "Lihat apa yang kakitangan lihat. Anda kekal log masuk.",
   "Select": "Pilih",
   "Select all": "Pilih semua",
+  "Select items in all rooms": "Pilih barang di semua bilik",
   "Select none": "Nyahpilih semua",
   "Send": "Hantar",
   "Send a report to your admin": "Hantar laporan kepada admin",
@@ -4902,6 +4921,7 @@ L.ms = {
   "There’s no such subtype.": "Tiada subjenis sebegitu.",
   "There’s no such type.": "Tiada jenis sebegitu.",
   "Thermometers and ice packs": "Termometer dan pek ais",
+  "These are estimated, so they have no low level.": "Ini dianggar, jadi tiada tahap rendah.",
   "Things kept in both are added together.": "Barang yang ada di kedua-duanya dicampur.",
   "This deletes only the made-up items, history and test centres. Your real data is not touched.": "Ini hanya memadam barang rekaan, sejarah dan pusat ujian. Data sebenar anda tidak disentuh.",
   "This isn’t it": "Bukan ini",
@@ -4957,6 +4977,8 @@ L.ms = {
   "Type a name.": "Taip nama.",
   "Type a number.": "Taip nombor.",
   "Type and subtype are shared by all centres.": "Jenis dan subjenis dikongsi oleh semua pusat.",
+  "Type changed for 1 thing.": "Jenis 1 barang telah ditukar.",
+  "Type changed for {n} things.": "Jenis {n} barang telah ditukar.",
   "Type how many (0 or more).": "Taip berapa banyak (0 atau lebih).",
   "Type how many there are.": "Taip berapa banyak.",
   "Type how many to move.": "Taip berapa hendak dipindah.",
@@ -5117,6 +5139,7 @@ L.ms = {
   "{n} changes weren’t saved": "{n} perubahan tidak disimpan",
   "{n} changes will send when you’re online.": "{n} perubahan akan dihantar apabila dalam talian.",
   "{n} days ago": "{n} hari lalu",
+  "{n} estimated things are left out. They have no number.": "{n} barang anggaran ditinggalkan. Ia tiada nombor.",
   "{n} items": "{n} barang",
   "{n} items use it. Where should they go?": "{n} barang menggunakannya. Ke mana ia patut pergi?",
   "{n} items use this subtype. Choose where they go.": "{n} barang menggunakan subjenis ini. Pilih ke mana ia pergi.",
@@ -5158,6 +5181,7 @@ L.zh = {
   "1 change is waiting": "1 项更改在等待",
   "1 change is waiting on this phone. It will send once you’re approved.": "本机有 1 项更改在等待，获批后发送。",
   "1 change will send when you’re online.": "1 项更改联网后会发送。",
+  "1 estimated thing is left out. It has no number.": "有 1 件估计量物品未包含，它没有数字。",
   "1 item": "1 件",
   "1 item uses it. Where should it go?": "有 1 个物品在用它。要移到哪里？",
   "1 item will move to Not sorted yet.": "1 件物品将移到“尚未整理”。",
@@ -5245,6 +5269,7 @@ L.zh = {
   "Antiseptic and creams": "消毒药水与药膏",
   "Anyone with the link can use the app again.": "有链接的人又可以使用了。",
   "Anyone with the link can use the app, as before.": "和以前一样，有链接的人都能使用。",
+  "Apply": "应用",
   "Apply ({n})": "应用（{n}）",
   "Approve": "批准",
   "Approve?": "批准？",
@@ -5308,9 +5333,13 @@ L.zh = {
   "Centres (one or two)": "分园（一或两个）",
   "Certificates and graduation": "证书与毕业用品",
   "Change": "更改",
+  "Change ({n})": "更改（{n}）",
   "Change PIN": "更改 PIN",
   "Change icon": "更改图标",
   "Change name or picture": "改名称或图标",
+  "Change type": "更改类型",
+  "Change type of 1 thing": "更改 1 件物品的类型",
+  "Change type of {n} things": "更改 {n} 件物品的类型",
   "Changed while you counted:": "你清点时被改动：",
   "Changes are still waiting to be sent to your current list. Send them first.": "还有更改等待发送到当前清单。请先发送。",
   "Changes made after that copy aren’t in it. The sheet you were using stays in your Drive.": "该备份之后的更改不在其中。原来使用的表格仍在云端硬盘。",
@@ -5348,6 +5377,7 @@ L.zh = {
   "Choose another type.": "请选另一个类型。",
   "Choose from photos": "从相册选择",
   "Choose one or two centres.": "请选择一或两个分园。",
+  "Choose something to change.": "请选择要更改的物品。",
   "Choose something to move.": "请选择要移动的物品。",
   "Choose something to remove.": "请选择要删除的物品。",
   "Choose supplies or equipment.": "请选择耗材或设备。",
@@ -5498,6 +5528,7 @@ L.zh = {
   "It stopped while {step}.": "停在这一步：{step}。",
   "It was already here. Only the barcode was saved. Use “Add more” for stock.": "这里已经有它了。只保存了条码。要增加库存请用“添加更多”。",
   "Item removed": "物品已删除",
+  "Items show under Low when they drop below this. 0 turns the warning off.": "物品低于此数时会显示在“少量”中。0 表示关闭提醒。",
   "Its items move too.": "里面的物品也会跟着改。",
   "It’s already in {room}.": "它已经在{room}。",
   "It’s already on the list here. Use “Add more”.": "这里已经有了，请用“增加”。",
@@ -5536,6 +5567,12 @@ L.zh = {
   "Low": "不足",
   "Low at {n}": "少于 {n} 就算少",
   "Low first": "不足的在前",
+  "Low level": "低量值",
+  "Low level for 1 thing": "1 件物品的低量值",
+  "Low level for {n} things": "{n} 件物品的低量值",
+  "Low level set for 1 thing.": "已为 1 件物品设置低量值。",
+  "Low level set for {n} things.": "已为 {n} 件物品设置低量值。",
+  "Low level set for {n}. {k} estimated left out.": "已为 {n} 件设置低量值，{k} 件估计量物品未包含。",
   "Lowest first": "最少的在前",
   "Making test data…": "正在生成测试数据…",
   "Manage centres": "管理中心",
@@ -5650,6 +5687,7 @@ L.zh = {
   "One more: {n}": "再加一个：{n}",
   "One per item": "每件物品一张",
   "One per shelf": "每个架子一张",
+  "Only 100 can be chosen at a time.": "一次最多只能选择 100 项。",
   "Only a developer phone can do that.": "只有开发者手机能这样做。",
   "Only approved phones can see or change the list.": "只有获批的手机能查看或更改清单。",
   "Only empty centres can be removed.": "只有空的分园才能删除。",
@@ -5729,7 +5767,6 @@ L.zh = {
   "Refuse phone {code}?": "拒绝手机 {code}？",
   "Remember my choices": "记住我的选择",
   "Remove": "删除",
-  "Remove ({n})": "删除（{n}）",
   "Remove 1 thing?": "删除 1 件？",
   "Remove barcode {code}?": "移除条码 {code}？",
   "Remove from list": "从列表移除",
@@ -5827,6 +5864,7 @@ L.zh = {
   "See what staff see. You stay signed in.": "看看员工看到的内容。您仍保持登录。",
   "Select": "选择",
   "Select all": "全选",
+  "Select items in all rooms": "在所有房间中选择物品",
   "Select none": "全不选",
   "Send": "发送",
   "Send a report to your admin": "把报告发给管理员",
@@ -5983,6 +6021,7 @@ L.zh = {
   "There’s no such subtype.": "没有这个子类型。",
   "There’s no such type.": "没有这个类型。",
   "Thermometers and ice packs": "体温计与冰袋",
+  "These are estimated, so they have no low level.": "这些是估计量，没有低量值。",
   "Things kept in both are added together.": "两边都有的物品数量相加。",
   "This deletes only the made-up items, history and test centres. Your real data is not touched.": "这只会删除虚构的物品、历史和测试分园。您的真实数据不受影响。",
   "This isn’t it": "不是这个",
@@ -6038,6 +6077,8 @@ L.zh = {
   "Type a name.": "请输入名称。",
   "Type a number.": "请输入数字。",
   "Type and subtype are shared by all centres.": "类型和子类型由所有中心共用。",
+  "Type changed for 1 thing.": "已更改 1 件物品的类型。",
+  "Type changed for {n} things.": "已更改 {n} 件物品的类型。",
   "Type how many (0 or more).": "请输入数量（0 或更大）。",
   "Type how many there are.": "请输入数量。",
   "Type how many to move.": "请输入要移动的数量。",
@@ -6198,6 +6239,7 @@ L.zh = {
   "{n} changes weren’t saved": "有 {n} 项更改未保存",
   "{n} changes will send when you’re online.": "{n} 项更改联网后会发送。",
   "{n} days ago": "{n} 天前",
+  "{n} estimated things are left out. They have no number.": "有 {n} 件估计量物品未包含，它们没有数字。",
   "{n} items": "{n} 件",
   "{n} items use it. Where should they go?": "有 {n} 个物品在用它。要移到哪里？",
   "{n} items use this subtype. Choose where they go.": "有 {n} 个物品在用这个子类型。请选择移到哪里。",
@@ -6869,7 +6911,7 @@ function sendOrQueue(fn, data) {
   });
 }
 // things that cannot wait: they say so before the person starts
-var ONLINE_ONLY = ['moveRoomOpen', 'moveRoomGo', 'bulkMove', 'bulkRemoveAsk', 'bulkRemoveGo', 'sameOpen', 'sameGo', 'kindOpen', 'kindGo', 'editCombineGo', 'backupNow', 'phoneApprove', 'phoneRemove', 'phoneDecideGo', 'accessSwitchOpen', 'accessSwitchGo', 'claimGo', 'gateJoin', 'moveOpen', 'photo', 'photoItem', 'pinOpen', 'roomAdd', 'roomRename', 'roomRemove', 'starterAdmin', 'starterOpen', 'removeItem', 'menuRemove', 'putBack', 'myRoomRename', 'myRoomRemove',
+var ONLINE_ONLY = ['moveRoomOpen', 'moveRoomGo', 'bulkMove', 'bulkMore', 'bulkType', 'bulkTypeGo', 'bulkMin', 'bulkMinGo', 'bulkRemoveAsk', 'bulkRemoveGo', 'sameOpen', 'sameGo', 'kindOpen', 'kindGo', 'editCombineGo', 'backupNow', 'phoneApprove', 'phoneRemove', 'phoneDecideGo', 'accessSwitchOpen', 'accessSwitchGo', 'claimGo', 'gateJoin', 'moveOpen', 'photo', 'photoItem', 'pinOpen', 'roomAdd', 'roomRename', 'roomRemove', 'starterAdmin', 'starterOpen', 'removeItem', 'menuRemove', 'putBack', 'myRoomRename', 'myRoomRemove',
   'typeAdd', 'typeEdit', 'typeDrop', 'subNew', 'subRename', 'subDrop', 'centreAdd', 'centreRename', 'centreRemove', 'pinChange', 'sheetChange', 'roomIcon', 'roomIconSet', 'adminLeaveAll', 'decide', 'withdraw', 'reqNew', 'testOn', 'testCreate'];
 function phoneHasNoSignal() { return navigator.onLine === false || window.__rmOffline === true; }
 function offlineNow() { return !!S.offline && !S.test && (navigator.onLine === false || window.__rmOffline === true); }   // a stale flag alone never blocks: the signal may be back
@@ -8667,6 +8709,7 @@ function vRooms(v) {
         (p.n ? (p.n === 1 ? tl('1 item') : tl('{n} items', { n: p.n })) + ' · ' + (p.oldest ? tl('checked {when}', { when: ago(p.oldest).replace(/ /g, '\u00a0') }) : tl('not checked yet')) : tl('Empty')) + '</small></span>' + ICON.go + '</button></div>';
     }).join('') + '</div>' : emptyArt('door', tl('No rooms yet.'), '', true)) +
     '<button type="button" class="btn' + (names.length ? ' quiet' : ' primary') + '" id="room-add-mine" data-act="staffRoomAdd">' + tl('Add a room') + '</button>' +
+    (S.items.some(function (it) { return it.centre === centre && !it.pend; }) ? '<button type="button" class="btn quiet" data-act="pickAcross">' + tl('Select items in all rooms') + '</button>' : '') +
     (att.length ? '<h2 class="sec tidyhead attnhead">' + tl('Needs attention') + '<span class="pn">' + att.length + '</span></h2>' +
       '<div class="card rows">' + att.slice(0, 4).map(attRow).join('') +
       (att.length > 4 ? '<div class="roomrow tidy"><button class="rowmain" data-act="go" data-to="needName"><span class="rtext">' + esc(tl('See all {n}', { n: att.length })) + '</span>' + ICON.go + '</button></div>' : '') + '</div>' : '') +
@@ -8682,9 +8725,13 @@ function roomRowOk(it, f) {
   return true;
 }
 function roomFilterCount() { var f = S.rfil || {}; return selCats(f).length + (f.sub ? 1 : 0) + (f.status ? 1 : 0) + (f.sort ? 1 : 0); }
-function roomListHtml(v) {
-  var f = S.rfil || {}, all = itemsIn(v.centre, v.loc), q = RMSearch.norm(S.rq || '').trim(), words = q ? q.split(/\s+/) : [];
-  var list = all.filter(function (it) {
+// "All rooms" (select across rooms) is the room page with loc '*': every item of the centre, each row saying which room it is in
+function roomScope(v) { return v.loc === '*' ? S.items.filter(function (it) { return it.centre === v.centre; }) : itemsIn(v.centre, v.loc); }
+function roomWords() { var q = RMSearch.norm(S.rq || '').trim(); return q ? q.split(/\s+/) : []; }
+// what the room page lists right now (search and filters applied): "Select all" takes exactly these
+function roomShown(v) {
+  var f = S.rfil || {}, words = roomWords();
+  return roomScope(v).filter(function (it) {
     if (!roomRowOk(it, f)) return false;
     if (!words.length) return true;
     var hay = RMSearch.norm(shown(it) + ' ' + (it.name || '') + ' ' + (it.alt || ''));
@@ -8693,11 +8740,15 @@ function roomListHtml(v) {
     if (f.sort === 'low') { var ra = a.min > 0 ? a.qty / a.min : Infinity, rb = b.min > 0 ? b.qty / b.min : Infinity; if (ra !== rb) return ra - rb; }
     return a.name.localeCompare(b.name);
   });
+}
+function roomListHtml(v) {
+  var f = S.rfil || {}, all = roomScope(v), words = roomWords();
+  var list = roomShown(v);
   if (list.length) return '<div class="list">' + list.map(function (it) {
     var choosing = !!S.sel && !it.pend;
     return '<button class="card item' + (choosing ? ' selrow' : '') + (it.pend ? ' pend' : '') + '" data-act="' + (choosing ? 'selTog' : 'open') + '"' + (choosing ? ' role="checkbox" aria-checked="' + !!S.sel.ids[it.id] + '"' : '') + ' data-key="' + esc(RMSearch.norm(it.name)) + '" data-id="' + esc(it.id) + '">' + (choosing ? '<i class="selbox" aria-hidden="true"></i>' : '') + tile(it, it.cat) +
       '<span class="body"><span class="name">' + esc(shown(it)) + '</span>' +
-      (low(it) || needBadgeHtml(needSetFor([it]), [it]) ? '<span class="line">' + (low(it) ? '<span class="badge low">' + tl('Running low') + '</span> ' : '') + needBadgeHtml(needSetFor([it]), [it]) + '</span>' : '') + '</span>' +
+      (low(it) || needBadgeHtml(needSetFor([it]), [it]) || v.loc === '*' ? '<span class="line">' + (low(it) ? '<span class="badge low">' + tl('Running low') + '</span> ' : '') + needBadgeHtml(needSetFor([it]), [it]) + (v.loc === '*' ? esc(isReceivedRoom(it.loc) ? tl('Not sorted yet') : it.loc) : '') + '</span>' : '') + '</span>' +
       '<span class="tot">' + (isLevel(it) ? '<b class="word">' + LEVEL_LABELS[it.qty] + '</b>' : '<b>' + it.qty + '</b><small>' + esc(unitFor(it.qty, it.unit)) + '</small>') + '</span></button>';
   }).join('') + '</div>';
   if (!all.length) return emptyArt('box', tl('Nothing here yet.'), '', 'mid');   // buttons follow, and must stay in view
@@ -8708,9 +8759,9 @@ function roomListHtml(v) {
 // by all centres (before the sheet has been split) is left alone.
 function ownRoom(centre, loc) { return !isReceivedRoom(loc) && (S.admin || centre === myCentre()) && !(S.rooms || []).some(function (r) { return r.centre === ALL_CENTRES && sameRoom(r.name, loc); }); }
 function vRoom(v) {
-  var f = S.rfil || {}, all = itemsIn(v.centre, v.loc);
+  var f = S.rfil || {}, all = roomScope(v), every = v.loc === '*';
   var chipsOn = selCats(f).map(function (c) { return ['cat', c, tl(c)]; }).concat(f.sub ? [['sub', f.sub, tl(f.sub)]] : []).concat(f.status ? [['status', f.status, STATUS_NAME()[f.status]]] : []);
-  return top(true) + '<div class="pagehead"><div class="ph-text"><h1 class="title">' + esc(v.loc) + '</h1>' +
+  return top(true) + '<div class="pagehead"><div class="ph-text"><h1 class="title">' + esc(every ? tl('All rooms') : v.loc) + '</h1>' +
     '<p class="sub">' + esc(v.centre) + (all.length ? ' · ' + (all.length === 1 ? tl('1 item') : tl('{n} items', { n: all.length })) : '') + '</p></div>' +
     roomTools(v, all) + '</div>' +
     (all.length > 6 ? '<div class="search" id="rsearch">' + ICON.search +
@@ -8720,7 +8771,7 @@ function vRoom(v) {
     (chipsOn.length ? '<div class="seg fchips">' + chipsOn.map(function (o) { return '<button class="fchip" data-act="roomFilterDrop" data-k="' + o[0] + '" data-val="' + esc(o[1]) + '">' + esc(o[2]) + ' ' + ICON.x + '</button>'; }).join('') + '</div>' : '') +
     ((S.roomNotes || {})[v.centre + '|' + v.loc] ? '<p class="note" role="status"><b>' + esc(tl('Changed while you counted:')) + '</b><br>' + S.roomNotes[v.centre + '|' + v.loc].map(esc).join('<br>') + '</p>' : '') +
     '<div id="roomlist">' + roomListHtml(v) + '</div>' +
-    (S.sel ? selBarHtml(v, all.filter(function (it) { return !it.pend; }))
+    (S.sel ? selBarHtml(v, roomShown(v).filter(function (it) { return !it.pend; }))
       : all.length ? '<div class="after"><button class="btn primary" data-act="countPlaceHere" data-val="' + esc(v.loc) + '">' + tl('Start checking') + '</button></div>'
       : (S.admin || v.centre === myCentre()) && !isReceivedRoom(v.loc) ? '<div class="after"><button class="btn primary" data-act="addHere">' + tl('Add something here') + '</button></div>' : '');
 }
@@ -8728,13 +8779,13 @@ function iconTool(act, icon, label, on) {
   return '<button type="button" class="ib' + (on ? ' on' : '') + '" data-act="' + act + '"' + (on === undefined ? '' : ' aria-pressed="' + !!on + '"') + ' aria-label="' + esc(label) + '" title="' + esc(label) + '">' + icon + '</button>';
 }
 function roomTools(v, all) {
-  if (!ownRoom(v.centre, v.loc)) return '';
+  if (v.loc === '*' || !ownRoom(v.centre, v.loc)) return '';
   var choosable = all.some(function (it) { return !it.pend; });
   return '<div class="tools">' + (S.sel ? iconTool('selEnd', ICON.pick, tl('Stop selecting'), true)
     : (choosable ? iconTool('selStart', ICON.pick, tl('Select'), false) : '') + iconTool('roomMore', ICON.dots, tl('Room options'))) + '</div>';
 }
 function roomFilterSheet(v) {
-  var f = S.rfil || {}, all = itemsIn(v.centre, v.loc), counts = {};
+  var f = S.rfil || {}, all = roomScope(v), counts = {};
   all.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
   var chip = function (act, val, label, on, extra, icon) { return '<button type="button" class="chip fchip' + (on ? ' on' : '') + longWord(label) + '" data-act="' + act + '" data-val="' + esc(val) + '"><span class="cl">' + (icon ? '<i class="ce" aria-hidden="true">' + icon + '</i>' : '') + '<span>' + esc(label) + '</span></span>' + (extra || '') + '</button>'; };
   var cats = S.categories.filter(function (c) { return counts[c]; });
@@ -11138,7 +11189,7 @@ var ACT = {
   addHere: function () { var v = cur(); store.set('rm_scanloc', v.loc); SC.centre = v.centre === myCentre() ? '' : v.centre; SC.here = { centre: v.centre, loc: v.loc }; ACT.addOpen(); },
   reqCentre: function () { M = { type: 'reqcentre' }; openSheet(centreSheet('reqCentreSet', F.centre)); },
   reqCentreSet: function (el) { F.centre = el.dataset.val; closeSheet(); var p = byIdEl('forline'); if (p) p.innerHTML = forLineHtml(); var rb = byIdEl('f-room-btn'); if (rb) rb.dataset.centre = F.centre; refreshAskNote(); },
-  clearRq: function () { S.rq = ''; var i = byIdEl('rq'); if (i) { i.value = ''; i.focus(); } var b = byIdEl('roomlist'); if (b) b.innerHTML = roomListHtml(cur()); var c = $('#rsearch .clear'); if (c) c.hidden = true; },
+  clearRq: function () { S.rq = ''; var i = byIdEl('rq'); if (i) { i.value = ''; i.focus(); } var b = byIdEl('roomlist'); if (b) b.innerHTML = roomListHtml(cur()); redrawSelBar(); var c = $('#rsearch .clear'); if (c) c.hidden = true; },
   roomOpen: function (el) { S.rfil = {}; S.rq = ''; go({ name: 'room', centre: myCentre(), loc: el.dataset.val }); },
   roomFilterOpen: function () { M = { type: 'roomfilter' }; openSheet(roomFilterSheet(cur()), null, 'has-foot'); },
   roomSort: function (el) { (S.rfil || (S.rfil = {})).sort = el.dataset.val; redrawRoomFilter(); },
@@ -11699,7 +11750,7 @@ document.addEventListener('input', function (e) {
   }
   else if (t.id === 'lp-q') { var lp = byIdEl('lp-list'); if (lp) lp.innerHTML = linkListHtml(t.value.trim()); }
   else if (t.id === 'card-name' && SC.card) { cardRead(); var cb = byIdEl('card-body'); if (cb) cb.innerHTML = cardBodyHtml(SC.card); var sim = byIdEl('card-sim'); if (sim) sim.innerHTML = cardSimHtml(SC.card.name); growName(); placeAim(); }
-  else if (t.id === 'rq') { S.rq = t.value; var rl = byIdEl('roomlist'); if (rl) rl.innerHTML = roomListHtml(cur()); var rc = $('#rsearch .clear'); if (rc) rc.hidden = !S.rq; }
+  else if (t.id === 'rq') { S.rq = t.value; var rl = byIdEl('roomlist'); if (rl) rl.innerHTML = roomListHtml(cur()); redrawSelBar(); var rc = $('#rsearch .clear'); if (rc) rc.hidden = !S.rq; }
   else if (t.id === 'm-n') { if (M.type === 'move') refreshMove(); else updateStockBtn(); }
   else if (t.id === 'f-name' && !t.readOnly && byIdEl('similar')) { byIdEl('similar').innerHTML = similarAll(t.value); suggestType(t.value.trim()); }
   else if (t.id === 'f-parts') F.parts = t.value;
@@ -12385,22 +12436,30 @@ function movedMessage(plan, res, to, count) {
   var clash = plan.filter(function (p) { return p.dest; });
   var first = res.items.filter(function (x) { return sameRoom(x.loc, to) && plan[0] && RMSearch.norm(x.name) === RMSearch.norm(plan[0].name); })[0];
   var said = count > 1 ? tl('Moved {n} to {room}.', { n: count, room: to }) : clash.length && first && first.tracking !== 'Level' ? tl('Moved. {room} now has {n}.', { room: to, n: first.qty }) : tl('Moved to {room}.', { room: to });
-  var sources = plan.map(function (p) { return p.from; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
-  var can = plan.length && sources.length === 1 && !isReceivedRoom(sources[0]) && !plan.some(noWayBack);
+  // things may come from several rooms (select across rooms): each room's things go back to that room, one call each
+  var groups = {}, sources = [];
+  plan.forEach(function (p) { if (!groups[p.from]) { groups[p.from] = []; sources.push(p.from); } groups[p.from].push(p); });
+  var can = plan.length && !sources.some(isReceivedRoom) && !plan.some(noWayBack);
   if (!can) return toast(said);
-  var back = plan.map(function (p) {
-    if (p.whole && !p.dest) return { id: p.id };   // the same entry goes back
-    var there = p.dest ? p.dest.id : (res.items.filter(function (x) { return x.id !== p.id && sameRoom(x.loc, to) && RMSearch.norm(x.name) === RMSearch.norm(p.name); })[0] || {}).id;
-    return there ? (p.level ? { id: there } : { id: there, qty: p.qty }) : null;
-  }).filter(Boolean);
+  var backs = sources.map(function (src) {
+    return { to: src, moves: groups[src].map(function (p) {
+      if (p.whole && !p.dest) return { id: p.id };   // the same entry goes back
+      var there = p.dest ? p.dest.id : (res.items.filter(function (x) { return x.id !== p.id && sameRoom(x.loc, to) && RMSearch.norm(x.name) === RMSearch.norm(p.name); })[0] || {}).id;
+      return there ? (p.level ? { id: there } : { id: there, qty: p.qty }) : null;
+    }).filter(Boolean) };
+  });
   toast(said, tl('Undo'), function () {
     if (offlineNow()) return needNet();
     busy(true, tl('Undoing…'));
-    callB('moveRoom', { moves: back, toLoc: sources[0], combine: true, actionId: uid() }).then(function (r) {
-      busy(false); applyResult(r);
-      var v = cur(); if (v.name === 'item' && !S.byId[v.id] && r.items.length) v.id = r.items[0].id;
+    var last = null, chain = Promise.resolve();
+    backs.forEach(function (b) {
+      chain = chain.then(function () { return callB('moveRoom', { moves: b.moves, toLoc: b.to, combine: true, actionId: uid() }).then(function (r) { applyResult(r); last = r; }); });
+    });
+    chain.then(function () {
+      busy(false);
+      var v = cur(); if (v.name === 'item' && !S.byId[v.id] && last && last.items.length) v.id = last.items[0].id;
       render(); toast(tl('Undone.')); refresh();
-    }).catch(function (e) { busy(false); toast(e.network ? tl('Offline. Try again.') : e.message); });
+    }).catch(function (e) { busy(false); render(); toast(e.network ? tl('Offline. Try again.') : e.message); });
   });
 }
 function sendMove(data, to, plan) {
@@ -12410,7 +12469,7 @@ function sendMove(data, to, plan) {
     busy(false); applyResult(res);
     var v = cur(), many = data.moves.length > 1;
     if (!byIdEl('sheet').hidden) closeSheet();
-    S.sel = null;
+    endSel();
     if (v.name === 'item' && !S.byId[v.id] && res.items.length) v.id = res.items[0].id;
     render();
     movedMessage(plan, res, to, data.moves.length);
@@ -12447,27 +12506,112 @@ ACT.roomMore = function () {
 };
 
 // ----- choosing several things in a room -----
-function selIds() { return S.sel ? Object.keys(S.sel.ids) : []; }
-function selBarHtml(v, all) {
+function selIds() { return S.sel ? Object.keys(S.sel.ids).filter(function (id) { return S.byId[id]; }) : []; }   // (one someone else just removed no longer counts)
+function selBarHtml(v, shownNow) {
   if (!S.sel) return '';
-  var n = selIds().length;
-  var allBtn = '<button type="button" class="btn quiet" data-act="selAll">' + (n === all.length ? tl('Select none') : tl('Select all')) + '</button>';
-  var moveBtn = '<button type="button" class="btn primary" data-act="bulkMove"' + (n ? '' : ' disabled') + '>' + esc(tl('Move ({n})', { n: n })) + '</button>';
-  return '<div class="after">' +
-    (S.admin ? allBtn + '<div class="two"><button type="button" class="btn danger" data-act="bulkRemoveAsk"' + (n ? '' : ' disabled') + '>' + esc(tl('Remove ({n})', { n: n })) + '</button>' + moveBtn + '</div>'
-      : '<div class="two">' + allBtn + moveBtn + '</div>') + '</div>';
+  var n = selIds().length, every = shownNow.length > 0 && shownNow.every(function (it) { return S.sel.ids[it.id]; });
+  var head = '<div class="selhead"><span class="selcount">' + esc(tl('{n} selected', { n: n })) + '</span><button type="button" class="selall" data-act="selAll">' + (every ? tl('Select none') : tl('Select all')) + '</button></div>';
+  var b = function (act, label, cls) { return '<button type="button" class="btn' + (cls ? ' ' + cls : '') + '" data-act="' + act + '">' + esc(label) + '</button>'; };
+  var moveBtn = b('bulkMove', tl('Move ({n})', { n: n }), 'primary');
+  return '<div class="after sticky">' + head + (!n ? '' :
+    S.admin ? '<div class="two">' + moveBtn + b('bulkMore', tl('Change ({n})', { n: n })) + '</div>' : moveBtn) + '</div>';
 }
+// after a mass action: leave selecting, except on the all-rooms page, where selecting is the whole point
+function endSel() { S.sel = cur().loc === '*' ? { loc: '*', ids: {} } : null; }
 ACT.selStart = function () { S.sel = { loc: cur().loc, ids: {} }; render(); };
 ACT.selEnd = function () { S.sel = null; render(); };
 ACT.selTog = function (el) { if (!S.sel) return; var id = el.dataset.id, y = window.scrollY; if (S.sel.ids[id]) delete S.sel.ids[id]; else S.sel.ids[id] = 1; render(); window.scrollTo(0, y); };
+var SEL_MAX = 100;
 ACT.selAll = function () {
-  var v = cur(), all = itemsIn(v.centre, v.loc).filter(function (it) { return !it.pend; }), y = window.scrollY;
-  var every = all.every(function (it) { return S.sel.ids[it.id]; });
-  S.sel.ids = {};
-  if (!every) all.forEach(function (it) { S.sel.ids[it.id] = 1; });
+  // exactly what the page lists now: with a search or a filter on, only those
+  var v = cur(), all = roomShown(v).filter(function (it) { return !it.pend; }), y = window.scrollY;
+  var every = all.length > 0 && all.every(function (it) { return S.sel.ids[it.id]; });
+  var full = false;
+  all.forEach(function (it) {
+    if (every) delete S.sel.ids[it.id];
+    else if (S.sel.ids[it.id]) return;
+    else if (Object.keys(S.sel.ids).length >= SEL_MAX) full = true;   // the server does 100 at a time
+    else S.sel.ids[it.id] = 1;
+  });
   render(); window.scrollTo(0, y);
+  if (full) toast(tl('Only 100 can be chosen at a time.'));
 };
 ACT.bulkMove = function () { var ids = selIds(); if (ids.length) openMoveRoom(ids); };
+// the bar under the list says "Select all" or "Select none" about what is listed: redraw it when a search changes the list
+function redrawSelBar() { var el = $('#app .after'), v = cur(); if (el && S.sel && v.name === 'room') el.outerHTML = selBarHtml(v, roomShown(v).filter(function (it) { return !it.pend; })); }
+// ----- mass actions for the admin: type and subtype, warn-me-below. Each says what it did and offers Undo (the same call with the old values). -----
+function pickChip(act, val, label, on, icon) {
+  return '<button type="button" class="chip fchip' + (on ? ' on' : '') + longWord(label) + '" data-act="' + act + '" data-val="' + esc(val) + '" aria-pressed="' + !!on + '"><span class="cl">' + (icon ? '<i class="ce" aria-hidden="true">' + icon + '</i>' : '') + '<span>' + esc(label) + '</span></span></button>';
+}
+function thingsText(n, one, many) { return n === 1 ? tl(one) : tl(many, { n: n }); }
+function bulkTypeHtml() {
+  var m = M, subs = m.cat ? ((S.subtypes || {})[m.cat] || []) : [];
+  return footed(sheetHead(esc(thingsText(m.ids.length, 'Change type of 1 thing', 'Change type of {n} things'))) +
+    '<label class="lab">' + tl('Type') + '</label><div class="grid2">' + S.categories.map(function (c) { return pickChip('bulkTypeCat', c, tl(c), m.cat === c, catIcon(c) || ''); }).join('') + '</div>' +
+    (subs.length ? '<label class="lab">' + tl('Subtype') + '</label><div class="grid2">' + pickChip('bulkTypeSub', '', tl('No subtype'), m.sub === '') + subs.map(function (x) { return pickChip('bulkTypeSub', x, tl(x), m.sub === x); }).join('') + '</div>' : ''),
+    confirmBtns('bulkTypeGo', tl('Apply')));
+}
+// the other mass actions, in a short list (the bar stays small, so a long list stays in view above it)
+ACT.bulkMore = function () {
+  var n = selIds().length;
+  if (!n || !S.admin) return;
+  M = { type: 'bulkmenu' };
+  var opt = function (act, icon, label, cls) { return '<button type="button" class="opt' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><span class="ri" aria-hidden="true">' + icon + '</span><span>' + label + '</span></button>'; };
+  openSheet(sheetHead(esc(tl('{n} selected', { n: n }))) + opt('bulkType', ICON.tag, tl('Change type')) + opt('bulkMin', ICON.warn, tl('Low level')) + opt('bulkRemoveAsk', ICON.trash, tl('Remove'), 'danger'));
+};
+ACT.bulkType = function () {
+  var ids = selIds();
+  if (!ids.length || !S.admin) return;
+  M = { type: 'bulktype', ids: ids, cat: '', sub: '' };
+  openSheet(bulkTypeHtml(), null, 'has-foot');
+};
+ACT.bulkTypeCat = function (el) { M.cat = el.dataset.val; M.sub = ''; redrawFooted(bulkTypeHtml()); };
+ACT.bulkTypeSub = function (el) { M.sub = el.dataset.val; redrawFooted(bulkTypeHtml()); };
+function undoSet(before, note) {
+  if (offlineNow()) return needNet();
+  busy(true, tl('Undoing…'));
+  callB('bulkSet', { pin: S.pin, changes: before, actionId: uid() }).then(function (r) {
+    busy(false); applyResult(r); render(); toast(tl('Undone.')); refresh();
+  }).catch(function (e) { busy(false); toast(e.network ? tl('Offline. Try again.') : e.message); });
+}
+ACT.bulkTypeGo = function () {
+  var m = M;
+  if (!m.cat) { var e = byIdEl('m-err'); e.textContent = tl('Choose a type.'); e.hidden = false; return; }
+  var before = m.ids.map(function (id) { var it = S.byId[id]; return it ? { id: id, cat: it.cat || '', subtype: it.subtype || '' } : null; }).filter(Boolean);
+  busy(true, tl('Saving…'));
+  callB('bulkSet', { pin: S.pin, changes: m.ids.map(function (id) { return { id: id, cat: m.cat, subtype: m.sub }; }), actionId: uid() }).then(function (res) {
+    busy(false); applyResult(res); closeSheet(); endSel(); render();
+    toast(thingsText(m.ids.length, 'Type changed for 1 thing.', 'Type changed for {n} things.'), tl('Undo'), function () { undoSet(before); });
+    refresh();
+  }).catch(sheetErr);
+};
+ACT.bulkMin = function () {
+  var ids = selIds(), rows = ids.map(function (id) { return S.byId[id]; }).filter(Boolean);
+  if (!rows.length || !S.admin) return;
+  var counted = rows.filter(function (r) { return !isLevel(r); });
+  if (!counted.length) return toast(tl('These are estimated, so they have no low level.'));
+  var same = counted.every(function (r) { return r.min === counted[0].min; }) ? counted[0].min : 0;
+  M = { type: 'bulkmin', ids: counted.map(function (r) { return r.id; }), skipped: rows.length - counted.length };
+  openSheet(footed(sheetHead(esc(thingsText(counted.length, 'Low level for 1 thing', 'Low level for {n} things'))) +
+    '<label class="lab" for="m-min">' + tl('Warn me when below') + '</label>' + stepper('m-min', same, 0, 100000) +
+    '<p class="help">' + tl('Items show under Low when they drop below this. 0 turns the warning off.') + '</p>' +
+    (M.skipped ? '<p class="help">' + esc(thingsText(M.skipped, '1 estimated thing is left out. It has no number.', '{n} estimated things are left out. They have no number.')) + '</p>' : ''),
+    confirmBtns('bulkMinGo', tl('Apply'))), null, 'has-foot');
+};
+ACT.bulkMinGo = function () {
+  var m = M, n = parseQty(val('m-min'));
+  if (isNaN(n) || n < 0) { var e = byIdEl('m-err'); e.textContent = tl('Enter 0 or more.'); e.hidden = false; return; }
+  var before = m.ids.map(function (id) { var it = S.byId[id]; return it ? { id: id, min: it.min || 0 } : null; }).filter(Boolean);
+  busy(true, tl('Saving…'));
+  callB('bulkSet', { pin: S.pin, changes: m.ids.map(function (id) { return { id: id, min: n }; }), actionId: uid() }).then(function (res) {
+    busy(false); applyResult(res); closeSheet(); endSel(); render();
+    toast((m.skipped ? tl('Low level set for {n}. {k} estimated left out.', { n: m.ids.length, k: m.skipped }) : thingsText(m.ids.length, 'Low level set for 1 thing.', 'Low level set for {n} things.')), tl('Undo'), function () { undoSet(before); });
+    refresh();
+  }).catch(sheetErr);
+};
+// select across rooms: the room page with loc '*', selecting from the start
+ACT.pickAcross = function () { S.rfil = {}; S.rq = ''; S.sel = { loc: '*', ids: {} }; go({ name: 'room', centre: myCentre(), loc: '*' }); };
+
 ACT.bulkRemoveAsk = function () {
   var ids = selIds();
   if (!ids.length) return;
@@ -12478,7 +12622,7 @@ ACT.bulkRemoveGo = function () {
   var m = M;
   busy(true, tl('Removing…'));
   callB('bulkRemove', { ids: m.ids, pin: S.pin }).then(function (res) {
-    busy(false); dropIds(res.removedIds); rebuild(); closeSheet(); S.sel = null; render();
+    busy(false); dropIds(res.removedIds); rebuild(); closeSheet(); endSel(); render();
     toast(tl('Removed {n}. They’re in Trash.', { n: res.removedIds.length }));
   }).catch(sheetErr);
 };
@@ -12795,9 +12939,9 @@ if (S.otherList) {
   openSheet('<h2>' + tl('This link opens a different list') + '</h2><p class="sub">' + tl('Your phone is connected to another list. Switch only if your admin sent you this link.') + '</p>' +
     '<p class="err" id="m-err" hidden></p><button class="btn primary" data-act="listStay">' + tl('Stay with my list') + '</button><button class="btn quiet" data-act="listSwitch">' + tl('Switch to the new list') + '</button>');
 }
-var APP_VER = '78';          // the build number: up by one every release
+var APP_VER = '79';          // the build number: up by one every release
 var APP_REL = '1.0';         // the name people see ("Beta 1.0", then 1.1, 1.2 …)
-var APP_BUILT = '2026-12-22';   // bump the date each release
+var APP_BUILT = '2026-12-23';   // bump the date each release
 (function () {
   var el = document.getElementById('launch'), skip = false;
   if (!el) return;
